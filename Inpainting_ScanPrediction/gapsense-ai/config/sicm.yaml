@@ -1,0 +1,39 @@
+# GapSense AI - SICM (scanning-probe topography) training config.
+# SICM is a scanning-probe technique, so the SPM constraints apply: gradient consistency,
+# no TV smoothing by default.
+name: sicm
+modality: SICM
+data:
+  catalog: data/catalog.csv
+  train_split: train
+  val_split: val
+  sequences: null            # null = all train sequences; list to restrict (e.g. png_* only)
+  temporal: false            # true = add previous frame as an input channel (past only)
+masks:
+  bank: data/mask_bank_128.npz
+  bank_size: 6000
+  fmin: 0.1
+  fmax: 0.85
+model:
+  base: 32
+  depth: 4
+  attention: true
+  prefill: harmonic_cg     # Laplace fill solved by conjugate gradients (normconv/harmonic = weaker)
+train:
+  patch: 128
+  batch: 24
+  iters: 5000
+  lr: 0.001
+  weight_decay: 0.0001
+  amp: true
+  val_every: 1000
+loss:
+  beta: 1.0                # beta-NLL; beta=1 gives an MSE-like gradient for the mean
+  w_nll: 1.0
+  w_l1: 0.2
+  w_grad: 1.0
+  w_tv: 0.0
+  w_fft: 0.0
+ensemble:
+  members: 5
+  out_dir: outputs/models/sicm_ensemble

@@ -1,0 +1,323 @@
+Using pip 26.3.1 from C:\Users\hossa\Downloads\MicroscopyHackathon2026\CarbonNanoTubeCharacterization\.venv\Lib\site-packages\pip (python 3.11)
+Processing .\ext\tem_sim\py
+  Installing build dependencies: started
+  Running command installing build dependencies
+  Using pip 26.3.1 from C:\Users\hossa\Downloads\MicroscopyHackathon2026\CarbonNanoTubeCharacterization\.venv\Lib\site-packages\pip (python 3.11)
+  Collecting maturin<2,>=1.7
+    Obtaining dependency information for maturin<2,>=1.7 from https://files.pythonhosted.org/packages/63/b8/c25ce706c4797ee1663bcf1f386ffe91d8a3b3589700a135a204b49bc4b0/maturin-1.16.0-py3-none-win_amd64.whl.metadata
+    Using cached maturin-1.16.0-py3-none-win_amd64.whl.metadata (17 kB)
+  Using cached maturin-1.16.0-py3-none-win_amd64.whl (10.6 MB)
+  Installing collected packages: maturin
+  Successfully installed maturin-1.16.0
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Running command Getting requirements to build wheel
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Running command Preparing metadata (pyproject.toml)
+      Updating crates.io index
+   Downloading crates ...
+    Downloaded allocator-api2 v0.2.21
+    Downloaded android_system_properties v0.1.6
+    Downloaded bit-set v0.10.0
+    Downloaded arrayvec v0.7.8
+    Downloaded block2 v0.6.2
+    Downloaded bytemuck_derive v1.12.1
+    Downloaded codespan-reporting v0.13.1
+    Downloaded dlib v0.5.3
+    Downloaded crossbeam-utils v0.8.23
+    Downloaded equivalent v1.0.3
+    Downloaded futures-task v0.3.34
+    Downloaded half v2.7.1
+    Downloaded glow v0.17.0
+    Downloaded heck v0.5.0
+    Downloaded jni-sys v0.3.1
+    Downloaded js-sys v0.3.107
+    Downloaded litrs v1.0.1
+    Downloaded libc v0.2.191
+    Downloaded matrixmultiply v0.3.11
+    Downloaded ndk-sys v0.6.0+11769913
+    Downloaded naga v30.0.1
+    Downloaded num-traits v0.2.19
+    Downloaded objc2-core-foundation v0.3.2
+    Downloaded objc2-quartz-core v0.3.2
+    Downloaded objc2-foundation v0.3.2
+    Downloaded pkg-config v0.3.34
+    Downloaded parking_lot v0.12.5
+    Downloaded primal-check v0.3.4
+    Downloaded portable-atomic-util v0.2.8
+    Downloaded pyo3-build-config v0.23.5
+    Downloaded pyo3-macros-backend v0.23.5
+    Downloaded raw-window-handle v0.6.2
+    Downloaded raw-window-metal v1.1.0
+    Downloaded rustc-hash v1.1.0
+    Downloaded renderdoc-sys v1.1.0
+    Downloaded serde_spanned v0.6.9
+    Downloaded serde v1.0.229
+    Downloaded smallvec v1.16.4
+    Downloaded strength_reduce v0.2.4
+    Downloaded target-lexicon v0.12.16
+    Downloaded thiserror-impl v2.0.21
+    Downloaded toml_datetime v0.6.11
+    Downloaded transpose v0.2.3
+    Downloaded unindent v0.2.4
+    Downloaded wasm-bindgen-futures v0.4.80
+    Downloaded wasm-bindgen-macro v0.2.130
+    Downloaded wgpu v30.0.1
+    Downloaded wgpu-core v30.0.1
+    Downloaded wgpu-naga-bridge v30.0.1
+    Downloaded windows-future v0.3.2
+    Downloaded windows-link v0.2.1
+    Downloaded windows-strings v0.5.1
+    Downloaded winnow v0.7.15
+    Downloaded zerocopy-derive v0.8.63
+    Downloaded bit-vec v0.9.1
+    Downloaded bytemuck v1.25.2
+    Downloaded crossbeam-deque v0.8.8
+    Downloaded dispatch2 v0.3.1
+    Downloaded foldhash v0.2.0
+    Downloaded gl_generator v0.14.0
+    Downloaded hashbrown v0.16.1
+    Downloaded indoc v2.0.8
+    Downloaded khronos-egl v6.0.0
+    Downloaded libm v0.2.16
+    Downloaded memchr v2.8.3
+    Downloaded ndarray v0.16.1
+    Downloaded windows v0.62.2
+    Downloaded numpy v0.23.0
+    Downloaded objc2-encode v4.1.0
+    Downloaded once_cell v1.21.4
+    Downloaded pin-project-lite v0.2.17
+    Downloaded presser v0.3.1
+    Downloaded quote v1.0.47
+    Downloaded rayon v1.12.0
+    Downloaded pyo3 v0.23.5
+    Downloaded rustc-hash v2.1.3
+    Downloaded scopeguard v1.2.0
+    Downloaded slab v0.4.12
+    Downloaded static_assertions v1.1.0
+    Downloaded termcolor v1.4.1
+    Downloaded toml v0.8.23
+    Downloaded unicode-ident v1.0.27
+    Downloaded wasm-bindgen v0.2.130
+    Downloaded wayland-sys v0.31.11
+    Downloaded wgpu-core-deps-emscripten v30.0.1
+    Downloaded wgpu-types v30.0.1
+    Downloaded windows-core v0.62.2
+    Downloaded windows-numerics v0.3.1
+    Downloaded windows-threading v0.2.1
+    Downloaded bumpalo v3.20.3
+    Downloaded ash v0.38.0+1.3.281
+    Downloaded crossbeam-epoch v0.9.21
+    Downloaded either v1.19.0
+    Downloaded glutin_wgl_sys v0.6.1
+    Downloaded jni-sys v0.4.1
+    Downloaded indexmap v2.14.2
+    Downloaded log v0.4.35
+    Downloaded num-complex v0.4.6
+    Downloaded ordered-float v5.5.1
+    Downloaded objc2-core-graphics v0.3.2
+    Downloaded pyo3-ffi v0.23.5
+    Downloaded portable-atomic v1.15.0
+    Downloaded rawpointer v0.2.1
+    Downloaded rustfft v6.4.1
+    Downloaded serde_derive v1.0.229
+    Downloaded syn v2.0.119
+    Downloaded tokio v1.54.1
+    Downloaded wasm-bindgen-shared v0.2.130
+    Downloaded wgpu-core-deps-windows-linux-android v30.0.1
+    Downloaded unicode-width v0.2.3
+    Downloaded windows-collections v0.3.2
+    Downloaded windows-result v0.4.1
+    Downloaded cfg-if v1.0.5
+    Downloaded zerocopy v0.8.63
+    Downloaded document-features v0.2.12
+    Downloaded gpu-allocator v0.28.0
+    Downloaded memoffset v0.9.1
+    Downloaded khronos_api v3.1.0
+    Downloaded objc2 v0.6.5
+    Downloaded parking_lot_core v0.9.12
+    Downloaded profiling v1.0.18
+    Downloaded rayon-core v1.13.0
+    Downloaded serde_core v1.0.229
+    Downloaded toml_write v0.1.2
+    Downloaded syn v3.0.9
+    Downloaded winapi-util v0.1.11
+    Downloaded web-sys v0.3.107
+    Downloaded bitflags v2.13.2
+    Downloaded futures-core v0.3.34
+    Downloaded jni-sys-macros v0.4.1
+    Downloaded naga-types v30.0.1
+    Downloaded windows-sys v0.61.2
+    Downloaded objc2-metal v0.3.2
+    Downloaded pyo3-macros v0.23.5
+    Downloaded rustversion v1.0.23
+    Downloaded thiserror v2.0.21
+    Downloaded windows-implement v0.60.2
+    Downloaded wasm-bindgen-macro-support v0.2.130
+    Downloaded autocfg v1.5.1
+    Downloaded futures-util v0.3.34
+    Downloaded lock_api v0.4.14
+    Downloaded pollster v1.0.1
+    Downloaded redox_syscall v0.5.18
+    Downloaded slotmap v1.1.1
+    Downloaded cfg_aliases v0.2.2
+    Downloaded libloading v0.8.9
+    Downloaded wgpu-hal v30.0.1
+    Downloaded proc-macro2 v1.0.107
+    Downloaded toml_edit v0.22.27
+    Downloaded windows-interface v0.59.3
+    Downloaded hashbrown v0.17.1
+    Downloaded range-alloc v0.1.5
+    Downloaded wgpu-core-deps-apple v30.0.1
+    Downloaded num-integer v0.1.47
+    Downloaded xml-rs v0.8.29
+    Downloaded version_check v0.9.5
+    Downloaded crunchy v0.2.4
+    Downloaded objc2-io-surface v0.3.2
+    Downloaded spirv v0.4.0+sdk-1.4.341.0
+  ðŸ\x8d¹ Building a mixed python/rust project
+  ðŸ”— Found pyo3 bindings with abi3-py3.9 support
+  ðŸ“¡ Using build options features from pyproject.toml
+  temtwin-0.1.0.dist-info
+  Checking for Rust toolchain....
+  Running `maturin pep517 write-dist-info --metadata-directory C:\Users\hossa\AppData\Local\Temp\pip-modern-metadata-43uonj03 --interpreter C:\Users\hossa\Downloads\MicroscopyHackathon2026\CarbonNanoTubeCharacterization\.venv\Scripts\python.exe`
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: numpy in .\.venv\Lib\site-packages (from temtwin==0.1.0) (2.4.6)
+Building wheels for collected packages: temtwin
+  Building wheel for temtwin (pyproject.toml): started
+  Running command Building wheel for temtwin (pyproject.toml)
+  Running `maturin pep517 build-wheel -i C:\Users\hossa\Downloads\MicroscopyHackathon2026\CarbonNanoTubeCharacterization\.venv\Scripts\python.exe --compatibility off`
+  ðŸ\x8d¹ Building a mixed python/rust project
+  ðŸ”— Found pyo3 bindings with abi3-py3.9 support
+  ðŸ“¡ Using build options features from pyproject.toml
+     Compiling proc-macro2 v1.0.107
+     Compiling unicode-ident v1.0.27
+     Compiling quote v1.0.47
+     Compiling autocfg v1.5.1
+     Compiling libm v0.2.16
+     Compiling num-traits v0.2.19
+     Compiling windows-link v0.2.1
+     Compiling foldhash v0.2.0
+     Compiling equivalent v1.0.3
+     Compiling cfg_aliases v0.2.2
+     Compiling hashbrown v0.17.1
+     Compiling target-lexicon v0.12.16
+     Compiling syn v3.0.9
+     Compiling syn v2.0.119
+     Compiling indexmap v2.14.2
+     Compiling cfg-if v1.0.5
+     Compiling thiserror v2.0.21
+     Compiling pyo3-build-config v0.23.5
+     Compiling windows-result v0.4.1
+     Compiling windows-strings v0.5.1
+     Compiling bytemuck_derive v1.12.1
+     Compiling windows-implement v0.60.2
+     Compiling bytemuck v1.25.2
+     Compiling windows-interface v0.59.3
+     Compiling thiserror-impl v2.0.21
+     Compiling khronos_api v3.1.0
+     Compiling libc v0.2.191
+     Compiling windows-core v0.62.2
+     Compiling once_cell v1.21.4
+     Compiling zerocopy v0.8.63
+     Compiling zerocopy-derive v0.8.63
+     Compiling serde_core v1.0.229
+     Compiling xml-rs v0.8.29
+     Compiling rustc-hash v1.1.0
+     Compiling log v0.4.35
+     Compiling bitflags v2.13.2
+     Compiling gl_generator v0.14.0
+     Compiling naga-types v30.0.1
+     Compiling naga v30.0.1
+     Compiling windows-threading v0.2.1
+     Compiling libloading v0.8.9
+     Compiling unicode-width v0.2.3
+     Compiling serde v1.0.229
+     Compiling parking_lot_core v0.9.12
+     Compiling bit-vec v0.9.1
+     Compiling crossbeam-utils v0.8.23
+     Compiling ash v0.38.0+1.3.281
+     Compiling bit-set v0.10.0
+     Compiling codespan-reporting v0.13.1
+     Compiling glutin_wgl_sys v0.6.1
+     Compiling windows-future v0.3.2
+     Compiling spirv v0.4.0+sdk-1.4.341.0
+     Compiling windows-numerics v0.3.1
+     Compiling windows-collections v0.3.2
+     Compiling serde_derive v1.0.229
+     Compiling num-integer v0.1.47
+     Compiling half v2.7.1
+     Compiling static_assertions v1.1.0
+     Compiling raw-window-handle v0.6.2
+     Compiling khronos-egl v6.0.0
+     Compiling arrayvec v0.7.8
+     Compiling crossbeam-epoch v0.9.21
+     Compiling scopeguard v1.2.0
+     Compiling smallvec v1.16.4
+     Compiling allocator-api2 v0.2.21
+     Compiling lock_api v0.4.14
+     Compiling hashbrown v0.16.1
+     Compiling wgpu-types v30.0.1
+     Compiling windows v0.62.2
+     Compiling num-complex v0.4.6
+     Compiling wgpu-hal v30.0.1
+     Compiling crossbeam-deque v0.8.8
+     Compiling presser v0.3.1
+     Compiling parking_lot v0.12.5
+     Compiling ordered-float v5.5.1
+     Compiling profiling v1.0.18
+     Compiling renderdoc-sys v1.1.0
+     Compiling glow v0.17.0
+     Compiling range-alloc v0.1.5
+     Compiling rayon-core v1.13.0
+     Compiling wgpu-naga-bridge v30.0.1
+     Compiling toml_datetime v0.6.11
+     Compiling serde_spanned v0.6.9
+     Compiling wgpu-core v30.0.1
+     Compiling litrs v1.0.1
+     Compiling toml_write v0.1.2
+     Compiling strength_reduce v0.2.4
+     Compiling winnow v0.7.15
+     Compiling gpu-allocator v0.28.0
+     Compiling toml_edit v0.22.27
+     Compiling wgpu-core-deps-windows-linux-android v30.0.1
+     Compiling transpose v0.2.3
+     Compiling document-features v0.2.12
+     Compiling primal-check v0.3.4
+     Compiling pyo3-macros-backend v0.23.5
+     Compiling pyo3-ffi v0.23.5
+     Compiling wgpu v30.0.1
+     Compiling either v1.19.0
+     Compiling rayon v1.12.0
+     Compiling rustfft v6.4.1
+     Compiling toml v0.8.23
+     Compiling memoffset v0.9.1
+     Compiling matrixmultiply v0.3.11
+     Compiling heck v0.5.0
+     Compiling twin-core v0.1.0 (C:\Users\hossa\Downloads\MicroscopyHackathon2026\CarbonNanoTubeCharacterization\ext\tem_sim\crates\core)
+     Compiling tem-optics v0.1.0 (C:\Users\hossa\Downloads\MicroscopyHackathon2026\CarbonNanoTubeCharacterization\ext\tem_sim\crates\optics)
+     Compiling pyo3 v0.23.5
+     Compiling pollster v1.0.1
+     Compiling rawpointer v0.2.1
+     Compiling tem-gpu v0.1.0 (C:\Users\hossa\Downloads\MicroscopyHackathon2026\CarbonNanoTubeCharacterization\ext\tem_sim\crates\gpu)
+     Compiling pyo3-macros v0.23.5
+     Compiling indoc v2.0.8
+     Compiling unindent v0.2.4
+     Compiling tem-specimen v0.1.0 (C:\Users\hossa\Downloads\MicroscopyHackathon2026\CarbonNanoTubeCharacterization\ext\tem_sim\crates\specimen)
+     Compiling ndarray v0.16.1
+     Compiling em-detector v0.1.0 (C:\Users\hossa\Downloads\MicroscopyHackathon2026\CarbonNanoTubeCharacterization\ext\tem_sim\crates\detector)
+     Compiling tem-column v0.1.0 (C:\Users\hossa\Downloads\MicroscopyHackathon2026\CarbonNanoTubeCharacterization\ext\tem_sim\crates\column)
+     Compiling rustc-hash v2.1.3
+     Compiling numpy v0.23.0
+     Compiling tem v0.1.0 (C:\Users\hossa\Downloads\MicroscopyHackathon2026\CarbonNanoTubeCharacterization\ext\tem_sim\crates\tem)
+     Compiling temtwin-py v0.1.0 (C:\Users\hossa\Downloads\MicroscopyHackathon2026\CarbonNanoTubeCharacterization\ext\tem_sim\py)
+      Finished `release` profile [optimized] target(s) in 2m 57s
+  ðŸ“¦ Built wheel for abi3 Python â‰¥ 3.9 to C:\Users\hossa\Downloads\MicroscopyHackathon2026\CarbonNanoTubeCharacterization\ext\tem_sim\py\target\wheels\temtwin-0.1.0-cp39-abi3-win_amd64.whl
+  C:\Users\hossa\Downloads\MicroscopyHackathon2026\CarbonNanoTubeCharacterization\ext\tem_sim\py\target\wheels\temtwin-0.1.0-cp39-abi3-win_amd64.whl
+  Building wheel for temtwin (pyproject.toml): finished with status 'done'
+  Created wheel for temtwin: filename=temtwin-0.1.0-cp39-abi3-win_amd64.whl size=5682146 sha256=262efc2c6fb9632c67e5a77c22f06b66a13c7654e767cfdd97682533e9080a62
+  Stored in directory: C:\Users\hossa\AppData\Local\Temp\pip-ephem-wheel-cache-r4p0xglx\wheels\bf\d8\a3\b1e1b7ecf55f89856f177aea717d766b150999ac20cab974bc
+Successfully built temtwin
+Installing collected packages: temtwin
+Successfully installed temtwin-0.1.0

@@ -1,0 +1,531 @@
+{
+ "pixel_um": 0.03409349596178209,
+ "rect": [
+  246,
+  882,
+  363,
+  995
+ ],
+ "gains": {
+  "NE": 0.12814526259899403,
+  "NW": 0.13450828194617892,
+  "SE": 0.13429465889930978,
+  "SW": 0.1291981339454603
+ },
+ "azimuths": {
+  "NE": {
+   "coef_gx": 0.06454743400629348,
+   "coef_gy": -0.07689046891833275,
+   "sensitivity_per_unit_slope": 0.10039180966233205,
+   "empirical_compass_azimuth_deg": 229.98746557444946,
+   "nominal_compass_azimuth_deg": 45.0,
+   "deviation_from_nominal_deg": -175.01253442555054,
+   "r2": 0.2429257029801032
+  },
+  "NW": {
+   "coef_gx": -0.06425885132895333,
+   "coef_gy": 0.0813230219283294,
+   "sensitivity_per_unit_slope": 0.10364667804455709,
+   "empirical_compass_azimuth_deg": 51.685337378425466,
+   "nominal_compass_azimuth_deg": 135.0,
+   "deviation_from_nominal_deg": -83.31466262157454,
+   "r2": 0.28489666627802357
+  },
+  "SE": {
+   "coef_gx": -0.11517655230602235,
+   "coef_gy": -0.03482831236830123,
+   "sensitivity_per_unit_slope": 0.12032726018457275,
+   "empirical_compass_azimuth_deg": 343.1751743019336,
+   "nominal_compass_azimuth_deg": 315.0,
+   "deviation_from_nominal_deg": 28.175174301933623,
+   "r2": 0.26505258900933804
+  },
+  "SW": {
+   "coef_gx": 0.11488796962868221,
+   "coef_gy": 0.030395759358304648,
+   "sensitivity_per_unit_slope": 0.11884085052021871,
+   "empirical_compass_azimuth_deg": 165.18086622812947,
+   "nominal_compass_azimuth_deg": 225.0,
+   "deviation_from_nominal_deg": -59.819133771870526,
+   "r2": 0.2694701353253647
+  }
+ },
+ "raw_correlations": {
+  "D_NE_SW": {
+   "vs_gx": -0.1991411341026842,
+   "vs_gy": -0.387435974633961,
+   "vs_height": 0.05726020185077548
+  },
+  "D_NW_SE": {
+   "vs_gx": 0.205852808547086,
+   "vs_gy": 0.43005792638020623,
+   "vs_height": -0.12317700486080731
+  },
+  "Dx_nominal": {
+   "vs_gx": -0.21468626685358774,
+   "vs_gy": -0.4310648485268052,
+   "vs_height": 0.0945200327735731
+  },
+  "Dy_nominal": {
+   "vs_gx": 0.004565201521900492,
+   "vs_gy": 0.04997619031417443,
+   "vs_height": -0.10558346384267697
+  },
+  "D_saddle": {
+   "vs_gx": 0.5341372321754047,
+   "vs_gy": -0.1190899938149017,
+   "vs_height": -0.19143228181783437
+  },
+  "S": {
+   "vs_gx": 0.2349472186314954,
+   "vs_gy": -0.07661933206796724,
+   "vs_height": -0.5169836830872208
+  }
+ },
+ "folds": [
+  {
+   "model": "geometry_prior",
+   "folds": [
+    {
+     "fold": "A→B",
+     "coefficients": {
+      "kappa_x": [
+       2.19484444203352,
+       0.0020381597138051035
+      ],
+      "kappa_y": [
+       1.6795242750154205,
+       -0.001110107889998374
+      ]
+     },
+     "test_gx": {
+      "n": 199232,
+      "pearson": 0.463267532524461,
+      "spearman": 0.47599615252173694,
+      "r2": 0.212433176258787,
+      "mae": 0.01924127215965385,
+      "rmse": 0.03153384837775352,
+      "ols_slope_truth_on_pred": 0.9251994307182059,
+      "ols_intercept": 0.001025493109871772,
+      "truth_std": 0.03553311394034648,
+      "pred_std": 0.017792205087368423
+     },
+     "test_gy": {
+      "n": 199232,
+      "pearson": 0.4238797019879619,
+      "spearman": 0.3310819897986595,
+      "r2": 0.1512581678021816,
+      "mae": 0.019363969626484637,
+      "rmse": 0.03309085097800075,
+      "ols_slope_truth_on_pred": 1.6584000559854184,
+      "ols_intercept": 0.00012675583070865382,
+      "truth_std": 0.0359186604599429,
+      "pred_std": 0.009180650372397977
+     },
+     "n_eff_test": 990
+    },
+    {
+     "fold": "B→A",
+     "coefficients": {
+      "kappa_x": [
+       1.832593026006542,
+       0.0025503760107081458
+      ],
+      "kappa_y": [
+       1.9735019616227107,
+       -0.0007519475425815001
+      ]
+     },
+     "test_gx": {
+      "n": 203989,
+      "pearson": 0.5901124501075515,
+      "spearman": 0.4841680501478407,
+      "r2": 0.32568892359046575,
+      "mae": 0.020164691478280424,
+      "rmse": 0.03151165678270539,
+      "ols_slope_truth_on_pred": 1.3253176452808153,
+      "ols_intercept": -0.0017689398468228555,
+      "truth_std": 0.03837435517060588,
+      "pred_std": 0.017086609260548617
+     },
+     "test_gy": {
+      "n": 203989,
+      "pearson": 0.44731157509715813,
+      "spearman": 0.364599679882792,
+      "r2": 0.19945849756116285,
+      "mae": 0.019168392550055976,
+      "rmse": 0.03024368318118481,
+      "ols_slope_truth_on_pred": 1.051823136353758,
+      "ols_intercept": -0.0003835152093338459,
+      "truth_std": 0.03380202775146118,
+      "pred_std": 0.014375076714321918
+     },
+     "n_eff_test": 1014
+    }
+   ],
+   "pooled_out_of_fold": {
+    "gx": {
+     "n": 403221,
+     "pearson": 0.5271481198450826,
+     "spearman": 0.48145230012809426,
+     "r2": 0.274695458940593,
+     "mae": 0.01970842883896201,
+     "rmse": 0.03152262363011063,
+     "ols_slope_truth_on_pred": 1.1188123554094997,
+     "ols_intercept": -0.0003488497758682248,
+     "truth_std": 0.037013670832721245,
+     "pred_std": 0.01743964203978805
+    },
+    "gy": {
+     "n": 403221,
+     "pearson": 0.42506539242838653,
+     "spearman": 0.3459837678758466,
+     "r2": 0.17456753571632733,
+     "mae": 0.019265027427929488,
+     "rmse": 0.031682466900207866,
+     "ols_slope_truth_on_pred": 1.225380804572695,
+     "ols_intercept": -2.194586719770451e-05,
+     "truth_std": 0.03487210927971778,
+     "pred_std": 0.012096588065093516
+    }
+   }
+  },
+  {
+   "model": "free_linear_3feature",
+   "folds": [
+    {
+     "fold": "A→B",
+     "coefficients": {
+      "coef_gx": [
+       -0.5786584123764009,
+       -0.09321914046172175,
+       2.9816795328681396,
+       0.001485724058039589
+      ],
+      "coef_gy": [
+       -0.8642313670358266,
+       2.012366048979844,
+       -0.9876735224742705,
+       -0.0009417300981277871
+      ]
+     },
+     "test_gx": {
+      "n": 199232,
+      "pearson": 0.47594224958046705,
+      "spearman": 0.5003330987542995,
+      "r2": 0.22600250638651243,
+      "mae": 0.019080038835523203,
+      "rmse": 0.03126101290146062,
+      "ols_slope_truth_on_pred": 0.988353160378872,
+      "ols_intercept": 0.0007917037217908718,
+      "truth_std": 0.03553311394034648,
+      "pred_std": 0.017110999247358788
+     },
+     "test_gy": {
+      "n": 199232,
+      "pearson": 0.4832143390969221,
+      "spearman": 0.38355013566735,
+      "r2": 0.21411109361310265,
+      "mae": 0.01862223635948269,
+      "rmse": 0.031842027347144114,
+      "ols_slope_truth_on_pred": 1.4036661022682169,
+      "ols_intercept": 0.0001541440019539657,
+      "truth_std": 0.0359186604599429,
+      "pred_std": 0.012365057293434222
+     },
+     "n_eff_test": 990
+    },
+    {
+     "fold": "B→A",
+     "coefficients": {
+      "coef_gx": [
+       -0.8804721483883379,
+       -0.07304201571235151,
+       2.6251119410647425,
+       0.001495911103882735
+      ],
+      "coef_gy": [
+       -0.9133343864557979,
+       1.939869025620424,
+       -1.2489951956162963,
+       -0.0006350907075927159
+      ]
+     },
+     "test_gx": {
+      "n": 203989,
+      "pearson": 0.5940612670798925,
+      "spearman": 0.501497042025617,
+      "r2": 0.3429936195238694,
+      "mae": 0.019897933820390096,
+      "rmse": 0.031104690504323917,
+      "ols_slope_truth_on_pred": 1.1912827992267032,
+      "ols_intercept": -0.001164451653062798,
+      "truth_std": 0.03837435517060588,
+      "pred_std": 0.019136277356494997
+     },
+     "test_gy": {
+      "n": 203989,
+      "pearson": 0.49475653238489886,
+      "spearman": 0.39305240467055236,
+      "r2": 0.23854121383414695,
+      "mae": 0.01853098385124601,
+      "rmse": 0.029496192237675453,
+      "ols_slope_truth_on_pred": 1.1856822499104553,
+      "ols_intercept": -0.0004687969898248068,
+      "truth_std": 0.03380202775146118,
+      "pred_std": 0.014104768827528702
+     },
+     "n_eff_test": 1014
+    }
+   ],
+   "pooled_out_of_fold": {
+    "gx": {
+     "n": 403221,
+     "pearson": 0.5411517722024525,
+     "spearman": 0.5009166887503329,
+     "r2": 0.29028434541741344,
+     "mae": 0.01949381088625472,
+     "rmse": 0.031182027542464553,
+     "ols_slope_truth_on_pred": 1.1027068668251379,
+     "ols_intercept": -0.0002183909642353736,
+     "truth_std": 0.037013670832721245,
+     "pred_std": 0.018164404493566585
+    },
+    "gy": {
+     "n": 403221,
+     "pearson": 0.4872885167284602,
+     "spearman": 0.387197539868894,
+     "r2": 0.22609232790413225,
+     "mae": 0.018576071829602817,
+     "rmse": 0.03067769977860633,
+     "ols_slope_truth_on_pred": 1.279766025082151,
+     "ols_intercept": -0.00012346428150434747,
+     "truth_std": 0.03487210927971778,
+     "pred_std": 0.013278035260402865
+    }
+   }
+  }
+ ],
+ "height_validation": {
+  "model": "geometry_prior",
+  "all_valid_excluding_mask": {
+   "n": 403221,
+   "pearson": 0.7623695891975699,
+   "spearman": 0.6039689607919397,
+   "r2": 0.5676207038277906,
+   "mae": 0.02306958729310979,
+   "rmse": 0.030875336773223034,
+   "ols_slope_truth_on_pred": 0.8673822257065064,
+   "ols_intercept": -4.780757701576896e-17,
+   "truth_std": 0.04695472033896442,
+   "pred_std": 0.04126998432155525
+  },
+  "all_valid": {
+   "n": 403221,
+   "pearson": 0.7623695891975699,
+   "spearman": 0.6039689607919397,
+   "r2": 0.5676207038277906,
+   "mae": 0.02306958729310979,
+   "rmse": 0.030875336773223034,
+   "ols_slope_truth_on_pred": 0.8673822257065064,
+   "ols_intercept": -4.780757701576896e-17,
+   "truth_std": 0.04695472033896442,
+   "pred_std": 0.04126998432155525
+  },
+  "local_relief_highpass_3um_excluding_mask": {
+   "n": 403221,
+   "pearson": 0.7354663131694014,
+   "spearman": 0.655621001727105,
+   "r2": 0.5406010095099718,
+   "mae": 0.012402263890117943,
+   "rmse": 0.019194396740180548,
+   "ols_slope_truth_on_pred": 1.0245141924117274,
+   "ols_intercept": 2.0488961578186739e-19,
+   "truth_std": 0.02831910012528627,
+   "pred_std": 0.020329385689026376
+  },
+  "local_relief_highpass_3um_all": {
+   "n": 403221,
+   "pearson": 0.7354663131694014,
+   "spearman": 0.655621001727105,
+   "r2": 0.5406010095099718,
+   "mae": 0.012402263890117943,
+   "rmse": 0.019194396740180548,
+   "ols_slope_truth_on_pred": 1.0245141924117274,
+   "ols_intercept": 2.0488961578186739e-19,
+   "truth_std": 0.02831910012528627,
+   "pred_std": 0.020329385689026376
+  },
+  "sign_agreement_fraction": 0.6597473841888195
+ },
+ "vendor_sfs_validation": {
+  "absolute_um": {
+   "n": 403221,
+   "pearson": 0.8132689553980383,
+   "spearman": 0.7054943792620428,
+   "r2": -0.9742191532799906,
+   "mae": 0.04521985052223965,
+   "rmse": 0.06597462627155352,
+   "ols_slope_truth_on_pred": 0.38871756660574847,
+   "ols_intercept": 5.408275455973267e-16,
+   "truth_std": 0.04695472033896442,
+   "pred_std": 0.0982379486847505
+  },
+  "absolute_um_including_excluded": {
+   "n": 403221,
+   "pearson": 0.8132689553980383,
+   "spearman": 0.7054943792620428,
+   "r2": -0.9742191532799906,
+   "mae": 0.04521985052223965,
+   "rmse": 0.06597462627155352,
+   "ols_slope_truth_on_pred": 0.38871756660574847,
+   "ols_intercept": 5.408275455973267e-16,
+   "truth_std": 0.04695472033896442,
+   "pred_std": 0.0982379486847505
+  },
+  "note": "Both plane-levelled over the overlap; vendor heights used as stored (labelled µm).",
+  "slope_gx": {
+   "n": 403221,
+   "pearson": 0.5396600752160772,
+   "spearman": 0.5383695846663403,
+   "r2": 0.030198372820865127,
+   "mae": 0.02243939426455981,
+   "rmse": 0.0364505102919919,
+   "ols_slope_truth_on_pred": 0.5315589065748432,
+   "ols_intercept": 0.003828472360451343,
+   "truth_std": 0.037013670832721245,
+   "pred_std": 0.03757777386201498
+  },
+  "slope_gy": {
+   "n": 403221,
+   "pearson": 0.4889731213114519,
+   "spearman": 0.4157496954366842,
+   "r2": 0.12473312575221118,
+   "mae": 0.021336610918091893,
+   "rmse": 0.032624845456818166,
+   "ols_slope_truth_on_pred": 0.691466802008743,
+   "ols_intercept": 0.006208853962362573,
+   "truth_std": 0.03487210927971778,
+   "pred_std": 0.024659931715712406
+  }
+ },
+ "sum_signal_vs_height": {
+  "S_vs_height_pearson": -0.5169836830872208,
+  "S_vs_slope_magnitude_pearson": -0.3337343976243955
+ },
+ "saddle_control": {
+  "D_saddle_vs_gx": 0.5341372321754047,
+  "D_saddle_vs_gy": -0.1190899938149017,
+  "interpretation": "(NE+SW)−(NW+SE) is tilt-insensitive only if NE/SW and NW/SE are opposite detectors; a strong correlation shows they are not (see empirical azimuths)."
+ },
+ "agreement_regions": [
+  {
+   "region_id": "D1-001",
+   "centroid_px_ref": [
+    731.3558176626575,
+    450.0457540103841
+   ],
+   "area_um2": 239.7694676919169,
+   "mean_local_r": 0.18159058201644343,
+   "median_slope_error": 0.016260314459590017,
+   "median_afm_slope": 0.016235603963849092,
+   "diagnostics": {
+    "compositional_edge_fraction": 0.060985955777910286,
+    "steep_slope_beyond_tip_limit_fraction": 0.0,
+    "registration_height_error_um": 0.002804073009539297,
+    "registration_slope_feature_ratio": 0.633226884154624,
+    "excluded_region_fraction": 0.0,
+    "relief_to_noise": 3.516667655929341
+   },
+   "possible_reasons": [
+    "registration σ comparable to the width of slope features (thin scratches)"
+   ]
+  },
+  {
+   "region_id": "D1-002",
+   "centroid_px_ref": [
+    741.9849571858366,
+    858.2173108076834
+   ],
+   "area_um2": 5.02258550345784,
+   "mean_local_r": 0.18810999423397504,
+   "median_slope_error": 0.014932297772161984,
+   "median_afm_slope": 0.020267967365168796,
+   "diagnostics": {
+    "compositional_edge_fraction": 0.08562832677620921,
+    "steep_slope_beyond_tip_limit_fraction": 0.0,
+    "registration_height_error_um": 0.0035005079191041902,
+    "registration_slope_feature_ratio": 0.633226884154624,
+    "excluded_region_fraction": 0.0,
+    "relief_to_noise": 3.9340856578222594
+   },
+   "possible_reasons": [
+    "registration σ comparable to the width of slope features (thin scratches)"
+   ]
+  }
+ ],
+ "agreement_summary": {
+  "noise_floor_slope": 0.009534646254918785,
+  "fraction_not_testable": 0.016951002055944506,
+  "fraction_disagree": 0.5225050282599368,
+  "fraction_weak": 0.28480163483548726,
+  "fraction_agree": 0.1757423348486314,
+  "definition": "1-µm Gaussian-window Pearson r of predicted vs AFM slopes; testable where local RMS AFM slope > 2× BSD slope noise floor; agree r≥0.6, weak 0.3–0.6, disagree <0.3"
+ },
+ "registration_sensitivity": {
+  "sigma_um": 0.17271134574254024,
+  "perturbations": [
+   {
+    "dx_um": 0.17271134574254024,
+    "dy_um": 0,
+    "gx_pearson": 0.4507951227199746,
+    "gy_pearson": 0.3514747435110764
+   },
+   {
+    "dx_um": -0.17271134574254024,
+    "dy_um": 0,
+    "gx_pearson": 0.5525845122264347,
+    "gy_pearson": 0.4619718464067617
+   },
+   {
+    "dx_um": 0,
+    "dy_um": 0.17271134574254024,
+    "gx_pearson": 0.5384399714592799,
+    "gy_pearson": 0.4248161536813048
+   },
+   {
+    "dx_um": 0,
+    "dy_um": -0.17271134574254024,
+    "gx_pearson": 0.49464982027581855,
+    "gy_pearson": 0.33140689511973315
+   }
+  ],
+  "gx_pearson_range": [
+   0.4507951227199746,
+   0.5525845122264347
+  ],
+  "gy_pearson_range": [
+   0.33140689511973315,
+   0.4619718464067617
+  ]
+ },
+ "repeatability": {
+  "fast_axis_shift_px": 0.6901653270225014,
+  "fast_axis_shift_um": 0.03041267432775244,
+  "correlation_at_shift": 0.9960899198357808,
+  "height_difference_rms_um": 0.004791677310467529,
+  "height_difference_mad_um": 0.003534453990430371,
+  "single_pass_noise_estimate_um": 0.003388227519489307
+ },
+ "notes": [
+  "Slope maps smoothed with σ = 0.1 µm before comparison (common resolution).",
+  "Autocorrelation length of AFM gx ≈ 8 px; effective independent samples reported per fold.",
+  "Full-field BSD height estimate: κx=2.014, κy=1.827 (mean of folds); relative heights only."
+ ],
+ "azimuths_from_pipeline": {
+  "NE": 225.0,
+  "NW": 45.0,
+  "SE": 315.0,
+  "SW": 135.0
+ }
+}

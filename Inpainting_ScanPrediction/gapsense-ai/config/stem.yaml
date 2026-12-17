@@ -1,0 +1,38 @@
+# GapSense AI - STEM lattice config. NOTE: trained and tested on SYNTHETIC lattices only
+# (the official dataset contains no STEM images). Fourier-amplitude loss preserves periodicity.
+name: stem_synthetic
+modality: STEM
+data:
+  n_train: 400
+  n_val: 24
+  seed_train: 1
+  seed_val: 2
+  temporal: false
+masks:
+  bank: data/mask_bank_128.npz
+  bank_size: 6000
+  fmin: 0.1
+  fmax: 0.85
+model:
+  base: 32
+  depth: 4
+  attention: true
+  prefill: harmonic_cg
+train:
+  patch: 128
+  batch: 24
+  iters: 3000
+  lr: 0.001
+  weight_decay: 0.0001
+  amp: true
+  val_every: 1000
+loss:
+  beta: 1.0
+  w_nll: 1.0
+  w_l1: 0.2
+  w_grad: 0.0
+  w_tv: 0.0
+  w_fft: 0.5
+ensemble:
+  members: 3
+  out_dir: outputs/models/stem_fft

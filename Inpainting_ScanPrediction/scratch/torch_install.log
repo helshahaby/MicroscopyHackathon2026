@@ -1,0 +1,30 @@
+Looking in indexes: https://download.pytorch.org/whl/cu126
+Collecting torch
+  Downloading https://download-r2.pytorch.org/whl/cu126/torch-2.14.1%2Bcu126-cp311-cp311-win_amd64.whl.metadata (37 kB)
+Requirement already satisfied: filelock in c:\users\hossa\appdata\local\programs\python\python311\lib\site-packages (from torch) (4.3.1)
+Requirement already satisfied: typing-extensions>=4.10.0 in c:\users\hossa\appdata\local\programs\python\python311\lib\site-packages (from torch) (4.16.0)
+Collecting setuptools>=77.0.3 (from torch)
+  Downloading https://download.pytorch.org/whl/setuptools-78.1.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting sympy>=1.13.3 (from torch)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Requirement already satisfied: networkx>=2.5.1 in c:\users\hossa\appdata\local\programs\python\python311\lib\site-packages (from torch) (3.6.1)
+Requirement already satisfied: jinja2 in c:\users\hossa\appdata\local\programs\python\python311\lib\site-packages (from torch) (3.1.6)
+Requirement already satisfied: fsspec>=0.8.5 in c:\users\hossa\appdata\local\programs\python\python311\lib\site-packages (from torch) (2026.9.0)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Requirement already satisfied: MarkupSafe>=2.0 in c:\users\hossa\appdata\local\programs\python\python311\lib\site-packages (from jinja2->torch) (3.0.4)
+Downloading https://download-r2.pytorch.org/whl/cu126/torch-2.14.1%2Bcu126-cp311-cp311-win_amd64.whl (2602.8 MB)
+   ---------------------------------------- 2.6/2.6 GB 7.0 MB/s eta 0:00:00
+Downloading https://download.pytorch.org/whl/setuptools-78.1.0-py3-none-any.whl (1.3 MB)
+   ---------------------------------------- 1.3/1.3 MB 5.3 MB/s eta 0:00:00
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ---------------------------------------- 6.3/6.3 MB 1.1 MB/s eta 0:00:00
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ---------------------------------------- 536.2/536.2 kB 2.1 MB/s eta 0:00:00
+Installing collected packages: mpmath, sympy, setuptools, torch
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 65.5.0
+    Uninstalling setuptools-65.5.0:
+      Successfully uninstalled setuptools-65.5.0
+ERROR: Could not install packages due to an OSError: [Errno 28] No space left on device
+

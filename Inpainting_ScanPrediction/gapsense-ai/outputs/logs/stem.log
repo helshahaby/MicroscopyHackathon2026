@@ -1,0 +1,32 @@
+  1/30
+  11/30
+  21/30
+                  PSNR    SSIM  Pearson  spectrum_error  lattice_spacing_err_pct  lattice_angle_err_deg  bragg_intensity_ratio  coverage_90
+method                                                                                                                                     
+ensemble_fft   26.3092  0.9190   0.9325          0.1883                   0.0000                 0.0000                 0.9771       0.9092
+linear         21.8719  0.7447   0.7207          0.1493                   0.0000                 0.0000                 0.8064          NaN
+navier_stokes  21.4160  0.7387   0.7139          0.1815                   0.0231                 0.0008                 0.7760          NaN
+unet_fft       26.2170  0.9164   0.9302          0.1859                   0.0000                 0.0000                 0.9756       0.9107
+unet_nofft     26.1718  0.9153   0.9290          0.1927                   0.0000                 0.0000                 0.9761       0.9097
+                               PSNR  bragg_intensity_ratio
+pattern       method                                      
+irregular     ensemble_fft   23.438                  0.912
+              linear         16.062                  0.487
+              navier_stokes  16.118                  0.496
+              unet_fft       23.180                  0.907
+              unet_nofft     23.037                  0.907
+random_lines  ensemble_fft   27.157                  0.998
+              linear         21.964                  0.869
+              navier_stokes  21.304                  0.834
+              unet_fft       27.114                  0.998
+              unet_nofft     27.095                  0.998
+random_pixels ensemble_fft   27.302                  0.999
+              linear         24.703                  0.930
+              navier_stokes  23.807                  0.882
+              unet_fft       27.259                  0.999
+              unet_nofft     27.253                  0.999
+regular_lines ensemble_fft   27.338                  0.999
+              linear         24.758                  0.940
+              navier_stokes  24.435                  0.892
+              unet_fft       27.315                  0.999
+              unet_nofft     27.302                  1.000

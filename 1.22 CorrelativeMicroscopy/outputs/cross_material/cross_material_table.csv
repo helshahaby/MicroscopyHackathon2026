@@ -1,0 +1,4 @@
+material,display_name,fields,n_features,n_channels,median_equivalent_diameter_um,registration_reliable/uncertain/failed,median_registration_sigma_um,median_detection_confidence,fraction_features_with_afm,demo1_height_r,retrospective_spearman,top_recommendation
+brass,Duplex Cu–Zn brass,main,147,19,0.35334060315841354,3/0/0,0.20722940659669817,1.0,0.6598639455782312,main: 0.85,main: 0.15,EDS point spectrum / high-dwell EDS map on the feature @ BR-PB-004
+polymer,Phase-separated PS/LDPE on Si,"fine, broad",287,17,1.1322162513919696,2/2/3,0.17271134574254024,1.0,0.2926829268292683,fine: 0.46; broad: 0.76,fine: 0.50; broad: -0.15,AFM topography + FIRE mechanical line/area scan across the boundary @ POB-RB-001
+superconducting_wire,Nb3Sn superconducting wire cross-section,"field60, overview700",587,12,2.8546877460268414,4/1/1,0.2667784014161789,1.0,0.06814310051107325,n/a (no BSD),field60: 0.91,EDS point spectrum / high-dwell EDS map on the feature @ WO-Al-038

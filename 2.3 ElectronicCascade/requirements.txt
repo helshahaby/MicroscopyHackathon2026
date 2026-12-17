@@ -1,0 +1,16 @@
+cascade-hunters @ git+https://github.com/omniscale-ai/cascade-hunters
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+pandas>=2.0
+scikit-learn>=1.4
+lightgbm>=4.0
+joblib
+huggingface_hub>=0.23
+streamlit>=1.35
+plotly>=5.20
+pypdf
+jupyter
+nbconvert
+nbformat
+ipykernel

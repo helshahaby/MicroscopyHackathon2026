@@ -1,0 +1,5 @@
+[stem_synthetic m0] 3.50 M params, 400 train images, 336 val cases, device=cuda
+  it  1000 loss 0.0093 val_mse 3.739e-03 val_nll -2.560 (292s)
+  it  2000 loss 0.0090 val_mse 3.311e-03 val_nll -2.600 (744s)
+  it  3000 loss 0.0091 val_mse 3.143e-03 val_nll -2.616 (1414s)
+[done] best val_mse 3.143e-03 at it 3000 -> C:\Users\hossa\Downloads\MicroscopyHackathon2026\Inpainting_ScanPrediction\gapsense-ai\outputs\models\stem_fft\member_0.pt

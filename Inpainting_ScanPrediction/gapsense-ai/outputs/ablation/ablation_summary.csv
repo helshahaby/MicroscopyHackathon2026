@@ -1,0 +1,29 @@
+ablation,A,B,PSNR_A,PSNR_B,delta_dB,scope
+classical → single U-Net,laplace,unet,32.4531449047086,33.00868983085138,0.5555449261427796,all test cases
+linear → single U-Net,linear,unet,32.62608249374214,33.00868983085138,0.382607337109242,all test cases
+single U-Net → 5-member ensemble,unet,ensemble,33.00868983085138,33.08400832060286,0.07531848975148137,all test cases
+U-Net without → with gradient loss,unet_nograd,unet,32.797362343636394,33.00868983085138,0.2113274872149873,"same seed, all test cases"
+"spatial (png-only) → temporal, single model",unet_pngonly,temporal_m0,37.229423076144954,38.75842507428392,1.5290019981389662,png_2020-06-04 frames with a predecessor (previous frame fully scanned)
+spatial ensemble → temporal ensemble,ensemble,temporal,36.99344100207457,39.11667919477726,2.1232381927026935,png_2020-06-04 frames with a predecessor (previous frame fully scanned)
+Laplace → temporal ensemble,laplace,temporal,36.25261442719269,39.11667919477726,2.8640647675845727,png_2020-06-04 frames with a predecessor (previous frame fully scanned)
+gradient loss: gradient_Pearson,unet_nograd,unet,0.7159542764900734,0.7189007823763337,0.002946505886260331,texture metric (not dB)
+gradient loss: grad_mag_ratio,unet_nograd,unet,0.8164054575340065,0.8027665060567118,-0.013638951477294659,texture metric (not dB)
+gradient loss: spectrum_error,unet_nograd,unet,0.20731780649540985,0.19662893146407653,-0.010688875031333311,texture metric (not dB)
+calibration scale: coverage_90,ensemble_raw,ensemble,0.9599525743994098,0.9127053933298823,-0.04724718106952752,"coverage (ideal 0.90), not dB"
+scanning regular → uncertainty_structure (+10% lines),regular,uncertainty_structure,40.26648637394212,43.5669910788855,3.3005047049433784,acquisition A
+scanning structure → uncertainty_structure (+10% lines),structure,uncertainty_structure,43.489638095282885,43.5669910788855,0.07735298360261567,acquisition A
+scanning uncertainty → uncertainty_structure (+10% lines),uncertainty,uncertainty_structure,43.486235178281916,43.5669910788855,0.08075590060358451,acquisition A
+scanning random → regular (+10% lines),random,regular,38.92357857889322,40.26648637394212,1.3429077950489017,acquisition A
+scanning regular → uncertainty_structure (+20% lines),regular,uncertainty_structure,41.961918370540396,46.208453190736286,4.24653482019589,acquisition A
+scanning structure → uncertainty_structure (+20% lines),structure,uncertainty_structure,46.25921183732905,46.208453190736286,-0.050758646592761636,acquisition A
+scanning uncertainty → uncertainty_structure (+20% lines),uncertainty,uncertainty_structure,46.047905489937875,46.208453190736286,0.16054770079841063,acquisition A
+scanning random → regular (+20% lines),random,regular,38.35843910030384,41.961918370540396,3.603479270236555,acquisition A
+scanning regular → uncertainty_structure (+30% lines),regular,uncertainty_structure,43.436884653844885,50.02999593539093,6.593111281546044,acquisition A
+scanning structure → uncertainty_structure (+30% lines),structure,uncertainty_structure,50.07640436630649,50.02999593539093,-0.04640843091556235,acquisition A
+scanning uncertainty → uncertainty_structure (+30% lines),uncertainty,uncertainty_structure,49.726453236706035,50.02999593539093,0.30354269868489325,acquisition A
+scanning random → regular (+30% lines),random,regular,40.44830070563823,43.436884653844885,2.988583948206653,acquisition A
+STEM Fourier loss: PSNR,unet_nofft,unet_fft,26.171773799710643,26.217013346854312,0.04523954714366951,synthetic STEM
+STEM Fourier loss: spectrum_error,unet_nofft,unet_fft,0.19273116285791725,0.18591307321997472,-0.0068180896379425315,synthetic STEM
+STEM Fourier loss: lattice_spacing_err_pct,unet_nofft,unet_fft,0.0,0.0,0.0,synthetic STEM
+STEM Fourier loss: lattice_angle_err_deg,unet_nofft,unet_fft,0.0,0.0,0.0,synthetic STEM
+STEM Fourier loss: bragg_intensity_ratio,unet_nofft,unet_fft,0.9760763400528965,0.9755521641015578,-0.0005241759513386901,synthetic STEM

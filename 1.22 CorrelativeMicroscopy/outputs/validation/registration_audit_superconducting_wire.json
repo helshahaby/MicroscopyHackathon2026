@@ -1,0 +1,1163 @@
+[
+ {
+  "material": "superconducting_wire",
+  "pair": "AFM 20 µm → SE 60 µm",
+  "reference": "se",
+  "moving": "afm_topography",
+  "image_characteristics": {
+   "ref_pixel_um": 0.06001500375093773,
+   "mov_pixel_um": 0.04008016032064128,
+   "ref_fov_um": [
+    59.954988747186796,
+    59.954988747186796
+   ],
+   "mov_fov_um": [
+    20.0,
+    20.0
+   ],
+   "working_pixel_um": 0.06,
+   "representation": "highpass",
+   "highpass_um": 1.5,
+   "metadata_scale_factor": 1.0,
+   "pixel_ratio": 0.6678356713426854
+  },
+  "methods": [
+   {
+    "method": "intensity",
+    "family": "intensity",
+    "status": "ok",
+    "offset_um": [
+     5.291738832837005,
+     18.69476819548049
+    ],
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "peak_ncc": 0.46958930741608307,
+     "peak_z": 10.964625835045046,
+     "peak_ratio": 1.6734575935599358,
+     "nmi_registered": 1.0252681125925012,
+     "nmi_stage": 1.0030475020930072,
+     "polarity": "polarity=positive"
+    },
+    "note": ""
+   },
+   {
+    "method": "multiscale (coarse 4× → fine)",
+    "family": "multiscale",
+    "status": "ok",
+    "offset_um": [
+     5.291738832837005,
+     18.69476819548049
+    ],
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "coarse_offset_um": [
+      5.2633305145691125,
+      18.66531780558363
+     ],
+     "coarse_z": 10.626709828744577,
+     "fine_ncc": 0.46958930741608307,
+     "refinement_shift_um": 0.04091891997458968
+    },
+    "note": ""
+   },
+   {
+    "method": "SIFT + RANSAC similarity",
+    "family": "feature",
+    "status": "failed",
+    "offset_um": null,
+    "scale": null,
+    "rotation_deg": null,
+    "metrics": {
+     "ratio_test_matches": 3
+    },
+    "note": "too few ratio-test matches (modalities may not share keypoint structure)"
+   }
+  ],
+  "consensus_offset_um": [
+   5.291738832837005,
+   18.69476819548049
+  ],
+  "consensus_sigma_um": 0.1199703393158116,
+  "tolerance_um": 0.8968115799819032,
+  "agreement": {
+   "families_ok": [
+    "intensity",
+    "multiscale"
+   ],
+   "pairwise_distance_um": {
+    "intensity↔multiscale": 0.0
+   },
+   "families_agreeing_with_intensity": [
+    "intensity",
+    "multiscale"
+   ]
+  },
+  "landmark": {
+   "status": "ok",
+   "n_ref": 60,
+   "n_mov": 50,
+   "n_matched": 28,
+   "expected_matches_by_chance": 15.109849326033752,
+   "mean_residual_um": [
+    0.015000000000000003,
+    0.17785714285714288
+   ],
+   "rms_residual_um": 0.5630782741832105,
+   "match_significant": false
+  },
+  "local_distortion": {
+   "status": "ok",
+   "n_subfields": 8,
+   "shift_um": [
+    [
+     0.030119265583210788,
+     -0.12226270765621165
+    ],
+    [
+     0.12412800383503508,
+     0.089140630514961
+    ],
+    [
+     0.04736988626319998,
+     0.35509201072040925
+    ],
+    [
+     -0.18575637564014072,
+     -0.11788027440555084
+    ],
+    [
+     -0.0737439177367969,
+     0.18807360918201196
+    ],
+    [
+     -0.14717461411688873,
+     0.48546297689588186
+    ],
+    [
+     -0.4979631675610505,
+     -0.1435262807583183
+    ],
+    [
+     -0.3883808782165624,
+     0.11515259462355402
+    ]
+   ],
+   "subfield_centres_um": [
+    [
+     -6.248705505084736,
+     -25.41061585447637
+    ],
+    [
+     -0.5487055050847367,
+     -25.41061585447637
+    ],
+    [
+     5.151294494915263,
+     -25.41061585447637
+    ],
+    [
+     -6.248705505084736,
+     -19.71061585447637
+    ],
+    [
+     -0.5487055050847367,
+     -19.71061585447637
+    ],
+    [
+     5.151294494915263,
+     -19.71061585447637
+    ],
+    [
+     -6.248705505084736,
+     -14.01061585447637
+    ],
+    [
+     -0.5487055050847367,
+     -14.01061585447637
+    ]
+   ],
+   "translation_spread_um": 0.2974280510550479,
+   "affine_linear_terms": {
+    "dxdx": 0.0051247220683585636,
+    "dxdy": -0.042879861300745295,
+    "dydx": 0.04842803951685539,
+    "dydy": 0.0023880433136304067
+   },
+   "implied_scale_error": 0.003756382690994485,
+   "implied_rotation_rad": 0.04565395040880034,
+   "nonrigid_residual_rms_um": 0.06358348630342303,
+   "max_residual_um": 0.10057019371347842
+  },
+  "sensitivity": {
+   "variants": [
+    {
+     "variant": "highpass 0.75 µm",
+     "offset_um": [
+      5.26372337192613,
+      18.724096638952638
+     ],
+     "z": 12.430160488992938
+    },
+    {
+     "variant": "highpass 3 µm",
+     "offset_um": [
+      5.302531080546238,
+      18.705000096407034
+     ],
+     "z": 10.904527682693814
+    },
+    {
+     "variant": "representation gradmag",
+     "offset_um": [
+      4.987480438607928,
+      18.94047122437058
+     ],
+     "z": 11.766665789082161
+    },
+    {
+     "variant": "initialisation offset (1.0, 1.0) µm",
+     "offset_um": [
+      5.291738832837005,
+      18.69476819548049
+     ],
+     "z": 7.107805713771986,
+     "note": "converged to interior peak"
+    },
+    {
+     "variant": "initialisation offset (-1.0, -1.0) µm",
+     "offset_um": [
+      5.291738832837005,
+      18.69476819548049
+     ],
+     "z": 8.540402127659549,
+     "note": "converged to interior peak"
+    }
+   ],
+   "max_deviation_um": 0.39107946617614847,
+   "representation_dependence_um": 0.39107946617614847,
+   "n_variants_failed": 0
+  },
+  "overlap": {
+   "overlap_area_um2": 392.03999999999996,
+   "fraction_of_moving_fov": 0.9800999999999999
+  },
+  "decision": "ACCEPTED_WITH_LIMITATIONS",
+  "allowed_uses": [
+   "feature-level statistics for features larger than ~4σ",
+   "overlays (visual)",
+   "pixel-level comparison only with σ-propagation and sensitivity analysis"
+  ],
+  "reasons": [
+   "no confirmation by a similarity-independent family (feature matching failed/skipped and landmarks not significant); multiscale agreement shares the NCC similarity measure"
+  ],
+  "recovery_attempts": [],
+  "recommended_recovery_action": "",
+  "pipeline_result": {
+   "pair": "field20:afm_topography->se60",
+   "reference": "se",
+   "moving": "afm_topography",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "reliable",
+   "world_offset_um": [
+    5.2972414340892335,
+    18.701700579200423
+   ],
+   "transform_world": [
+    [
+     1.0,
+     0.0,
+     5.2972414340892335
+    ],
+    [
+     0.0,
+     1.0,
+     18.701700579200423
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "peak_ncc": 0.46266559428433257,
+   "peak_z": 10.996328074439111,
+   "peak_ratio": 1.6869910362331413,
+   "overlap_px": 108900,
+   "bootstrap_sigma_um": [
+    0.2098080274287064,
+    0.20611333309948118
+   ],
+   "bootstrap_n_agree": 9,
+   "bootstrap_n": 9,
+   "nmi_stage": 1.0026196916248364,
+   "nmi_registered": 1.0235025093371106,
+   "pixel_um": 0.06,
+   "comparison": {
+    "stage_coordinate_offset_note": "offset relative to stored stage coordinates of the 20 µm AFM; AFM is nested in the 60 µm field by metadata"
+   },
+   "notes": [
+    "polarity=positive"
+   ],
+   "sigma_um": 0.2941124180562638
+  },
+  "pipeline_consistency": "consistent: pipeline offset differs from audit consensus by 0.009 µm (tolerance 0.897 µm)"
+ },
+ {
+  "material": "superconducting_wire",
+  "pair": "'60 µm' AFM (scale-corrected) → SE 60 µm",
+  "reference": "se",
+  "moving": "afm_labelled_60um",
+  "image_characteristics": {
+   "ref_pixel_um": 0.06001500375093773,
+   "mov_pixel_um": 0.12024048096192384,
+   "ref_fov_um": [
+    59.954988747186796,
+    59.954988747186796
+   ],
+   "mov_fov_um": [
+    60.0,
+    60.0
+   ],
+   "working_pixel_um": 0.06,
+   "representation": "highpass",
+   "highpass_um": 1.5,
+   "metadata_scale_factor": 0.3369191904183061,
+   "pixel_ratio": 2.003507014028056
+  },
+  "methods": [
+   {
+    "method": "intensity",
+    "family": "intensity",
+    "status": "ok",
+    "offset_um": [
+     1.1267321491472764,
+     1.6343606556534809
+    ],
+    "scale": 0.3369191904183061,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "peak_ncc": 0.47082779236782274,
+     "peak_z": 11.165088448837933,
+     "peak_ratio": 1.6932887853629612,
+     "nmi_registered": 1.029519352347656,
+     "nmi_stage": 1.0009185620977417,
+     "polarity": "polarity=positive"
+    },
+    "note": ""
+   },
+   {
+    "method": "multiscale (coarse 4× → fine)",
+    "family": "multiscale",
+    "status": "ok",
+    "offset_um": [
+     1.1267321491472764,
+     1.6343606556534809
+    ],
+    "scale": 0.3369191904183061,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "coarse_offset_um": [
+      1.1401256473649006,
+      1.6298003161673442
+     ],
+     "coarse_z": 11.142911184946339,
+     "fine_ncc": 0.47082779236782274,
+     "refinement_shift_um": 0.01414858617439641
+    },
+    "note": ""
+   },
+   {
+    "method": "SIFT + RANSAC similarity",
+    "family": "feature",
+    "status": "failed",
+    "offset_um": null,
+    "scale": null,
+    "rotation_deg": null,
+    "metrics": {
+     "ratio_test_matches": 2
+    },
+    "note": "too few ratio-test matches (modalities may not share keypoint structure)"
+   }
+  ],
+  "consensus_offset_um": [
+   1.1267321491472764,
+   1.6343606556534809
+  ],
+  "consensus_sigma_um": 0.12390990181136731,
+  "tolerance_um": 0.9521048239343121,
+  "agreement": {
+   "families_ok": [
+    "intensity",
+    "multiscale"
+   ],
+   "pairwise_distance_um": {
+    "intensity↔multiscale": 0.0
+   },
+   "families_agreeing_with_intensity": [
+    "intensity",
+    "multiscale"
+   ]
+  },
+  "landmark": {
+   "status": "ok",
+   "n_ref": 60,
+   "n_mov": 52,
+   "n_matched": 32,
+   "expected_matches_by_chance": 15.343418760323141,
+   "mean_residual_um": [
+    0.0225,
+    0.144375
+   ],
+   "rms_residual_um": 0.545286621878806,
+   "match_significant": false
+  },
+  "local_distortion": {
+   "status": "ok",
+   "n_subfields": 9,
+   "shift_um": [
+    [
+     -0.049404424570652736,
+     -0.21966586875993016
+    ],
+    [
+     0.10589154886613072,
+     0.007881465959799243
+    ],
+    [
+     0.08081819391985277,
+     0.2657364301662369
+    ],
+    [
+     -0.26543553834560385,
+     -0.13649994173691082
+    ],
+    [
+     -0.08547546339462428,
+     0.16067617681697355
+    ],
+    [
+     -0.1117184094411607,
+     0.45443198229986365
+    ],
+    [
+     -0.5905215163412311,
+     -0.09935172809678079
+    ],
+    [
+     -0.4028710954039332,
+     0.17731358789739488
+    ],
+    [
+     -0.3487683987607272,
+     0.411142744138499
+    ]
+   ],
+   "subfield_centres_um": [
+    [
+     -10.485235453295203,
+     -42.53638889704892
+    ],
+    [
+     -4.7252354532952054,
+     -42.53638889704892
+    ],
+    [
+     1.0347645467047943,
+     -42.53638889704892
+    ],
+    [
+     -10.485235453295203,
+     -36.776388897048925
+    ],
+    [
+     -4.7252354532952054,
+     -36.776388897048925
+    ],
+    [
+     1.0347645467047943,
+     -36.776388897048925
+    ],
+    [
+     -10.485235453295203,
+     -31.016388897048927
+    ],
+    [
+     -4.7252354532952054,
+     -31.016388897048927
+    ],
+    [
+     1.0347645467047943,
+     -31.016388897048927
+    ]
+   ],
+   "translation_spread_um": 0.31594718190070725,
+   "affine_linear_terms": {
+    "dxdx": 0.015211020398595277,
+    "dxdy": -0.04280863219679462,
+    "dydx": 0.045915182152726323,
+    "dydy": 0.012591220386950444
+   },
+   "implied_scale_error": 0.01390112039277286,
+   "implied_rotation_rad": 0.044361907174760476,
+   "nonrigid_residual_rms_um": 0.06351799040070169,
+   "max_residual_um": 0.11038131801694616
+  },
+  "sensitivity": {
+   "variants": [
+    {
+     "variant": "highpass 0.75 µm",
+     "offset_um": [
+      1.1036475457441455,
+      1.654437010340203
+     ],
+     "z": 12.292700251023321
+    },
+    {
+     "variant": "highpass 3 µm",
+     "offset_um": [
+      1.1383818991261343,
+      1.624325530579192
+     ],
+     "z": 11.381863659531744
+    },
+    {
+     "variant": "representation gradmag",
+     "offset_um": [
+      0.8398559870868709,
+      1.921079843058422
+     ],
+     "z": 11.270441791247238
+    },
+    {
+     "variant": "initialisation offset (1.0, 1.0) µm",
+     "offset_um": [
+      1.1267321491472764,
+      1.6343606556534809
+     ],
+     "z": 7.300730827377434,
+     "note": "converged to interior peak"
+    },
+    {
+     "variant": "initialisation offset (-1.0, -1.0) µm",
+     "offset_um": [
+      1.1267321491472764,
+      1.6343606556534809
+     ],
+     "z": 8.986961735394711,
+     "note": "converged to interior peak"
+    }
+   ],
+   "max_deviation_um": 0.4055931764522891,
+   "representation_dependence_um": 0.4055931764522891,
+   "n_variants_failed": 0
+  },
+  "overlap": {
+   "overlap_area_um2": 399.2004,
+   "fraction_of_moving_fov": 0.9768704445090921
+  },
+  "decision": "ACCEPTED_WITH_LIMITATIONS",
+  "allowed_uses": [
+   "feature-level statistics for features larger than ~4σ",
+   "overlays (visual)",
+   "pixel-level comparison only with σ-propagation and sensitivity analysis"
+  ],
+  "reasons": [
+   "no confirmation by a similarity-independent family (feature matching failed/skipped and landmarks not significant); multiscale agreement shares the NCC similarity measure"
+  ],
+  "recovery_attempts": [],
+  "recommended_recovery_action": "",
+  "pipeline_result": {
+   "pair": "field60:afm_labelled_60um->se60 (scale-corrected)",
+   "reference": "se",
+   "moving": "afm_labelled_60um",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "uncertain",
+   "world_offset_um": [
+    1.1307719035021542,
+    1.627700685916711
+   ],
+   "transform_world": [
+    [
+     2.9680707672318634,
+     0.0,
+     12.719622087390043
+    ],
+    [
+     0.0,
+     2.9680707672318634,
+     77.27348002858537
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 0.3369191904183061,
+   "rotation_deg": 0.0,
+   "peak_ncc": 0.4633803293994586,
+   "peak_z": 11.186203801967862,
+   "peak_ratio": 1.6953851659827133,
+   "overlap_px": 110889,
+   "bootstrap_sigma_um": [
+    0.22182551474515255,
+    0.22289201536825134
+   ],
+   "bootstrap_n_agree": 9,
+   "bootstrap_n": 9,
+   "nmi_stage": 1.0008335003555577,
+   "nmi_registered": 1.027776930094634,
+   "pixel_um": 0.06,
+   "comparison": {
+    "best_scale_vs_stated": 0.3369191904183061,
+    "implied_fov_um": 20.215151425098366,
+    "ncc_at_stated_scale": 0.08991823449368067
+   },
+   "notes": [
+    "polarity=positive",
+    "Image content supports a FOV of ≈20.2 µm rather than the stated 60 µm."
+   ],
+   "sigma_um": 0.31446368551372145
+  },
+  "pipeline_consistency": "consistent: pipeline offset differs from audit consensus by 0.008 µm (tolerance 0.952 µm)"
+ },
+ {
+  "material": "superconducting_wire",
+  "pair": "EDS Nb 60 µm → SE 60 µm",
+  "reference": "se",
+  "moving": "eds_Nb",
+  "image_characteristics": {
+   "ref_pixel_um": 0.06001500375093773,
+   "mov_pixel_um": 0.06006006006006006,
+   "ref_fov_um": [
+    59.954988747186796,
+    59.954988747186796
+   ],
+   "mov_fov_um": [
+    60.0,
+    60.0
+   ],
+   "working_pixel_um": 0.06,
+   "representation": "highpass",
+   "highpass_um": 1.5,
+   "metadata_scale_factor": 1.0,
+   "pixel_ratio": 1.0007507507507507
+  },
+  "methods": [
+   {
+    "method": "intensity",
+    "family": "intensity",
+    "status": "ok",
+    "offset_um": [
+     -1.4721225634410051,
+     -0.6214726882553873
+    ],
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "peak_ncc": 0.5669103056496543,
+     "peak_z": 24.999662650553546,
+     "peak_ratio": 2.405569653874229,
+     "nmi_registered": 1.033766702553859,
+     "nmi_stage": 1.0013545045212662,
+     "polarity": "polarity=positive"
+    },
+    "note": ""
+   },
+   {
+    "method": "multiscale (coarse 4× → fine)",
+    "family": "multiscale",
+    "status": "ok",
+    "offset_um": [
+     -1.4721225634410051,
+     -0.6214726882553873
+    ],
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "coarse_offset_um": [
+      -1.47663158656085,
+      -0.6234948212369863
+     ],
+     "coarse_z": 24.1529773027211,
+     "fine_ncc": 0.5669103056496543,
+     "refinement_shift_um": 0.0049416911367026525
+    },
+    "note": ""
+   },
+   {
+    "method": "SIFT + RANSAC similarity",
+    "family": "feature",
+    "status": "failed",
+    "offset_um": null,
+    "scale": null,
+    "rotation_deg": null,
+    "metrics": {
+     "ratio_test_matches": 4
+    },
+    "note": "too few ratio-test matches (modalities may not share keypoint structure)"
+   }
+  ],
+  "consensus_offset_um": [
+   -1.4721225634410051,
+   -0.6214726882553873
+  ],
+  "consensus_sigma_um": 0.044805429830787884,
+  "tolerance_um": 0.58238281073356,
+  "agreement": {
+   "families_ok": [
+    "intensity",
+    "multiscale"
+   ],
+   "pairwise_distance_um": {
+    "intensity↔multiscale": 0.0
+   },
+   "families_agreeing_with_intensity": [
+    "intensity",
+    "multiscale"
+   ]
+  },
+  "landmark": {
+   "status": "ok",
+   "n_ref": 60,
+   "n_mov": 60,
+   "n_matched": 8,
+   "expected_matches_by_chance": 2.0830036760398527,
+   "mean_residual_um": [
+    0.1425,
+    0.195
+   ],
+   "rms_residual_um": 0.3859404099080582,
+   "match_significant": true
+  },
+  "local_distortion": {
+   "status": "ok",
+   "n_subfields": 9,
+   "shift_um": [
+    [
+     0.12145721383451999,
+     0.1627988726512251
+    ],
+    [
+     0.12490297678551954,
+     0.19008916058494035
+    ],
+    [
+     0.1439007332300953,
+     0.18071440290884766
+    ],
+    [
+     -0.07330483009859037,
+     -0.028122045106645146
+    ],
+    [
+     -0.044749831884858364,
+     -0.029739759442109062
+    ],
+    [
+     -0.02760834806493719,
+     -0.019551528306108137
+    ],
+    [
+     -0.17221619643656977,
+     -0.20931018065773058
+    ],
+    [
+     -0.14741765772117602,
+     -0.18913689926831692
+    ],
+    [
+     -0.1377876238408821,
+     -0.17652094494679432
+    ]
+   ],
+   "subfield_centres_um": [
+    [
+     -21.76765974074602,
+     -53.81881318449974
+    ],
+    [
+     -4.727659740746024,
+     -53.81881318449974
+    ],
+    [
+     12.312340259253979,
+     -53.81881318449974
+    ],
+    [
+     -21.76765974074602,
+     -36.77881318449974
+    ],
+    [
+     -4.727659740746024,
+     -36.77881318449974
+    ],
+    [
+     12.312340259253979,
+     -36.77881318449974
+    ],
+    [
+     -21.76765974074602,
+     -19.73881318449974
+    ],
+    [
+     -4.727659740746024,
+     -19.73881318449974
+    ],
+    [
+     12.312340259253979,
+     -19.73881318449974
+    ]
+   ],
+   "translation_spread_um": 0.19179553297947316,
+   "affine_linear_terms": {
+    "dxdx": 0.0010032137521998846,
+    "dxdy": -0.008291103304467558,
+    "dydx": 0.000579766067772846,
+    "dydy": -0.010842825322944595
+   },
+   "implied_scale_error": -0.004919805785372355,
+   "implied_rotation_rad": 0.004435434686120202,
+   "nonrigid_residual_rms_um": 0.021469459987879424,
+   "max_residual_um": 0.03295152611897722
+  },
+  "sensitivity": {
+   "variants": [
+    {
+     "variant": "highpass 0.75 µm",
+     "offset_um": [
+      -1.5068093030851308,
+      -0.6114225708248341
+     ],
+     "z": 31.65327176774483
+    },
+    {
+     "variant": "highpass 3 µm",
+     "offset_um": [
+      -1.4633709671158726,
+      -0.6275093270559364
+     ],
+     "z": 25.00470539183255
+    },
+    {
+     "variant": "representation gradmag",
+     "offset_um": [
+      -1.587460236135937,
+      -0.5483714644866154
+     ],
+     "z": 8.284274019376808
+    },
+    {
+     "variant": "initialisation offset (1.0, 1.0) µm",
+     "offset_um": [
+      -1.4721225634410051,
+      -0.6214726882553873
+     ],
+     "z": 7.979668105100337,
+     "note": "converged to interior peak"
+    },
+    {
+     "variant": "initialisation offset (-1.0, -1.0) µm",
+     "offset_um": [
+      -1.4721225634410051,
+      -0.6214726882553873
+     ],
+     "z": 7.775868075800508,
+     "note": "converged to interior peak"
+    }
+   ],
+   "max_deviation_um": 0.1365524355666176,
+   "representation_dependence_um": 0.1365524355666176,
+   "n_variants_failed": 0
+  },
+  "overlap": {
+   "overlap_area_um2": 3450.2111999999997,
+   "fraction_of_moving_fov": 0.9583919999999999
+  },
+  "decision": "ACCEPTED",
+  "allowed_uses": [
+   "pixel-level cross-modal comparison",
+   "feature-level statistics",
+   "overlays"
+  ],
+  "reasons": [],
+  "recovery_attempts": [],
+  "recommended_recovery_action": "",
+  "pipeline_result": {
+   "pair": "field60:eds_Nb->se60",
+   "reference": "se",
+   "moving": "eds_Nb",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "reliable",
+   "world_offset_um": [
+    -1.4701369450408492,
+    -0.6271110241803398
+   ],
+   "transform_world": [
+    [
+     1.0,
+     0.0,
+     -1.4701369450408492
+    ],
+    [
+     0.0,
+     1.0,
+     -0.6271110241803398
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "peak_ncc": 0.5566896664238666,
+   "peak_z": 24.982207492394373,
+   "peak_ratio": 2.401629681996216,
+   "overlap_px": 959364,
+   "bootstrap_sigma_um": [
+    0.14520041309527654,
+    0.19039551842877822
+   ],
+   "bootstrap_n_agree": 4,
+   "bootstrap_n": 4,
+   "nmi_stage": 1.0012645067205084,
+   "nmi_registered": 1.031264315432898,
+   "pixel_um": 0.06,
+   "comparison": {},
+   "notes": [
+    "polarity=positive"
+   ],
+   "sigma_um": 0.23944438477609406
+  },
+  "pipeline_consistency": "consistent: pipeline offset differs from audit consensus by 0.006 µm (tolerance 0.582 µm)"
+ },
+ {
+  "material": "superconducting_wire",
+  "pair": "overview: EDS Cu → SE 700 µm",
+  "reference": "se",
+  "moving": "eds_Cu",
+  "image_characteristics": {
+   "ref_pixel_um": 0.7007007007007007,
+   "mov_pixel_um": 0.7007007007007007,
+   "ref_fov_um": [
+    700.0,
+    674.4251708984375
+   ],
+   "mov_fov_um": [
+    700.0,
+    674.4251708984375
+   ],
+   "working_pixel_um": 1.4,
+   "representation": "gradmag",
+   "highpass_um": 40.0,
+   "metadata_scale_factor": 1.0,
+   "pixel_ratio": 1.0
+  },
+  "methods": [
+   {
+    "method": "intensity",
+    "family": "intensity",
+    "status": "failed",
+    "offset_um": null,
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "peak_ncc": 0.09835514755309473,
+     "peak_z": 4.436151724947061,
+     "peak_ratio": 1.6106061376110081,
+     "nmi_registered": 1.1110877210521328,
+     "nmi_stage": 1.1376238508364398,
+     "polarity": "polarity=positive"
+    },
+    "note": "weak NCC peak (z=4.4 < 5.0)"
+   },
+   {
+    "method": "multiscale (coarse 4× → fine)",
+    "family": "multiscale",
+    "status": "ok",
+    "offset_um": [
+     -1.9980873838862747,
+     2.8430027221320184
+    ],
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "coarse_offset_um": [
+      -1.368561180552149,
+      4.282354571249698
+     ],
+     "coarse_z": 6.87534967214015,
+     "fine_ncc": 0.09835514755309473,
+     "refinement_shift_um": 1.5709987225465087
+    },
+    "note": ""
+   },
+   {
+    "method": "SIFT + RANSAC similarity",
+    "family": "feature",
+    "status": "failed",
+    "offset_um": null,
+    "scale": null,
+    "rotation_deg": null,
+    "metrics": {
+     "ratio_test_matches": 8
+    },
+    "note": "too few ratio-test matches (modalities may not share keypoint structure)"
+   }
+  ],
+  "consensus_offset_um": [
+   -1.9980873838862747,
+   2.8430027221320184
+  ],
+  "consensus_sigma_um": 0.7,
+  "tolerance_um": 4.199999999999999,
+  "agreement": {
+   "families_ok": [
+    "multiscale"
+   ],
+   "pairwise_distance_um": {},
+   "families_agreeing_with_intensity": []
+  },
+  "landmark": {
+   "status": "landmarks do not correspond",
+   "n_ref": 60,
+   "n_mov": 60,
+   "n_matched": 0
+  },
+  "local_distortion": {
+   "status": "too few sub-fields with a significant peak",
+   "n_subfields": 0
+  },
+  "sensitivity": {},
+  "overlap": {
+   "overlap_area_um2": 462058.23999999993,
+   "fraction_of_moving_fov": 0.978734526056713
+  },
+  "decision": "REJECTED",
+  "allowed_uses": [
+   "field-level statements at stage-coordinate precision only"
+  ],
+  "reasons": [
+   "all recovery attempts failed or disagree → unresolved"
+  ],
+  "recovery_attempts": [
+   {
+    "attempt": "recovery: gradmag hp=40 (2× coarser)",
+    "status": "ok",
+    "offset_um": [
+     -1.3215268408705014,
+     2.570208286373827
+    ],
+    "z": 5.7870525488009354
+   },
+   {
+    "attempt": "recovery: gradmag hp=120 (2× coarser)",
+    "status": "failed",
+    "offset_um": null,
+    "z": 3.1017356603137087
+   },
+   {
+    "attempt": "recovery: raw hp=40 (2× coarser)",
+    "status": "failed",
+    "offset_um": null,
+    "z": 2.0764468873353654
+   },
+   {
+    "attempt": "recovery: raw hp=120 (2× coarser)",
+    "status": "failed",
+    "offset_um": null,
+    "z": 2.0764468873353654
+   },
+   {
+    "attempt": "recovery: highpass hp=40 (2× coarser)",
+    "status": "failed",
+    "offset_um": null,
+    "z": 3.2147347400115294
+   },
+   {
+    "attempt": "recovery: highpass hp=120 (2× coarser)",
+    "status": "failed",
+    "offset_um": null,
+    "z": 1.8771595705586959
+   },
+   {
+    "attempt": "recovery: most-structured ROI of reference",
+    "status": "failed",
+    "offset_um": null,
+    "z": 1.9441676077131933
+   },
+   {
+    "attempt": "NMI translation search",
+    "status": "failed",
+    "offset_um": null,
+    "nmi_peak": 1.1645147305093797,
+    "nmi_z": 4.634678075003581,
+    "peak_on_search_edge": false,
+    "grid_step_um": 2.8,
+    "search_um": 6.0
+   }
+  ],
+  "recommended_recovery_action": "Acquire both modalities with shared fiducials or a common, structured reference channel.",
+  "pipeline_result": {
+   "pair": "overview700:eds_Cu->se700",
+   "reference": "se",
+   "moving": "eds_Cu",
+   "representation": "gradmag",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "failed",
+   "world_offset_um": [
+    -1.9980873838862747,
+    2.8430027221320184
+   ],
+   "transform_world": [
+    [
+     1.0,
+     0.0,
+     -1.9980873838862747
+    ],
+    [
+     0.0,
+     1.0,
+     2.8430027221320184
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "peak_ncc": 0.09835514755309473,
+   "peak_z": 4.436151724947061,
+   "peak_ratio": 1.6106061376110081,
+   "overlap_px": 235744,
+   "bootstrap_sigma_um": [
+    1.0317055480100206,
+    0.6053332104542083
+   ],
+   "bootstrap_n_agree": 2,
+   "bootstrap_n": 3,
+   "nmi_stage": 1.1376238508364398,
+   "nmi_registered": 1.1110877210521328,
+   "pixel_um": 1.4,
+   "comparison": {},
+   "notes": [
+    "polarity=positive",
+    "only 2/3 sub-patches agree with the global solution"
+   ],
+   "sigma_um": 1.1961791811737301
+  },
+  "pipeline_consistency": "consistent: pipeline and audit both reject this pair (not used for pixel-level analysis)"
+ }
+]

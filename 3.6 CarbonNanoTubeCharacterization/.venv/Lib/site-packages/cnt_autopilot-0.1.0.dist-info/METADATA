@@ -1,0 +1,16 @@
+Metadata-Version: 2.4
+Name: cnt-autopilot
+Version: 0.1.0
+Summary: Autonomous, sample-efficient carbon nanotube diameter characterization on the tem_sim TEM twin
+License: GPL-3.0-or-later
+Requires-Python: >=3.11
+Requires-Dist: numpy
+Requires-Dist: scipy
+Requires-Dist: pandas
+Requires-Dist: scikit-image
+Requires-Dist: opencv-python-headless
+Requires-Dist: matplotlib
+Requires-Dist: plotly
+Requires-Dist: streamlit
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"

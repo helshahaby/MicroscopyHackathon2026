@@ -1,0 +1,11 @@
+numpy
+scipy
+pandas
+scikit-image
+opencv-python-headless
+matplotlib
+plotly
+streamlit
+
+[dev]
+pytest

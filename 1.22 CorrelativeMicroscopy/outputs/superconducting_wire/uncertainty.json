@@ -1,0 +1,175 @@
+{
+ "material": "superconducting_wire",
+ "measurement_uncertainty": {
+  "method": "repeated passes (AFM trace vs retrace), Poisson counting statistics (EDS), calibration residuals"
+ },
+ "registration_uncertainty": {
+  "method": "masked-NCC bootstrap over sub-patches, alternative references, independent landmarks",
+  "pairs": {
+   "field20:afm_topography->se60": {
+    "status": "reliable",
+    "sigma_um": 0.2941124180562638,
+    "offset_um": [
+     5.2972414340892335,
+     18.701700579200423
+    ],
+    "peak_ncc": 0.46266559428433257,
+    "comparison": {
+     "stage_coordinate_offset_note": "offset relative to stored stage coordinates of the 20 µm AFM; AFM is nested in the 60 µm field by metadata"
+    }
+   },
+   "field60:afm_labelled_60um->se60 (scale-corrected)": {
+    "status": "uncertain",
+    "sigma_um": 0.31446368551372145,
+    "offset_um": [
+     1.1307719035021542,
+     1.627700685916711
+    ],
+    "peak_ncc": 0.4633803293994586,
+    "comparison": {
+     "best_scale_vs_stated": 0.3369191904183061,
+     "implied_fov_um": 20.215151425098366,
+     "ncc_at_stated_scale": 0.08991823449368067
+    }
+   },
+   "afm_labelled_60um->afm20": {
+    "status": "reliable",
+    "sigma_um": null,
+    "offset_um": [
+     -4.180885690440586,
+     -17.070696768272732
+    ],
+    "peak_ncc": 0.9442001131181968,
+    "comparison": {}
+   },
+   "field60:eds_Nb->se60": {
+    "status": "reliable",
+    "sigma_um": 0.23944438477609406,
+    "offset_um": [
+     -1.4701369450408492,
+     -0.6271110241803398
+    ],
+    "peak_ncc": 0.5566896664238666,
+    "comparison": {}
+   },
+   "field60:eds_Cu->se60": {
+    "status": "reliable",
+    "sigma_um": 0.23868608868439223,
+    "offset_um": [
+     -1.4706093676259389,
+     -0.6258482506710311
+    ],
+    "peak_ncc": -0.5643748953523298,
+    "comparison": {}
+   },
+   "overview700:eds_Cu->se700": {
+    "status": "failed",
+    "sigma_um": 1.1961791811737301,
+    "offset_um": [
+     -1.9980873838862747,
+     2.8430027221320184
+    ],
+    "peak_ncc": 0.09835514755309473,
+    "comparison": {}
+   }
+  },
+  "by_construction": {
+   "field20:afm_topography<->afm_phase": "Same AFM scan (topography and phase channels)."
+  }
+ },
+ "segmentation_uncertainty": {
+  "method": "re-segmentation under threshold/smoothing/background perturbations (IoU, area CV)",
+  "detection_confidence": {
+   "n": 374,
+   "median": 1.0,
+   "p10": 1.0,
+   "p90": 1.0
+  },
+  "area_cv": {
+   "n": 374,
+   "median": 0.03930997443092527,
+   "p10": 0.020548117592887608,
+   "p90": 0.36657298275422323
+  },
+  "n_features": 587,
+  "n_low_reproducibility": 0
+ },
+ "classification_uncertainty": {
+  "method": "GMM posterior probabilities (phases), heuristic hypothesis entropy (interpretation)",
+  "classification_confidence": {
+   "n": 4,
+   "median": 0.9989420220361471,
+   "p10": 0.9827659285633552,
+   "p90": 0.9997399541915257
+  },
+  "interpretation_entropy_bits": {
+   "n": 587,
+   "median": 0.9399532198999639,
+   "p10": 0.782354304715969,
+   "p90": 1.3829796194709105
+  },
+  "phase_models": {
+   "field60": {
+    "filament_count": 374,
+    "filament_area_fraction": 0.5736693370667082,
+    "ta_hotspot_test": {
+     "event_rate_per_px": 0.04310388633947784,
+     "expected_per_window": 3.491414793497705,
+     "count_threshold": 18,
+     "p_threshold": 8.400093334370382e-08,
+     "n_hotspots": 8,
+     "window_px": 9
+    }
+   },
+   "overview700": {
+    "region_model": {
+     "channels": [
+      "eds_Cu",
+      "eds_Nb",
+      "eds_Sn"
+     ],
+     "means": [
+      [
+       0.1023836407435836,
+       0.026584876944055962,
+       0.019024888161574792
+      ],
+      [
+       0.616710970649605,
+       0.18345558857973177,
+       0.16803097964046834
+      ],
+      [
+       0.9857657714999254,
+       0.003867471236538494,
+       0.005792727321061117
+      ]
+     ],
+     "names": {
+      "0": "low Cu/Nb/Sn signal region (mount/background candidate)",
+      "1": "Nb/Sn-bearing region (filament core candidate)",
+      "2": "Cu-dominated region (stabiliser candidate)"
+     },
+     "area_fraction": {
+      "low Cu/Nb/Sn signal region (mount/background candidate)": 0.373066,
+      "Nb/Sn-bearing region (filament core candidate)": 0.351162,
+      "Cu-dominated region (stabiliser candidate)": 0.275772
+     }
+    },
+    "hotspot_test_eds_O": {
+     "event_rate_per_px": 0.401682,
+     "expected_per_window": 32.536242,
+     "count_threshold": 68,
+     "p_threshold": 8.1e-08,
+     "n_hotspots": 25,
+     "window_px": 9
+    }
+   }
+  }
+ },
+ "model_uncertainty": {
+  "method": "competing models for the same quantity",
+  "items": []
+ },
+ "ground_truth": "No ground-truth labels exist for any dataset; no supervised accuracy is reported."
+}

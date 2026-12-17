@@ -1,0 +1,8 @@
+skip outputs/models/sicm_ensemble m0
+skip outputs/models/sicm_ensemble m1
+skip outputs/models/sicm_ensemble m2
+skip outputs/models/sicm_ensemble m3
+train outputs/models/sicm_ensemble m4
+train outputs/models/sicm_temporal m0
+train outputs/models/sicm_temporal m1
+train outputs/models/sicm_temporal m2

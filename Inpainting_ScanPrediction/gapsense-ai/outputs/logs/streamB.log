@@ -1,0 +1,7 @@
+skip outputs/models/stem_fft m0
+train outputs/models/stem_fft m1
+train outputs/models/stem_fft m2
+train outputs/models/stem_nofft m0
+TRAINING_DONE stem
+train outputs/models/abl_pngonly m0
+train outputs/models/abl_nograd m0

@@ -1,0 +1,10 @@
+component,generalises,material_specific
+Ingestion / metadata geometry,yes,three sidecar schemas handled by one parser; per-material file lists
+"Registration engine (masked NCC, bootstrap, NMI)",yes,choice of channel pairs and high-pass scale (1–5 µm) per field; scale refinement only adopted when two references agree
+Blob detection (hysteresis robust-z + stability),yes (algorithm),"contrast channel (BSD sum / BSD composition / SE), z threshold 4–5, minimum area"
+Phase classification (GMM + posterior),yes (algorithm),"feature space: EDS line fractions (brass), FIRE mechanics (polymer), Cu/Nb/Sn maps (wire overview)"
+"Sparse-count hot-spot test (Poisson, Bonferroni)",yes,none (applied where >50 % of map pixels are zero)
+BSD geometry-prior slope model (Demo 1),yes where BSD+AFM exist,detector azimuths read from each dataset's own stored pipeline; κ learned per field
+EDS peak fitting / ROI screen,partly,line groups per material; only brass has a spectral cube co-registered with SE
+Evidence engine (C/T latent variables),yes (framework),"channel→latent weights per material (EVIDENCE_MODEL); C means 'chemistry' for brass/wire, 'phase/mechanics' for polymer"
+Recommendation engine (EIG + priority),yes,relevance prior table; reference effect sizes taken from each dataset's own measurements

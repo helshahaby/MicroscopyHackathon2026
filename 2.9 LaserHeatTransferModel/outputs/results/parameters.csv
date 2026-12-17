@@ -1,0 +1,35 @@
+key,name,central,low,high,unit,kind,source
+T0,Starting temperature,298.0,298.0,298.0,K,dataset,start-here.html ('starting at 298 K')
+P_inc,Reported laser power (nominal pulse-on),9.2,9.2,9.2,mW,dataset,metadata S1-c/metadata S2-c; specimen-plane power column is empty
+tp_published,Published pulse width,10.0,10.0,10.0,ms,dataset,metadata S1-c
+rep_rate,Repetition rate,0.5,0.5,0.5,Hz,dataset,metadata S1-c
+pulses_per_step,Pulses per power step,5.0,5.0,5.0,-,dataset,metadata S1-c
+wavelength,Laser wavelength,785.0,785.0,785.0,nm,dataset,metadata S1-c
+wx,"Beam 1/e^2 radius, x",3.7,3.33,4.07,um,dataset,metadata S1-c (±10 % range is an assumption)
+wy,"Beam 1/e^2 radius, y",5.2,4.680000000000001,5.720000000000001,um,dataset,metadata S1-c (±10 % range is an assumption)
+tilt,Sample tilt,40.0,40.0,40.0,deg,dataset,metadata S1-c
+A_graphene,Graphene absorptance @785 nm,0.023,0.023,0.023,-,dataset,metadata S1-c
+A_MoSe2,MoSe2 absorptance @785 nm,0.06,0.05,0.07,-,dataset,metadata S2-c
+A_precursor,Initial WSex precursor absorptance @785 nm,0.05,0.04,0.060000000000000005,-,dataset,metadata S1-c (±1 %-point range is an assumption)
+A_grid,SiNx grid absorptance @785 nm,0.0002,0.0002,0.0002,-,dataset,metadata S1-c
+hole_d,Grid hole diameter,2.5,2.5,2.5,um,dataset,metadata S1-c
+hole_pitch,Grid hole pitch,4.5,4.5,4.5,um,dataset,metadata S1-c
+t_SiNx,SiNx membrane thickness,200.0,200.0,200.0,nm,dataset,metadata S1-c
+window_w,Grid window width,0.5,0.5,0.5,mm,dataset,metadata S1-c
+R_cw,"CW steady-state response, bare MoSe2",17.0,17.0,17.0,K/mW,benchmark,start-here.html / Liu et al. ACS Nano 2021 Note S1 & Fig. S10 (~17 K/mW)
+dEdT,|dE_A/dT| of monolayer MoSe2 A exciton (150-500 K),0.35,0.28,0.45,meV/K,literature,"typical range from temperature-dependent optical spectra of monolayer MoSe2, e.g. Tongay et al. Nano Lett. 12, 5576 (2012); Arora et al. Nanoscale 7, 10421 (2015)"
+k_SiNx,SiNx thin-film thermal conductivity,3.0,2.0,4.0,W/m/K,literature,"LPCVD SiNx membranes ~2-4 W/m/K (e.g. Ftouni et al. Rev. Sci. Instrum. 86, 114901 (2015))"
+cv_SiNx,SiNx volumetric heat capacity,2100000.0,1800000.0,2400000.0,J/m^3/K,literature,rho ~3.0 g/cm^3 x c_p ~0.7 J/g/K
+k_graphene,CVD graphene in-plane k (with overlayer),600.0,160.0,2500.0,W/m/K,literature,"encased ~160 (Jang et al. Nano Lett. 10, 3909 (2010)); supported ~600 (Seol et al. Science 328, 213 (2010)); suspended CVD ~2500 (Cai et al. Nano Lett. 10, 1645 (2010))"
+t_graphene,Graphene sheet thickness,0.335,0.335,0.335,nm,literature,interlayer spacing
+cv_graphene,Graphene volumetric heat capacity,1550000.0,1500000.0,1600000.0,J/m^3/K,literature,"c_p ~0.7 J/g/K, rho 2.2 g/cm^3"
+k_MoSe2,Monolayer MoSe2 in-plane k,40.0,20.0,60.0,W/m/K,literature,"~59 W/m/K suspended (Zhang et al. ACS AMI 7, 25923 (2015)); first-principles ~20-55"
+t_MoSe2,MoSe2 monolayer thickness,0.65,0.65,0.65,nm,literature,interlayer spacing
+cv_MoSe2,MoSe2 volumetric heat capacity,1900000.0,1700000.0,2100000.0,J/m^3/K,literature,"C_p ~70 J/mol/K, M 254 g/mol, rho 6.9 g/cm^3"
+k_prec,Amorphous WSex in-plane k,0.5,0.1,1.0,W/m/K,assumption,amorphous/disordered chalcogenide range; not measured for this film
+t_prec,Amorphous WSex precursor thickness,2.0,1.0,5.0,nm,assumption,NOT given in the dataset; assumed range
+cv_prec,WSex volumetric heat capacity,2000000.0,1700000.0,2300000.0,J/m^3/K,literature,"WSe2: c_p ~0.22 J/g/K, rho ~9.3 g/cm^3"
+g_transfer,"G(precursor stack @298 K) / G(bare MoSe2, CW calibration)",1.0,0.8,1.2,-,assumption,precursor adds parallel conduction (>1); higher base temperature lowers k (<1); near-linear EELS shift up to ~500 K suggests modest k(T) effect
+hole_lattice,Hole lattice open-area fraction (square lattice),,,,-,assumption,lattice symmetry not given; square lattice of pitch p assumed: pi d^2 / (4 p^2)
+beam_footprint,Reported spot = footprint on tilted sample,,,,-,assumption,"wy*cos(40 deg)=3.98 um ~ wx=3.7 um, i.e. ellipticity is consistent with a ~circular beam projected on the 40-deg-tilted grid"
+pulse_shape,Pulse shape,,,,-,assumption,ideal rectangular pulse at the reported (nominal) power

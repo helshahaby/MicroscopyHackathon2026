@@ -1,0 +1,250 @@
+{
+ "material": "brass",
+ "measurement_uncertainty": {
+  "method": "repeated passes (AFM trace vs retrace), Poisson counting statistics (EDS), calibration residuals",
+  "afm_repeatability": {
+   "fast_axis_shift_px": 3.8632277135506916,
+   "fast_axis_shift_um": 0.18590586333636397,
+   "correlation_at_shift": 0.9754527029513321,
+   "height_difference_rms_um": 0.009289092770125571,
+   "height_difference_mad_um": 0.00597641626555377,
+   "single_pass_noise_estimate_um": 0.0065683804888267226
+  },
+  "eds_energy_calibration": {
+   "gain": 1.0002509573590728,
+   "offset_eV": 3.9761021178735003,
+   "n_lines": 5,
+   "residual_rms_eV": 6.249189226838322
+  },
+  "eds_fitted_resolution_fwhm_MnKa_eV": 124.0,
+  "eds_Cu_fraction_L_sigma_per_pixel_median": 0.011323657216632607
+ },
+ "registration_uncertainty": {
+  "method": "masked-NCC bootstrap over sub-patches, alternative references, independent landmarks",
+  "pairs": {
+   "afm_trace->sem_frame": {
+    "status": "reliable",
+    "sigma_um": 0.20143234640732854,
+    "offset_um": [
+     -10.568035495549069,
+     6.158348489737827
+    ],
+    "peak_ncc": 0.7247023314706743,
+    "comparison": {
+     "alt_reference_se_offset_um": [
+      -10.252078354147029,
+      6.205697156980566
+     ],
+     "alt_reference_disagreement_um": 0.3194852289114662,
+     "provider_landmark_offset_um": [
+      -8.434343373464003,
+      5.480427437101582
+     ],
+     "difference_to_provider_um": 2.238798567414073
+    }
+   },
+   "afm_retrace->sem_frame": {
+    "status": "reliable",
+    "sigma_um": 0.20722940659669817,
+    "offset_um": [
+     -10.673187250563993,
+     6.15488252760745
+    ],
+    "peak_ncc": 0.7318685510568792,
+    "comparison": {
+     "alt_reference_se_offset_um": [
+      -10.388557531457966,
+      6.197096770648024
+     ],
+     "alt_reference_disagreement_um": 0.28774314816145397,
+     "provider_landmark_offset_um": [
+      -8.434343373464003,
+      5.480427437101582
+     ],
+     "difference_to_provider_um": 2.3382282983355993
+    }
+   },
+   "eds->sem_frame": {
+    "status": "reliable",
+    "sigma_um": 0.40308778156424213,
+    "offset_um": [
+     -3.895011517503462,
+     -1.954361534681932
+    ],
+    "peak_ncc": 0.32386537585149605,
+    "comparison": {
+     "independent_estimates_um": {
+      "ncc_bsd_composition": [
+       -4.056290965631598,
+       -2.0872905608269283
+      ],
+      "ncc_se": [
+       -3.7337320693753258,
+       -1.8214325085369356
+      ],
+      "centroid_bsd_composition": [
+       -4.203462036793667,
+       -2.613205134511702
+      ],
+      "centroid_se": [
+       -3.7680531044882173,
+       -2.275092050835724
+      ]
+     },
+     "stage_coordinate_error_um": 4.35782557357783,
+     "provider_eds_on_sem_product": "stage coordinates only (no displacement) — misaligned by this amount"
+    }
+   }
+  },
+  "by_construction": {
+   "se<->bsd_NE": "Same SEM frame and stored scan coordinates (direct pixel correspondence).",
+   "se<->bsd_NW": "Same SEM frame and stored scan coordinates (direct pixel correspondence).",
+   "se<->bsd_SE": "Same SEM frame and stored scan coordinates (direct pixel correspondence).",
+   "se<->bsd_SW": "Same SEM frame and stored scan coordinates (direct pixel correspondence).",
+   "se<->bsd_composition": "Same SEM frame and stored scan coordinates (direct pixel correspondence).",
+   "se<->bsd_sfs_height": "Same SEM frame and stored scan coordinates (direct pixel correspondence)."
+  }
+ },
+ "segmentation_uncertainty": {
+  "method": "re-segmentation under threshold/smoothing/background perturbations (IoU, area CV)",
+  "detection_confidence": {
+   "n": 138,
+   "median": 1.0,
+   "p10": 0.5,
+   "p90": 1.0
+  },
+  "area_cv": {
+   "n": 138,
+   "median": 0.1549760595582574,
+   "p10": 0.0834735993408473,
+   "p90": 0.5907189637003609
+  },
+  "n_features": 147,
+  "n_low_reproducibility": 6
+ },
+ "classification_uncertainty": {
+  "method": "GMM posterior probabilities (phases), heuristic hypothesis entropy (interpretation)",
+  "classification_confidence": {
+   "n": 9,
+   "median": 0.994533128149925,
+   "p10": 0.9696678086427284,
+   "p90": 0.9978852802934248
+  },
+  "interpretation_entropy_bits": {
+   "n": 147,
+   "median": 1.0190279828891269,
+   "p10": 0.7894000831867211,
+   "p90": 1.5611481726063758
+  },
+  "phase_models": {
+   "main": {
+    "eds_phase_model": {
+     "features": "[Cu_fraction_L, Cu_fraction_K]",
+     "means": [
+      [
+       0.6917472419662082,
+       0.6208376790848215
+      ],
+      [
+       0.763182219908605,
+       0.6892358942423447
+      ]
+     ],
+     "weights": [
+      0.3668757242951299,
+      0.6331242757048701
+     ],
+     "bic_2_components": -76309.57874952223,
+     "bic_1_component": -69060.96734678412,
+     "bic_supports_two_phases": true,
+     "area_fraction_native_field": {
+      "Zn-richer phase (lower Cu line fraction)": 0.366600790513834,
+      "Cu-richer phase (higher Cu line fraction)": 0.633399209486166
+     },
+     "area_um2_native_field": {
+      "Zn-richer phase (lower Cu line fraction)": 599.5202625931068,
+      "Cu-richer phase (higher Cu line fraction)": 1035.8288094937507
+     },
+     "low_count_pixels_excluded": 4,
+     "note": "Intensity fractions, not concentrations; names describe relative line intensities only."
+    }
+   }
+  }
+ },
+ "model_uncertainty": {
+  "method": "competing models for the same quantity",
+  "items": [
+   {
+    "field": "main",
+    "model": "geometry_prior",
+    "pooled_gx_pearson": 0.2840105062347282,
+    "pooled_gy_pearson": 0.303463318194914,
+    "fold_coefficients": [
+     {
+      "kappa_x": [
+       0.7840210009953398,
+       -0.0006012485368873523
+      ],
+      "kappa_y": [
+       1.2071801065979435,
+       5.2528881163986526e-05
+      ]
+     },
+     {
+      "kappa_x": [
+       0.9201983658294843,
+       -0.0005955287078525159
+      ],
+      "kappa_y": [
+       1.0826739825249752,
+       -0.00047020246472955954
+      ]
+     }
+    ]
+   },
+   {
+    "field": "main",
+    "model": "free_linear_3feature",
+    "pooled_gx_pearson": 0.2881160707085208,
+    "pooled_gy_pearson": 0.3129801430369889,
+    "fold_coefficients": [
+     {
+      "coef_gx": [
+       -0.09966513446274125,
+       -0.4942940416964355,
+       1.093843999401403,
+       -0.0005999781193291307
+      ],
+      "coef_gy": [
+       -1.3036567694967567,
+       0.3870310646441501,
+       -0.2627855858804491,
+       0.00015400917646955415
+      ]
+     },
+     {
+      "coef_gx": [
+       -0.4148157733872493,
+       -0.6494909147164475,
+       1.3262591385407143,
+       -0.000556276371516605
+      ],
+      "coef_gy": [
+       -1.5293246481047957,
+       0.07831466589570014,
+       -0.4572108249910248,
+       -0.0003280203351153526
+      ]
+     }
+    ]
+   },
+   {
+    "field": "main",
+    "model": "vendor shape-from-shading",
+    "height_pearson_vs_afm": 0.6152029766291928,
+    "height_ols_slope_afm_on_vendor": 0.524541364334973
+   }
+  ]
+ },
+ "ground_truth": "No ground-truth labels exist for any dataset; no supervised accuracy is reported."
+}

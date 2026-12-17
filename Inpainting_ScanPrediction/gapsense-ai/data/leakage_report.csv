@@ -1,0 +1,4 @@
+split_a,split_b,max_corr,n_pairs_above,file_a,file_b
+train,val,0.9379117357294513,0,2020-06-09_22-02-24__0038.gwy16bit.png,2020-06-05_14-01-01__0331.gwy16bit.png
+test,train,0.8606818497150854,0,18.gwy.tiff,2020-06-16_19-05-12__0036.gwy16bit.png
+test,val,0.7979100801087298,0,19.gwy.tiff,2020-06-05_14-17-41__0333.gwy16bit.png

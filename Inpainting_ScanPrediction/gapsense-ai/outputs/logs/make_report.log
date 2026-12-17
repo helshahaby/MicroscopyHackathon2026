@@ -1,0 +1,9 @@
+-> reports/REPORT.md
+{
+ "PSNR gain vs linear (all test cases)": "+0.46 dB",
+ "PSNR gain vs best classical (linear)": "+0.46 dB",
+ "SSIM, 60 % missing scan lines": "0.970",
+ "coverage of 90 % interval (test)": "0.913",
+ "adaptive vs regular scanning, +20 % lines": "+4.25 dB",
+ "scan lines saved at equal quality": "18 % of all lines (17/18 images)"
+}

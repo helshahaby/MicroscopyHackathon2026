@@ -1,0 +1,7 @@
+[sicm m0] 3.50 M params, 327 train images, 350 val cases, device=cuda
+  it  1000 loss 0.0046 val_mse 1.136e-03 val_nll -3.334 (426s)
+  it  2000 loss 0.0042 val_mse 1.098e-03 val_nll -3.330 (9337s)
+  it  3000 loss 0.0050 val_mse 1.018e-03 val_nll -2.385 (9760s)
+  it  4000 loss 0.0053 val_mse 9.511e-04 val_nll -2.342 (10185s)
+  it  5000 loss 0.0043 val_mse 9.676e-04 val_nll -2.875 (10546s)
+[done] best val_mse 9.511e-04 at it 4000 -> C:\Users\hossa\Downloads\MicroscopyHackathon2026\Inpainting_ScanPrediction\gapsense-ai\outputs\models\abl_pngonly\member_0.pt

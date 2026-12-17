@@ -1,0 +1,13 @@
+# MicroScope AI Copilot — tested versions (Python 3.11)
+numpy>=2.0          # tested 2.4.6
+scipy>=1.13         # tested 1.17.1
+pandas>=2.2         # tested 3.1.2
+scikit-image>=0.24  # tested 0.26.0
+scikit-learn>=1.5   # tested 1.9.1
+opencv-python-headless>=4.9   # tested 5.1.0
+tifffile>=2024.1    # tested 2026.3.3
+matplotlib>=3.8     # tested 3.11.2
+plotly>=5.20        # tested 7.2.0
+streamlit>=1.40     # tested 1.68.0 (st.navigation)
+pillow>=10
+pytest>=8

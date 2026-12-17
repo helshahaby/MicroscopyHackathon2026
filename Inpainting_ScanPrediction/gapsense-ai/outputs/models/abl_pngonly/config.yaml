@@ -1,0 +1,38 @@
+data:
+  catalog: data/catalog.csv
+  sequences:
+  - png_2020-06-09
+  - png_2020-06-16
+  temporal: false
+  train_split: train
+  val_split: val
+ensemble:
+  members: 5
+  out_dir: outputs/models/abl_pngonly
+loss:
+  beta: 1.0
+  w_fft: 0.0
+  w_grad: 1.0
+  w_l1: 0.2
+  w_nll: 1.0
+  w_tv: 0.0
+masks:
+  bank: data/mask_bank_128.npz
+  bank_size: 6000
+  fmax: 0.85
+  fmin: 0.1
+modality: SICM
+model:
+  attention: true
+  base: 32
+  depth: 4
+  prefill: harmonic_cg
+name: sicm
+train:
+  amp: true
+  batch: 24
+  iters: 5000
+  lr: 0.001
+  patch: 128
+  val_every: 1000
+  weight_decay: 0.0001

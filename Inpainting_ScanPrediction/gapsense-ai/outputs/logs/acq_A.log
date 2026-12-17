@@ -1,0 +1,35 @@
+  A 1/18 (20s)
+  A 2/18 (37s)
+  A 3/18 (54s)
+  A 4/18 (73s)
+  A 5/18 (91s)
+  A 6/18 (110s)
+  A 7/18 (128s)
+  A 8/18 (145s)
+  A 9/18 (163s)
+  A 10/18 (181s)
+  A 11/18 (200s)
+  A 12/18 (219s)
+  A 13/18 (238s)
+  A 14/18 (257s)
+  A 15/18 (275s)
+  A 16/18 (294s)
+  A 17/18 (313s)
+  A 18/18 (331s)
+                              full_PSNR  full_SSIM  initmiss_PSNR
+budget strategy                                                  
+0.1    random                    38.924      0.985         36.713
+       regular                   40.266      0.986         38.056
+       structure                 43.490      0.989         41.279
+       uncertainty               43.486      0.989         41.275
+       uncertainty_structure     43.567      0.989         41.356
+0.2    random                    38.358      0.987         36.147
+       regular                   41.962      0.990         39.751
+       structure                 46.259      0.992         44.048
+       uncertainty               46.048      0.992         43.837
+       uncertainty_structure     46.208      0.992         43.997
+0.3    random                    40.448      0.991         38.237
+       regular                   43.437      0.993         41.226
+       structure                 50.076      0.995         47.865
+       uncertainty               49.726      0.995         47.515
+       uncertainty_structure     50.030      0.995         47.819

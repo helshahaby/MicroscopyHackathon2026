@@ -1,0 +1,2089 @@
+[
+ {
+  "material": "polymer",
+  "pair": "fine: SE ↔ BSD sum (same frame)",
+  "reference": "se",
+  "moving": "bsd_sum",
+  "image_characteristics": {
+   "ref_pixel_um": 0.04004004004004004,
+   "mov_pixel_um": 0.04004004004004004,
+   "ref_fov_um": [
+    40.0,
+    40.0
+   ],
+   "mov_fov_um": [
+    40.0,
+    40.0
+   ],
+   "working_pixel_um": 0.06,
+   "representation": "highpass",
+   "highpass_um": 1.5,
+   "metadata_scale_factor": 1.0,
+   "pixel_ratio": 1.0
+  },
+  "methods": [
+   {
+    "method": "intensity",
+    "family": "intensity",
+    "status": "ok",
+    "offset_um": [
+     -0.39142096847710034,
+     0.12259402802440263
+    ],
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "peak_ncc": 0.5372316495922302,
+     "peak_z": 29.082852476669096,
+     "peak_ratio": 6.23874193652739,
+     "nmi_registered": 1.015695942918097,
+     "nmi_stage": 1.0141069107961547,
+     "polarity": "polarity=positive"
+    },
+    "note": ""
+   },
+   {
+    "method": "multiscale (coarse 4× → fine)",
+    "family": "multiscale",
+    "status": "ok",
+    "offset_um": [
+     -0.39142096847710034,
+     0.12259402802440263
+    ],
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "coarse_offset_um": [
+      -0.4209454885733271,
+      0.1272358238481297
+     ],
+     "coarse_z": 24.26482073635764,
+     "fine_ncc": 0.5372316495922302,
+     "refinement_shift_um": 0.029887180452188314
+    },
+    "note": ""
+   },
+   {
+    "method": "SIFT + RANSAC similarity",
+    "family": "feature",
+    "status": "failed",
+    "offset_um": null,
+    "scale": null,
+    "rotation_deg": null,
+    "metrics": {
+     "ratio_test_matches": 45,
+     "inliers": 6
+    },
+    "note": "RANSAC found no consistent similarity transform"
+   }
+  ],
+  "consensus_offset_um": [
+   -0.21474134406292136,
+   0.09183804250568754
+  ],
+  "consensus_sigma_um": 0.09335951353612598,
+  "tolerance_um": 0.15885139612597454,
+  "agreement": {
+   "families_ok": [
+    "intensity",
+    "multiscale"
+   ],
+   "pairwise_distance_um": {
+    "intensity↔multiscale": 0.0
+   },
+   "families_agreeing_with_intensity": [
+    "intensity",
+    "multiscale"
+   ]
+  },
+  "landmark": {
+   "status": "ok",
+   "n_ref": 60,
+   "n_mov": 60,
+   "n_matched": 52,
+   "expected_matches_by_chance": 4.593706272241696,
+   "mean_residual_um": [
+    0.5065384615384616,
+    -0.15576923076923072
+   ],
+   "rms_residual_um": 0.564201273414973,
+   "match_significant": true
+  },
+  "local_distortion": {
+   "status": "ok",
+   "n_subfields": 9,
+   "shift_um": [
+    [
+     -0.03784657201910928,
+     -0.049195024362107355
+    ],
+    [
+     -0.0465580006323955,
+     0.022158365260671067
+    ],
+    [
+     0.028531994969548613,
+     0.015848622753722442
+    ],
+    [
+     -0.001104750515682973,
+     0.0008659171568825652
+    ],
+    [
+     -0.02716153441123193,
+     0.06730414079493072
+    ],
+    [
+     0.0021797593702786245,
+     0.020690576637752534
+    ],
+    [
+     0.006391228015546666,
+     -0.008687285317791416
+    ],
+    [
+     -0.04307314047339556,
+     0.07528210675139972
+    ],
+    [
+     0.0008003109514629969,
+     0.03815427110197617
+    ]
+   ],
+   "subfield_centres_um": [
+    [
+     -525.9299789237976,
+     -70.23002474188804
+    ],
+    [
+     -514.5899789237976,
+     -70.23002474188804
+    ],
+    [
+     -503.1899789237976,
+     -70.23002474188804
+    ],
+    [
+     -525.9299789237976,
+     -58.89002474188805
+    ],
+    [
+     -514.5899789237976,
+     -58.89002474188805
+    ],
+    [
+     -503.1899789237976,
+     -58.89002474188805
+    ],
+    [
+     -525.9299789237976,
+     -47.49002474188805
+    ],
+    [
+     -514.5899789237976,
+     -47.49002474188805
+    ],
+    [
+     -503.1899789237976,
+     -47.49002474188805
+    ]
+   ],
+   "translation_spread_um": 0.04363200411926406,
+   "affine_linear_terms": {
+    "dxdx": 0.0009421947957101083,
+    "dxdy": 0.000292525915675107,
+    "dydx": 0.0019266390632181557,
+    "dydy": 0.0016983705727862154
+   },
+   "implied_scale_error": 0.001320282684248162,
+   "implied_rotation_rad": 0.0008170565737715244,
+   "nonrigid_residual_rms_um": 0.03537454499238591,
+   "max_residual_um": 0.04915628635467057
+  },
+  "sensitivity": {
+   "variants": [
+    {
+     "variant": "highpass 0.75 µm",
+     "offset_um": [
+      -0.3971806027982393,
+      0.12254580378535365
+     ],
+     "z": 30.189480825199208
+    },
+    {
+     "variant": "highpass 3 µm",
+     "offset_um": [
+      -0.38399573596726894,
+      0.12695450973177913
+     ],
+     "z": 33.12292816553108
+    },
+    {
+     "variant": "representation gradmag",
+     "offset_um": [
+      -0.09758689828539217,
+      0.024369333200106667
+     ],
+     "z": 22.91726829471911
+    },
+    {
+     "variant": "initialisation offset (1.0, 1.0) µm",
+     "offset_um": [
+      -0.39142096847710034,
+      0.12259402802440263
+     ],
+     "z": 31.124261552776748,
+     "note": "converged to interior peak"
+    },
+    {
+     "variant": "initialisation offset (-1.0, -1.0) µm",
+     "offset_um": [
+      -0.39142096847710034,
+      0.12259402802440263
+     ],
+     "z": 27.831007086041343,
+     "note": "converged to interior peak"
+    }
+   ],
+   "max_deviation_um": 0.3098169644786285,
+   "representation_dependence_um": 0.3098169644786285,
+   "n_variants_failed": 0
+  },
+  "overlap": {
+   "overlap_area_um2": 1556.6832,
+   "fraction_of_moving_fov": 0.972927
+  },
+  "decision": "ACCEPTED_WITH_LIMITATIONS",
+  "allowed_uses": [
+   "feature-level statistics for large features (recovered registration)"
+  ],
+  "reasons": [
+   "independent landmarks inconsistent (RMS 0.56 µm)",
+   "recovered: 'recovery: gradmag hp=1.5 (2× coarser)' and 'recovery: most-structured ROI of reference' agree"
+  ],
+  "recovery_attempts": [
+   {
+    "attempt": "recovery: gradmag hp=1.5 (2× coarser)",
+    "status": "ok",
+    "offset_um": [
+     -0.04140421033770735,
+     0.0003185634229998868
+    ],
+    "z": 22.807601807542188
+   },
+   {
+    "attempt": "recovery: gradmag hp=4.5 (2× coarser)",
+    "status": "ok",
+    "offset_um": [
+     -0.058251868881052354,
+     0.0028789077464352886
+    ],
+    "z": 28.120627641478997
+   },
+   {
+    "attempt": "recovery: raw hp=1.5 (2× coarser)",
+    "status": "ok",
+    "offset_um": [
+     -0.4133431468424237,
+     0.14955882630429415
+    ],
+    "z": 34.015426500951726
+   },
+   {
+    "attempt": "recovery: raw hp=4.5 (2× coarser)",
+    "status": "ok",
+    "offset_um": [
+     -0.4133431468424237,
+     0.14955882630429415
+    ],
+    "z": 34.015426500951726
+   },
+   {
+    "attempt": "recovery: highpass hp=1.5 (2× coarser)",
+    "status": "ok",
+    "offset_um": [
+     -0.4201670720363404,
+     0.11726052952010377
+    ],
+    "z": 29.033487411048792
+   },
+   {
+    "attempt": "recovery: highpass hp=4.5 (2× coarser)",
+    "status": "ok",
+    "offset_um": [
+     -0.41475717778468607,
+     0.14951805021119752
+    ],
+    "z": 32.87628964380753
+   },
+   {
+    "attempt": "recovery: most-structured ROI of reference",
+    "status": "ok",
+    "offset_um": [
+     -0.38807847778813537,
+     0.1833575215883752
+    ],
+    "z": 18.224448648106957
+   },
+   {
+    "attempt": "NMI translation search",
+    "status": "ok",
+    "offset_um": [
+     -0.25,
+     0.0
+    ],
+    "nmi_peak": 1.0223480390994035,
+    "nmi_z": 134.86114438444432,
+    "peak_on_search_edge": false,
+    "grid_step_um": 0.25,
+    "search_um": 4.0
+   }
+  ],
+  "recommended_recovery_action": "",
+  "pipeline_result": {},
+  "pipeline_consistency": "pair not used by the pipeline"
+ },
+ {
+  "material": "polymer",
+  "pair": "fine: AFM → SEM frame",
+  "reference": "bsd_sfs_height",
+  "moving": "afm_trace",
+  "image_characteristics": {
+   "ref_pixel_um": 0.04004004004004004,
+   "mov_pixel_um": 0.04406578125122315,
+   "ref_fov_um": [
+    40.0,
+    40.0
+   ],
+   "mov_fov_um": [
+    21.98882484436035,
+    22.010419845581055
+   ],
+   "working_pixel_um": 0.06,
+   "representation": "highpass",
+   "highpass_um": 1.5,
+   "metadata_scale_factor": 1.0,
+   "pixel_ratio": 1.1005428867492981
+  },
+  "methods": [
+   {
+    "method": "intensity",
+    "family": "intensity",
+    "status": "ok",
+    "offset_um": [
+     -2.735164462002423,
+     3.9799973287784134
+    ],
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "peak_ncc": 0.460028347913645,
+     "peak_z": 15.666396564619555,
+     "peak_ratio": 3.1317480904304413,
+     "nmi_registered": 1.0244529674977148,
+     "nmi_stage": 1.0073225328876756,
+     "polarity": "polarity=positive"
+    },
+    "note": ""
+   },
+   {
+    "method": "multiscale (coarse 4× → fine)",
+    "family": "multiscale",
+    "status": "ok",
+    "offset_um": [
+     -2.735164462002423,
+     3.9799973287784134
+    ],
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "coarse_offset_um": [
+      -2.729505036747492,
+      3.988189581644064
+     ],
+     "coarse_z": 15.297921540665456,
+     "fine_ncc": 0.460028347913645,
+     "refinement_shift_um": 0.00995701266600138
+    },
+    "note": ""
+   },
+   {
+    "method": "SIFT + RANSAC similarity",
+    "family": "feature",
+    "status": "failed",
+    "offset_um": null,
+    "scale": null,
+    "rotation_deg": null,
+    "metrics": {
+     "ratio_test_matches": 8
+    },
+    "note": "too few ratio-test matches (modalities may not share keypoint structure)"
+   }
+  ],
+  "consensus_offset_um": [
+   -2.735164462002423,
+   3.9799973287784134
+  ],
+  "consensus_sigma_um": 0.07878919451477796,
+  "tolerance_um": 0.8042820428507778,
+  "agreement": {
+   "families_ok": [
+    "intensity",
+    "multiscale"
+   ],
+   "pairwise_distance_um": {
+    "intensity↔multiscale": 0.0
+   },
+   "families_agreeing_with_intensity": [
+    "intensity",
+    "multiscale"
+   ]
+  },
+  "landmark": {
+   "status": "ok",
+   "n_ref": 45,
+   "n_mov": 32,
+   "n_matched": 25,
+   "expected_matches_by_chance": 5.97114626524057,
+   "mean_residual_um": [
+    0.036000000000000004,
+    -0.0576
+   ],
+   "rms_residual_um": 0.27911288039071214,
+   "match_significant": true
+  },
+  "local_distortion": {
+   "status": "ok",
+   "n_subfields": 6,
+   "shift_um": [
+    [
+     0.07883395601068968,
+     0.0826295280165391
+    ],
+    [
+     0.0261587889423663,
+     0.08897703848099581
+    ],
+    [
+     0.13431558078262354,
+     0.08295180712830642
+    ],
+    [
+     0.047366631965091985,
+     0.04627217153921037
+    ],
+    [
+     -0.0012826051081640344,
+     -0.5286820229730835
+    ],
+    [
+     -0.030207180687941673,
+     -0.4182053838627166
+    ]
+   ],
+   "subfield_centres_um": [
+    [
+     -514.5899073982239,
+     -65.03007630586625
+    ],
+    [
+     -508.3499073982239,
+     -65.03007630586625
+    ],
+    [
+     -514.5899073982239,
+     -58.79007630586624
+    ],
+    [
+     -508.3499073982239,
+     -58.79007630586624
+    ],
+    [
+     -514.5899073982239,
+     -52.49007630586624
+    ],
+    [
+     -508.3499073982239,
+     -52.49007630586624
+    ]
+   ],
+   "translation_spread_um": 0.2664102109429951,
+   "affine_linear_terms": {
+    "dxdx": -0.009003669415898915,
+    "dxdy": -0.005460278497175418,
+    "dydx": 0.004281224037698488,
+    "dydy": -0.04466244480719413
+   },
+   "implied_scale_error": -0.026833057111546522,
+   "implied_rotation_rad": 0.004870751267436952,
+   "nonrigid_residual_rms_um": 0.13017626728757115,
+   "max_residual_um": 0.21281292917834238
+  },
+  "sensitivity": {
+   "variants": [
+    {
+     "variant": "highpass 0.75 µm",
+     "offset_um": [
+      -2.7195687726660864,
+      3.9881427244440566
+     ],
+     "z": 16.38845837925839
+    },
+    {
+     "variant": "highpass 3 µm",
+     "offset_um": [
+      -2.7381478421734435,
+      3.985316076963435
+     ],
+     "z": 15.457854084637058
+    },
+    {
+     "variant": "representation gradmag",
+     "offset_um": [
+      -2.6872658316709774,
+      4.008547723173606
+     ],
+     "z": 18.991862427424525
+    },
+    {
+     "variant": "initialisation offset (1.0, 1.0) µm",
+     "offset_um": [
+      -2.735164462002423,
+      3.9799973287784134
+     ],
+     "z": 15.88677764656201,
+     "note": "converged to interior peak"
+    },
+    {
+     "variant": "initialisation offset (-1.0, -1.0) µm",
+     "offset_um": [
+      -2.735164462002423,
+      3.9799973287784134
+     ],
+     "z": 15.452838204788591,
+     "note": "converged to interior peak"
+    }
+   ],
+   "max_deviation_um": 0.05576202836832211,
+   "representation_dependence_um": 0.05576202836832211,
+   "n_variants_failed": 0
+  },
+  "overlap": {
+   "overlap_area_um2": 474.3684,
+   "fraction_of_moving_fov": 0.9801338860325246
+  },
+  "decision": "ACCEPTED",
+  "allowed_uses": [
+   "pixel-level cross-modal comparison",
+   "feature-level statistics",
+   "overlays"
+  ],
+  "reasons": [],
+  "recovery_attempts": [],
+  "recommended_recovery_action": "",
+  "pipeline_result": {
+   "pair": "fine:afm_trace->sem_frame",
+   "reference": "bsd_sfs_height",
+   "moving": "afm_trace",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "reliable",
+   "world_offset_um": [
+    -2.735164462002423,
+    3.9799973287784134
+   ],
+   "transform_world": [
+    [
+     1.0,
+     0.0,
+     -2.735164462002423
+    ],
+    [
+     0.0,
+     1.0,
+     3.9799973287784134
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "peak_ncc": 0.460028347913645,
+   "peak_z": 15.666396564619555,
+   "peak_ratio": 3.1317480904304413,
+   "overlap_px": 131769,
+   "bootstrap_sigma_um": [
+    0.16053484388795536,
+    0.2275519457377448
+   ],
+   "bootstrap_n_agree": 7,
+   "bootstrap_n": 9,
+   "nmi_stage": 1.0073225328876756,
+   "nmi_registered": 1.0244529674977148,
+   "pixel_um": 0.06,
+   "comparison": {
+    "alt_reference_bsd_composition_offset_um": [
+     -2.7919627086934646,
+     3.9617961065258447
+    ],
+    "alt_reference_disagreement_um": 0.059643317468630205
+   },
+   "notes": [
+    "polarity=positive"
+   ],
+   "sigma_um": 0.2784803837098113
+  },
+  "pipeline_consistency": "consistent: pipeline offset differs from audit consensus by 0.000 µm (tolerance 0.804 µm)"
+ },
+ {
+  "material": "polymer",
+  "pair": "fine: FIRE topography → AFM frame",
+  "reference": "afm_trace",
+  "moving": "fire_topography",
+  "image_characteristics": {
+   "ref_pixel_um": 0.04406578125122315,
+   "mov_pixel_um": 0.04406578125122315,
+   "ref_fov_um": [
+    21.98882484436035,
+    22.010419845581055
+   ],
+   "mov_fov_um": [
+    21.98882484436035,
+    22.010419845581055
+   ],
+   "working_pixel_um": 0.0441,
+   "representation": "highpass",
+   "highpass_um": 1.5,
+   "metadata_scale_factor": 1.0,
+   "pixel_ratio": 1.0
+  },
+  "methods": [
+   {
+    "method": "intensity",
+    "family": "intensity",
+    "status": "ok",
+    "offset_um": [
+     -0.1635344488246236,
+     0.0546769596862317
+    ],
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "peak_ncc": 0.6396850376460507,
+     "peak_z": 20.632757286537537,
+     "peak_ratio": 3.4200728774386073,
+     "nmi_registered": 1.0879255186659107,
+     "nmi_stage": 1.077997106664254,
+     "polarity": "polarity=positive"
+    },
+    "note": ""
+   },
+   {
+    "method": "multiscale (coarse 4× → fine)",
+    "family": "multiscale",
+    "status": "ok",
+    "offset_um": [
+     -0.1635344488246236,
+     0.0546769596862317
+    ],
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "coarse_offset_um": [
+      -0.15895416217452907,
+      0.04689229527511663
+     ],
+     "coarse_z": 20.691269848358168,
+     "fine_ncc": 0.6396850376460507,
+     "refinement_shift_um": 0.009032166173776678
+    },
+    "note": ""
+   },
+   {
+    "method": "SIFT + RANSAC similarity",
+    "family": "feature",
+    "status": "ok",
+    "offset_um": [
+     -0.10305068170407594,
+     0.07544817978132556
+    ],
+    "scale": 0.9960961725777026,
+    "rotation_deg": 0.04411028813167701,
+    "metrics": {
+     "ratio_test_matches": 50,
+     "inliers": 33,
+     "inlier_fraction": 0.66,
+     "reprojection_rms_um": 0.06004161861772021,
+     "scale_relative_to_metadata": 0.9960961725777026,
+     "rotation_deg": 0.04411028813167701
+    },
+    "note": ""
+   }
+  ],
+  "consensus_offset_um": [
+   -0.1635344488246236,
+   0.0546769596862317
+  ],
+  "consensus_sigma_um": 0.04294755871264713,
+  "tolerance_um": 0.20568682918180187,
+  "agreement": {
+   "families_ok": [
+    "intensity",
+    "multiscale",
+    "feature"
+   ],
+   "pairwise_distance_um": {
+    "intensity↔multiscale": 0.0,
+    "intensity↔feature": 0.06395099427945958,
+    "multiscale↔feature": 0.06395099427945958
+   },
+   "families_agreeing_with_intensity": [
+    "intensity",
+    "multiscale",
+    "feature"
+   ]
+  },
+  "landmark": {
+   "status": "ok",
+   "n_ref": 33,
+   "n_mov": 26,
+   "n_matched": 23,
+   "expected_matches_by_chance": 3.5911555015793866,
+   "mean_residual_um": [
+    -0.00958695652173913,
+    0.0019173913043478274
+   ],
+   "rms_residual_um": 0.2187675419053392,
+   "match_significant": true
+  },
+  "local_distortion": {
+   "status": "ok",
+   "n_subfields": 6,
+   "shift_um": [
+    [
+     0.04464630299537571,
+     -0.002151888473165142
+    ],
+    [
+     0.04638083675352183,
+     0.00015923740941175822
+    ],
+    [
+     -0.01845805283428792,
+     -0.0006682057357799755
+    ],
+    [
+     -0.00011884111736071871,
+     0.0029653368276160103
+    ],
+    [
+     -0.0902306980832257,
+     0.08269259709408444
+    ],
+    [
+     -0.09653426201572442,
+     0.023995569830556427
+    ]
+   ],
+   "subfield_centres_um": [
+    [
+     -514.5749073982239,
+     -65.02650029273033
+    ],
+    [
+     -508.3127073982239,
+     -65.02650029273033
+    ],
+    [
+     -514.5749073982239,
+     -58.76430029273033
+    ],
+    [
+     -508.3127073982239,
+     -58.76430029273033
+    ],
+    [
+     -514.5749073982239,
+     -52.50210029273033
+    ],
+    [
+     -508.3127073982239,
+     -52.50210029273033
+    ]
+   ],
+   "translation_spread_um": 0.06491982165963023,
+   "affine_linear_terms": {
+    "dxdx": 0.0007329789074433161,
+    "dxdy": -0.011090036243167244,
+    "dydx": -0.00280797796395064,
+    "dydy": 0.004338763453274977
+   },
+   "implied_scale_error": 0.0025358711803591468,
+   "implied_rotation_rad": 0.004141029139608302,
+   "nonrigid_residual_rms_um": 0.020603809740871296,
+   "max_residual_um": 0.028903743981177055
+  },
+  "sensitivity": {
+   "variants": [
+    {
+     "variant": "highpass 0.75 µm",
+     "offset_um": [
+      -0.1735690888293912,
+      0.0528158998403637
+     ],
+     "z": 23.487794677047116
+    },
+    {
+     "variant": "highpass 3 µm",
+     "offset_um": [
+      -0.1624576375929047,
+      0.054194367785408044
+     ],
+     "z": 19.057351788299563
+    },
+    {
+     "variant": "representation gradmag",
+     "offset_um": [
+      -0.14262031345629553,
+      0.04509887682394458
+     ],
+     "z": 15.968352562701687
+    },
+    {
+     "variant": "initialisation offset (1.0, 1.0) µm",
+     "offset_um": [
+      -0.1635344488246236,
+      0.0546769596862317
+     ],
+     "z": 21.00603005959918,
+     "note": "converged to interior peak"
+    },
+    {
+     "variant": "initialisation offset (-1.0, -1.0) µm",
+     "offset_um": [
+      -0.1635344488246236,
+      0.0546769596862317
+     ],
+     "z": 20.150620431048477,
+     "note": "converged to interior peak"
+    }
+   ],
+   "max_deviation_um": 0.023003059133984528,
+   "representation_dependence_um": 0.023003059133984528,
+   "n_variants_failed": 0
+  },
+  "overlap": {
+   "overlap_area_um2": 472.67634645,
+   "fraction_of_moving_fov": 0.9766377867532795
+  },
+  "decision": "ACCEPTED",
+  "allowed_uses": [
+   "pixel-level cross-modal comparison",
+   "feature-level statistics",
+   "overlays"
+  ],
+  "reasons": [],
+  "recovery_attempts": [],
+  "recommended_recovery_action": "",
+  "pipeline_result": {
+   "pair": "fine:fire_topography->afm_frame",
+   "reference": "afm_trace",
+   "moving": "fire_topography",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "reliable",
+   "world_offset_um": [
+    -0.1635344488246236,
+    0.0546769596862317
+   ],
+   "transform_world": [
+    [
+     1.0,
+     0.0,
+     -0.1635344488246236
+    ],
+    [
+     0.0,
+     1.0,
+     0.0546769596862317
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "peak_ncc": 0.6396850376460507,
+   "peak_z": 20.632757286537537,
+   "peak_ratio": 3.4200728774386073,
+   "overlap_px": 243045,
+   "bootstrap_sigma_um": [
+    0.15090299206877023,
+    0.021704734532067844
+   ],
+   "bootstrap_n_agree": 9,
+   "bootstrap_n": 9,
+   "nmi_stage": 1.077997106664254,
+   "nmi_registered": 1.0879255186659107,
+   "pixel_um": 0.0441,
+   "comparison": {},
+   "notes": [
+    "polarity=positive"
+   ],
+   "sigma_um": 0.15245592319229473
+  },
+  "pipeline_consistency": "consistent: pipeline offset differs from audit consensus by 0.000 µm (tolerance 0.206 µm)"
+ },
+ {
+  "material": "polymer",
+  "pair": "fine: SE 15 kV → SE 7.5 kV",
+  "reference": "se",
+  "moving": "se_15kV",
+  "image_characteristics": {
+   "ref_pixel_um": 0.04004004004004004,
+   "mov_pixel_um": 0.04004004004004004,
+   "ref_fov_um": [
+    40.0,
+    40.0
+   ],
+   "mov_fov_um": [
+    40.0,
+    40.0
+   ],
+   "working_pixel_um": 0.04,
+   "representation": "highpass",
+   "highpass_um": 1.5,
+   "metadata_scale_factor": 1.0,
+   "pixel_ratio": 1.0
+  },
+  "methods": [
+   {
+    "method": "intensity",
+    "family": "intensity",
+    "status": "failed",
+    "offset_um": null,
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "peak_ncc": -0.0295567739005459,
+     "peak_z": 2.9893028304305997,
+     "peak_ratio": 1.1864822525336443,
+     "nmi_registered": 1.0002204267151207,
+     "nmi_stage": 1.000178376361842,
+     "polarity": "polarity=negative"
+    },
+    "note": "weak NCC peak (z=3.0 < 5.0)"
+   },
+   {
+    "method": "multiscale (coarse 4× → fine)",
+    "family": "multiscale",
+    "status": "failed",
+    "offset_um": null,
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "coarse_z": 3.416388127319524
+    },
+    "note": "coarse level has no significant peak"
+   },
+   {
+    "method": "SIFT + RANSAC similarity",
+    "family": "feature",
+    "status": "failed",
+    "offset_um": null,
+    "scale": null,
+    "rotation_deg": null,
+    "metrics": {
+     "ratio_test_matches": 8
+    },
+    "note": "too few ratio-test matches (modalities may not share keypoint structure)"
+   }
+  ],
+  "consensus_offset_um": null,
+  "consensus_sigma_um": null,
+  "tolerance_um": null,
+  "agreement": {},
+  "landmark": {},
+  "local_distortion": {},
+  "sensitivity": {},
+  "overlap": {},
+  "decision": "REJECTED",
+  "allowed_uses": [
+   "field-level statements at stage-coordinate precision only"
+  ],
+  "reasons": [
+   "no method produced a significant, consistent solution",
+   "all recovery attempts failed or disagree → unresolved"
+  ],
+  "recovery_attempts": [
+   {
+    "attempt": "recovery: gradmag hp=1.5 (2× coarser)",
+    "status": "failed",
+    "offset_um": null,
+    "z": 3.5648690807418975
+   },
+   {
+    "attempt": "recovery: gradmag hp=4.5 (2× coarser)",
+    "status": "failed",
+    "offset_um": null,
+    "z": 3.6309302810919903
+   },
+   {
+    "attempt": "recovery: raw hp=1.5 (2× coarser)",
+    "status": "failed",
+    "offset_um": null,
+    "z": 2.3158558433064433
+   },
+   {
+    "attempt": "recovery: raw hp=4.5 (2× coarser)",
+    "status": "failed",
+    "offset_um": null,
+    "z": 2.3158558433064433
+   },
+   {
+    "attempt": "recovery: highpass hp=1.5 (2× coarser)",
+    "status": "failed",
+    "offset_um": null,
+    "z": 2.87434048757646
+   },
+   {
+    "attempt": "recovery: highpass hp=4.5 (2× coarser)",
+    "status": "failed",
+    "offset_um": null,
+    "z": 2.735917286770334
+   },
+   {
+    "attempt": "recovery: reference bsd_composition",
+    "status": "failed",
+    "offset_um": null,
+    "z": 2.7083026511804844
+   },
+   {
+    "attempt": "recovery: reference bsd_sum",
+    "status": "failed",
+    "offset_um": null,
+    "z": 2.708302263389275
+   },
+   {
+    "attempt": "recovery: most-structured ROI of reference",
+    "status": "failed",
+    "offset_um": null,
+    "z": 2.515939498142981
+   },
+   {
+    "attempt": "NMI translation search",
+    "status": "failed",
+    "offset_um": null,
+    "nmi_peak": 1.001719407312036,
+    "nmi_z": 3.468262610187714,
+    "peak_on_search_edge": false,
+    "grid_step_um": 0.25,
+    "search_um": 3.0
+   }
+  ],
+  "recommended_recovery_action": "Acquire both modalities with shared fiducials or a common, structured reference channel.",
+  "pipeline_result": {
+   "pair": "fine:se_15kV->se",
+   "reference": "se",
+   "moving": "se_15kV",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "failed",
+   "world_offset_um": [
+    2.762093421165032,
+    -1.0095243734309862
+   ],
+   "transform_world": [
+    [
+     1.0,
+     0.0,
+     2.762093421165032
+    ],
+    [
+     0.0,
+     1.0,
+     -1.0095243734309862
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "peak_ncc": -0.0295567739005459,
+   "peak_z": 2.9893028304305997,
+   "peak_ratio": 1.1864822525336443,
+   "overlap_px": 899232,
+   "bootstrap_sigma_um": null,
+   "bootstrap_n_agree": null,
+   "bootstrap_n": 0,
+   "nmi_stage": 1.000178376361842,
+   "nmi_registered": 1.0002204267151207,
+   "pixel_um": 0.04,
+   "comparison": {},
+   "notes": [
+    "polarity=negative"
+   ],
+   "sigma_um": null
+  },
+  "pipeline_consistency": "consistent: pipeline and audit both reject this pair (not used for pixel-level analysis)"
+ },
+ {
+  "material": "polymer",
+  "pair": "fine: EDS (total counts) → SEM frame",
+  "reference": "bsd_composition",
+  "moving": "eds_total_counts",
+  "image_characteristics": {
+   "ref_pixel_um": 0.04004004004004004,
+   "mov_pixel_um": 0.449438202247191,
+   "ref_fov_um": [
+    40.0,
+    40.0
+   ],
+   "mov_fov_um": [
+    40.0,
+    40.0
+   ],
+   "working_pixel_um": 0.2222,
+   "representation": "highpass",
+   "highpass_um": 4.0,
+   "metadata_scale_factor": 1.0,
+   "pixel_ratio": 11.224719101123595
+  },
+  "methods": [
+   {
+    "method": "intensity",
+    "family": "intensity",
+    "status": "failed",
+    "offset_um": null,
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "peak_ncc": -0.048954964201435594,
+     "peak_z": 3.5572735499452794,
+     "peak_ratio": 1.1348381298699708,
+     "nmi_registered": 1.006640157086487,
+     "nmi_stage": 1.0055798760714743,
+     "polarity": "polarity=negative"
+    },
+    "note": "weak NCC peak (z=3.6 < 5.0)"
+   },
+   {
+    "method": "multiscale (coarse 4× → fine)",
+    "family": "multiscale",
+    "status": "failed",
+    "offset_um": null,
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "coarse_z": 4.094821779984345
+    },
+    "note": "coarse level has no significant peak"
+   },
+   {
+    "method": "SIFT + RANSAC similarity",
+    "family": "feature",
+    "status": "skipped",
+    "offset_um": null,
+    "scale": null,
+    "rotation_deg": null,
+    "metrics": {},
+    "note": "moving image is a coarse map (EDS-like sampling); keypoint matching not meaningful"
+   }
+  ],
+  "consensus_offset_um": null,
+  "consensus_sigma_um": null,
+  "tolerance_um": null,
+  "agreement": {},
+  "landmark": {},
+  "local_distortion": {},
+  "sensitivity": {},
+  "overlap": {},
+  "decision": "REJECTED",
+  "allowed_uses": [
+   "field-level statements at stage-coordinate precision only"
+  ],
+  "reasons": [
+   "no method produced a significant, consistent solution",
+   "all recovery attempts failed or disagree → unresolved"
+  ],
+  "recovery_attempts": [
+   {
+    "attempt": "recovery: gradmag hp=4 (2× coarser)",
+    "status": "failed",
+    "offset_um": null,
+    "z": 2.408537985110847
+   },
+   {
+    "attempt": "recovery: gradmag hp=12 (2× coarser)",
+    "status": "failed",
+    "offset_um": null,
+    "z": 2.5715814811361994
+   },
+   {
+    "attempt": "recovery: raw hp=4 (2× coarser)",
+    "status": "failed",
+    "offset_um": null,
+    "z": 3.144738505227459
+   },
+   {
+    "attempt": "recovery: raw hp=12 (2× coarser)",
+    "status": "failed",
+    "offset_um": null,
+    "z": 3.144738505227459
+   },
+   {
+    "attempt": "recovery: highpass hp=4 (2× coarser)",
+    "status": "failed",
+    "offset_um": null,
+    "z": 3.477130404768056
+   },
+   {
+    "attempt": "recovery: highpass hp=12 (2× coarser)",
+    "status": "failed",
+    "offset_um": null,
+    "z": 3.2431244874337084
+   },
+   {
+    "attempt": "recovery: reference se",
+    "status": "failed",
+    "offset_um": null,
+    "z": 3.273341043332009
+   },
+   {
+    "attempt": "recovery: reference bsd_sfs_height",
+    "status": "failed",
+    "offset_um": null,
+    "z": 2.6357593239149626
+   },
+   {
+    "attempt": "recovery: reference afm_trace",
+    "status": "failed",
+    "offset_um": null,
+    "z": 3.290815883411734
+   },
+   {
+    "attempt": "recovery: most-structured ROI of reference",
+    "status": "failed",
+    "offset_um": null,
+    "z": 3.080723889857463
+   },
+   {
+    "attempt": "NMI translation search",
+    "status": "failed",
+    "offset_um": null,
+    "nmi_peak": 1.009679567564218,
+    "nmi_z": 3.1371121720920927,
+    "peak_on_search_edge": true,
+    "grid_step_um": 0.4444,
+    "search_um": 6.0
+   }
+  ],
+  "recommended_recovery_action": "EDS of PS/LDPE carries no domain contrast (Si substrate dominates, both polymers C/H). Image registration is not physically possible; acquire SE and EDS in one session with shared fiducial marks (e.g. FIB/indent markers) or record an EDS-compatible landmark (substrate edge) in both fields.",
+  "pipeline_result": {
+   "pair": "fine:eds->sem_frame[bsd_composition]",
+   "reference": "bsd_composition",
+   "moving": "eds_total_counts",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "failed",
+   "world_offset_um": [
+    -3.4612827897446663,
+    -2.4358764558620205
+   ],
+   "transform_world": [
+    [
+     1.0,
+     0.0,
+     -3.4612827897446663
+    ],
+    [
+     0.0,
+     1.0,
+     -2.4358764558620205
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "peak_ncc": -0.048954964201435594,
+   "peak_z": 3.5572735499452794,
+   "peak_ratio": 1.1348381298699708,
+   "overlap_px": 26726,
+   "bootstrap_sigma_um": null,
+   "bootstrap_n_agree": null,
+   "bootstrap_n": 0,
+   "nmi_stage": 1.0055798760714743,
+   "nmi_registered": 1.006640157086487,
+   "pixel_um": 0.2222,
+   "comparison": {},
+   "notes": [
+    "polarity=negative",
+    "Polymer EDS is weak (Si substrate dominated); failure is reported, never forced."
+   ],
+   "sigma_um": null
+  },
+  "pipeline_consistency": "consistent: pipeline and audit both reject this pair (not used for pixel-level analysis)"
+ },
+ {
+  "material": "polymer",
+  "pair": "broad: SE ↔ BSD sum (same frame)",
+  "reference": "se",
+  "moving": "bsd_sum",
+  "image_characteristics": {
+   "ref_pixel_um": 0.03409349596178209,
+   "mov_pixel_um": 0.03409349596178209,
+   "ref_fov_um": [
+    34.05940246582031,
+    34.05940246582031
+   ],
+   "mov_fov_um": [
+    34.05940246582031,
+    34.05940246582031
+   ],
+   "working_pixel_um": 0.06,
+   "representation": "highpass",
+   "highpass_um": 1.5,
+   "metadata_scale_factor": 1.0,
+   "pixel_ratio": 1.0
+  },
+  "methods": [
+   {
+    "method": "intensity",
+    "family": "intensity",
+    "status": "ok",
+    "offset_um": [
+     -0.3207561542206713,
+     0.16127157462020705
+    ],
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "peak_ncc": 0.7631843138597889,
+     "peak_z": 7.017608654675893,
+     "peak_ratio": 1.325081151305503,
+     "nmi_registered": 1.1215988398894965,
+     "nmi_stage": 1.1148476812820436,
+     "polarity": "polarity=positive"
+    },
+    "note": ""
+   },
+   {
+    "method": "multiscale (coarse 4× → fine)",
+    "family": "multiscale",
+    "status": "ok",
+    "offset_um": [
+     -0.3207561542206713,
+     0.16127157462020705
+    ],
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "coarse_offset_um": [
+      -0.353735710788942,
+      0.16448985224534682
+     ],
+     "coarse_z": 7.356880512421623,
+     "fine_ncc": 0.7631843138597889,
+     "refinement_shift_um": 0.0331362107416078
+    },
+    "note": ""
+   },
+   {
+    "method": "SIFT + RANSAC similarity",
+    "family": "feature",
+    "status": "failed",
+    "offset_um": null,
+    "scale": null,
+    "rotation_deg": null,
+    "metrics": {
+     "ratio_test_matches": 28,
+     "inliers": 9
+    },
+    "note": "RANSAC found no consistent similarity transform"
+   }
+  ],
+  "consensus_offset_um": [
+   -0.3207561542206713,
+   0.16127157462020705
+  ],
+  "consensus_sigma_um": 0.09189933268493541,
+  "tolerance_um": 0.12,
+  "agreement": {
+   "families_ok": [
+    "intensity",
+    "multiscale"
+   ],
+   "pairwise_distance_um": {
+    "intensity↔multiscale": 0.0
+   },
+   "families_agreeing_with_intensity": [
+    "intensity",
+    "multiscale"
+   ]
+  },
+  "landmark": {
+   "status": "ok",
+   "n_ref": 60,
+   "n_mov": 44,
+   "n_matched": 27,
+   "expected_matches_by_chance": 4.643511328330582,
+   "mean_residual_um": [
+    0.048888888888888885,
+    -0.09999999999999999
+   ],
+   "rms_residual_um": 0.39682069838488343,
+   "match_significant": true
+  },
+  "local_distortion": {
+   "status": "ok",
+   "n_subfields": 4,
+   "shift_um": [
+    [
+     0.20882144377361728,
+     -0.1170881835722949
+    ],
+    [
+     0.23877499338289115,
+     -0.12184560494387059
+    ],
+    [
+     0.22774321057353974,
+     -0.15154478905923185
+    ],
+    [
+     0.21128394253490118,
+     -0.11891712618211416
+    ]
+   ],
+   "subfield_centres_um": [
+    [
+     -707.7496720504761,
+     40.85030052542687
+    ],
+    [
+     -698.0896720504761,
+     40.85030052542687
+    ],
+    [
+     -688.3696720504761,
+     40.85030052542687
+    ],
+    [
+     -688.3696720504761,
+     50.510300525426864
+    ]
+   ],
+   "translation_spread_um": 0.01867166229691502,
+   "affine_linear_terms": {
+    "dxdx": 0.0009741697603266049,
+    "dxdy": -0.0024098053882280535,
+    "dydx": -0.0017792690922967085,
+    "dydy": 0.002950446156483412
+   },
+   "implied_scale_error": 0.0019623079584050085,
+   "implied_rotation_rad": 0.00031526814796567254,
+   "nonrigid_residual_rms_um": 0.009792380107604899,
+   "max_residual_um": 0.015990864208456093
+  },
+  "sensitivity": {
+   "variants": [
+    {
+     "variant": "highpass 0.75 µm",
+     "offset_um": [
+      -0.22302583118054145,
+      0.09187400877468463
+     ],
+     "z": 13.920342823911442
+    },
+    {
+     "variant": "highpass 3 µm",
+     "offset_um": null,
+     "z": 3.271660663187066
+    },
+    {
+     "variant": "representation gradmag",
+     "offset_um": [
+      -0.04943276061689175,
+      0.007174522650097969
+     ],
+     "z": 9.428103430385425
+    },
+    {
+     "variant": "initialisation offset (1.0, 1.0) µm",
+     "offset_um": [
+      -0.3207561542206713,
+      0.16127157462020705
+     ],
+     "z": 6.359197258323859,
+     "note": "converged to interior peak"
+    },
+    {
+     "variant": "initialisation offset (-1.0, -1.0) µm",
+     "offset_um": [
+      -0.3207561542206713,
+      0.16127157462020705
+     ],
+     "z": 6.916024950293851,
+     "note": "converged to interior peak"
+    }
+   ],
+   "max_deviation_um": 0.3120293020575952,
+   "representation_dependence_um": 0.3120293020575952,
+   "n_variants_failed": 1
+  },
+  "overlap": {
+   "overlap_area_um2": 1128.9564,
+   "fraction_of_moving_fov": 0.9732022872368699
+  },
+  "decision": "ACCEPTED_WITH_LIMITATIONS",
+  "allowed_uses": [
+   "feature-level statistics for large features",
+   "overlays (visual)"
+  ],
+  "reasons": [
+   "intensity peak only moderately significant (z = 7.0 < 8.0)",
+   "accepted only because an independent method family agrees",
+   "pair shares one acquisition frame but a residual offset was measured"
+  ],
+  "recovery_attempts": [],
+  "recommended_recovery_action": "",
+  "pipeline_result": {},
+  "pipeline_consistency": "pair not used by the pipeline"
+ },
+ {
+  "material": "polymer",
+  "pair": "broad: AFM → SEM frame",
+  "reference": "bsd_sfs_height",
+  "moving": "afm_trace",
+  "image_characteristics": {
+   "ref_pixel_um": 0.03409349596178209,
+   "mov_pixel_um": 0.04406578125122315,
+   "ref_fov_um": [
+    34.05940246582031,
+    34.05940246582031
+   ],
+   "mov_fov_um": [
+    21.98882484436035,
+    22.010419845581055
+   ],
+   "working_pixel_um": 0.06,
+   "representation": "highpass",
+   "highpass_um": 1.5,
+   "metadata_scale_factor": 1.0,
+   "pixel_ratio": 1.2924981732767953
+  },
+  "methods": [
+   {
+    "method": "intensity",
+    "family": "intensity",
+    "status": "ok",
+    "offset_um": [
+     -1.9602910780930838,
+     0.6283643862712367
+    ],
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "peak_ncc": 0.7268940455679503,
+     "peak_z": 6.116408597936838,
+     "peak_ratio": 1.2042118563693058,
+     "nmi_registered": 1.1249354552945687,
+     "nmi_stage": 1.0924657883554951,
+     "polarity": "polarity=positive"
+    },
+    "note": ""
+   },
+   {
+    "method": "multiscale (coarse 4× → fine)",
+    "family": "multiscale",
+    "status": "ok",
+    "offset_um": [
+     -1.9602910780930838,
+     0.6283643862712367
+    ],
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "coarse_offset_um": [
+      -1.9880707662192858,
+      0.6159405072433035
+     ],
+     "coarse_z": 5.219244617714703,
+     "fine_ncc": 0.7268940455679503,
+     "refinement_shift_um": 0.030431297088520024
+    },
+    "note": ""
+   },
+   {
+    "method": "SIFT + RANSAC similarity",
+    "family": "feature",
+    "status": "failed",
+    "offset_um": null,
+    "scale": null,
+    "rotation_deg": null,
+    "metrics": {
+     "ratio_test_matches": 6
+    },
+    "note": "too few ratio-test matches (modalities may not share keypoint structure)"
+   }
+  ],
+  "consensus_offset_um": [
+   -1.9602910780930838,
+   0.6283643862712367
+  ],
+  "consensus_sigma_um": 0.06842970547377403,
+  "tolerance_um": 0.18,
+  "agreement": {
+   "families_ok": [
+    "intensity",
+    "multiscale"
+   ],
+   "pairwise_distance_um": {
+    "intensity↔multiscale": 0.0
+   },
+   "families_agreeing_with_intensity": [
+    "intensity",
+    "multiscale"
+   ]
+  },
+  "landmark": {
+   "status": "ok",
+   "n_ref": 14,
+   "n_mov": 35,
+   "n_matched": 9,
+   "expected_matches_by_chance": 2.054191637488072,
+   "mean_residual_um": [
+    -0.18666666666666665,
+    0.04666666666666666
+   ],
+   "rms_residual_um": 0.30528675044947495,
+   "match_significant": true
+  },
+  "local_distortion": {
+   "status": "too few sub-fields with a significant peak",
+   "n_subfields": 2
+  },
+  "sensitivity": {
+   "variants": [
+    {
+     "variant": "highpass 0.75 µm",
+     "offset_um": [
+      -2.087238943613377,
+      0.7049504019650126
+     ],
+     "z": 9.882404360243935
+    },
+    {
+     "variant": "highpass 3 µm",
+     "offset_um": null,
+     "z": 3.0408897320031234
+    },
+    {
+     "variant": "representation gradmag",
+     "offset_um": [
+      -2.144179335307049,
+      0.63515449588966
+     ],
+     "z": 5.399629075866759
+    },
+    {
+     "variant": "initialisation offset (1.0, 1.0) µm",
+     "offset_um": [
+      -1.9602910780930838,
+      0.6283643862712367
+     ],
+     "z": 6.052529119917563,
+     "note": "converged to interior peak"
+    },
+    {
+     "variant": "initialisation offset (-1.0, -1.0) µm",
+     "offset_um": [
+      -1.9602910780930838,
+      0.6283643862712367
+     ],
+     "z": 5.811888659685835,
+     "note": "converged to interior peak"
+    }
+   ],
+   "max_deviation_um": 0.18401357756921,
+   "representation_dependence_um": 0.18401357756921,
+   "n_variants_failed": 1
+  },
+  "overlap": {
+   "overlap_area_um2": 470.448,
+   "fraction_of_moving_fov": 0.972033605982669
+  },
+  "decision": "ACCEPTED_WITH_LIMITATIONS",
+  "allowed_uses": [
+   "feature-level statistics for large features",
+   "overlays (visual)"
+  ],
+  "reasons": [
+   "intensity peak only moderately significant (z = 6.1 < 8.0)",
+   "accepted only because an independent method family agrees"
+  ],
+  "recovery_attempts": [],
+  "recommended_recovery_action": "",
+  "pipeline_result": {
+   "pair": "broad:afm_trace->sem_frame",
+   "reference": "bsd_sfs_height",
+   "moving": "afm_trace",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "uncertain",
+   "world_offset_um": [
+    -1.9602910780930838,
+    0.6283643862712367
+   ],
+   "transform_world": [
+    [
+     1.0,
+     0.0,
+     -1.9602910780930838
+    ],
+    [
+     0.0,
+     1.0,
+     0.6283643862712367
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "peak_ncc": 0.7268940455679503,
+   "peak_z": 6.116408597936838,
+   "peak_ratio": 1.2042118563693058,
+   "overlap_px": 130680,
+   "bootstrap_sigma_um": [
+    0.09947812295965751,
+    0.1411853816817539
+   ],
+   "bootstrap_n_agree": 9,
+   "bootstrap_n": 9,
+   "nmi_stage": 1.0924657883554951,
+   "nmi_registered": 1.1249354552945687,
+   "pixel_um": 0.06,
+   "comparison": {
+    "alt_reference_bsd_composition_offset_um": [
+     -2.147271927830282,
+     0.7309701513840423
+    ],
+    "alt_reference_disagreement_um": 0.21328333550193013
+   },
+   "notes": [
+    "polarity=positive"
+   ],
+   "sigma_um": 0.17271134574254024
+  },
+  "pipeline_consistency": "consistent: pipeline offset differs from audit consensus by 0.000 µm (tolerance 0.180 µm)"
+ },
+ {
+  "material": "polymer",
+  "pair": "broad: FIRE stiffness → AFM frame",
+  "reference": "afm_trace",
+  "moving": "fire_stiffness",
+  "image_characteristics": {
+   "ref_pixel_um": 0.04406578125122315,
+   "mov_pixel_um": 0.04406578125122315,
+   "ref_fov_um": [
+    21.98882484436035,
+    22.010419845581055
+   ],
+   "mov_fov_um": [
+    21.98882484436035,
+    22.010419845581055
+   ],
+   "working_pixel_um": 0.0441,
+   "representation": "highpass",
+   "highpass_um": 1.5,
+   "metadata_scale_factor": 1.0,
+   "pixel_ratio": 1.0
+  },
+  "methods": [
+   {
+    "method": "intensity",
+    "family": "intensity",
+    "status": "ok",
+    "offset_um": [
+     0.010606103473795331,
+     -0.042430616504500036
+    ],
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "peak_ncc": -0.3970951910530356,
+     "peak_z": 6.578775484588206,
+     "peak_ratio": 1.9945613906409463,
+     "nmi_registered": 1.0151323516900854,
+     "nmi_stage": 1.013487459984499,
+     "polarity": "polarity=negative"
+    },
+    "note": ""
+   },
+   {
+    "method": "multiscale (coarse 4× → fine)",
+    "family": "multiscale",
+    "status": "ok",
+    "offset_um": [
+     0.010606103473795331,
+     -0.042430616504500036
+    ],
+    "scale": 1.0,
+    "rotation_deg": 0.0,
+    "metrics": {
+     "coarse_offset_um": [
+      0.008703126501613525,
+      -0.02155119953410733
+     ],
+     "coarse_z": 6.351986727925593,
+     "fine_ncc": -0.3970951910530356,
+     "refinement_shift_um": 0.020965957511646757
+    },
+    "note": ""
+   },
+   {
+    "method": "SIFT + RANSAC similarity",
+    "family": "feature",
+    "status": "failed",
+    "offset_um": null,
+    "scale": null,
+    "rotation_deg": null,
+    "metrics": {
+     "ratio_test_matches": 7
+    },
+    "note": "too few ratio-test matches (modalities may not share keypoint structure)"
+   }
+  ],
+  "consensus_offset_um": [
+   0.010606103473795331,
+   -0.042430616504500036
+  ],
+  "consensus_sigma_um": 0.016378700260235485,
+  "tolerance_um": 0.08992915213609365,
+  "agreement": {
+   "families_ok": [
+    "intensity",
+    "multiscale"
+   ],
+   "pairwise_distance_um": {
+    "intensity↔multiscale": 0.0
+   },
+   "families_agreeing_with_intensity": [
+    "intensity",
+    "multiscale"
+   ]
+  },
+  "landmark": {
+   "status": "ok",
+   "n_ref": 60,
+   "n_mov": 60,
+   "n_matched": 46,
+   "expected_matches_by_chance": 14.947001471041075,
+   "mean_residual_um": [
+    0.04985217391304348,
+    0.021091304347826086
+   ],
+   "rms_residual_um": 0.3082888566433026,
+   "match_significant": true
+  },
+  "local_distortion": {
+   "status": "ok",
+   "n_subfields": 7,
+   "shift_um": [
+    [
+     -0.015775782598201723,
+     0.030753205453160463
+    ],
+    [
+     -0.012750070197325125,
+     0.025562577223071037
+    ],
+    [
+     -0.024511774186124654,
+     0.0008543665550999686
+    ],
+    [
+     0.012150493693541436,
+     0.012962416780399843
+    ],
+    [
+     -0.015107228793771271,
+     0.016872740576691806
+    ],
+    [
+     0.022089401489492563,
+     0.010717615782191506
+    ],
+    [
+     0.01822508108588731,
+     0.02896091887701663
+    ]
+   ],
+   "subfield_centres_um": [
+    [
+     -700.1043650886536,
+     47.090784660863875
+    ],
+    [
+     -693.8421650886536,
+     47.090784660863875
+    ],
+    [
+     -687.5799650886536,
+     47.090784660863875
+    ],
+    [
+     -693.8421650886536,
+     53.352984660863875
+    ],
+    [
+     -687.5799650886536,
+     53.352984660863875
+    ],
+    [
+     -693.8421650886536,
+     59.615184660863875
+    ],
+    [
+     -687.5799650886536,
+     59.615184660863875
+    ]
+   ],
+   "translation_spread_um": 0.020307168695689368,
+   "affine_linear_terms": {
+    "dxdx": -0.0013059567495664836,
+    "dxdy": 0.0033411878770613183,
+    "dydx": -0.0010559408205587308,
+    "dydy": 0.00029943974163042713
+   },
+   "implied_scale_error": -0.0005032585039680283,
+   "implied_rotation_rad": -0.0021985643488100243,
+   "nonrigid_residual_rms_um": 0.010927643714503974,
+   "max_residual_um": 0.01365498717083702
+  },
+  "sensitivity": {
+   "variants": [
+    {
+     "variant": "highpass 0.75 µm",
+     "offset_um": [
+      0.006188442988389198,
+      -0.033102004113240005
+     ],
+     "z": 14.689871725560472
+    },
+    {
+     "variant": "highpass 3 µm",
+     "offset_um": null,
+     "z": 2.6898986883358664
+    },
+    {
+     "variant": "representation gradmag",
+     "offset_um": [
+      -0.00304173712898035,
+      -0.017724044001371835
+     ],
+     "z": 25.878380094087134
+    },
+    {
+     "variant": "initialisation offset (1.0, 1.0) µm",
+     "offset_um": [
+      0.010606103473795331,
+      -0.042430616504500036
+     ],
+     "z": 5.779877851064143,
+     "note": "converged to interior peak"
+    },
+    {
+     "variant": "initialisation offset (-1.0, -1.0) µm",
+     "offset_um": [
+      0.010606103473795331,
+      -0.042430616504500036
+     ],
+     "z": 5.176822501846785,
+     "note": "converged to interior peak"
+    }
+   ],
+   "max_deviation_um": 0.028225489862376222,
+   "representation_dependence_um": 0.028225489862376222,
+   "n_variants_failed": 1
+  },
+  "overlap": {
+   "overlap_area_um2": 476.52707025,
+   "fraction_of_moving_fov": 0.9845941027349763
+  },
+  "decision": "ACCEPTED_WITH_LIMITATIONS",
+  "allowed_uses": [
+   "feature-level statistics for large features",
+   "overlays (visual)"
+  ],
+  "reasons": [
+   "intensity peak only moderately significant (z = 6.6 < 8.0)",
+   "accepted only because an independent method family agrees"
+  ],
+  "recovery_attempts": [],
+  "recommended_recovery_action": "",
+  "pipeline_result": {
+   "pair": "broad:fire_stiffness->afm_frame",
+   "reference": "afm_trace",
+   "moving": "fire_stiffness",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "uncertain",
+   "world_offset_um": [
+    0.010606103473795331,
+    -0.042430616504500036
+   ],
+   "transform_world": [
+    [
+     1.0,
+     0.0,
+     0.010606103473795331
+    ],
+    [
+     0.0,
+     1.0,
+     -0.042430616504500036
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "peak_ncc": -0.3970951910530356,
+   "peak_z": 6.578775484588206,
+   "peak_ratio": 1.9945613906409463,
+   "overlap_px": 245025,
+   "bootstrap_sigma_um": null,
+   "bootstrap_n_agree": null,
+   "bootstrap_n": 0,
+   "nmi_stage": 1.013487459984499,
+   "nmi_registered": 1.0151323516900854,
+   "pixel_um": 0.0441,
+   "comparison": {},
+   "notes": [
+    "polarity=negative"
+   ],
+   "sigma_um": null
+  },
+  "pipeline_consistency": "consistent: pipeline offset differs from audit consensus by 0.000 µm (tolerance 0.090 µm)"
+ }
+]

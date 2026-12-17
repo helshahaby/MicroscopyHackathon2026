@@ -1,0 +1,16 @@
+[1/7] validation checks
+[2/7] radial model study (stretch goal; informs effective tau)
+[3/7] Monte Carlo uncertainty propagation
+[4/7] figures
+[5/7] movie analysis
+[6/7] writing results
+[7/7] done
+
+| Case | Power | Pulse width | Absorbed power (footprint ROI) | Absorbed energy | ΔT_ss (5–95 %) | End temperature (5–95 %, median) |
+|---|---:|---:|---:|---:|---:|---:|
+| graphene | 9.2 mW | 10 ms | 0.50–0.64 mW | 5.03–6.43 µJ | 41–181 K | 337–472 K (381 K) |
+| MoSe2 | 9.2 mW | 10 ms | 0.75–0.95 mW | 7.49–9.55 µJ | 196–363 K | 478–633 K (545 K) |
+| MoSe2 | 9.2 mW | 300 µs | 0.75–0.95 mW | 0.225–0.286 µJ | 196–363 K | 411–518 K (456 K) |
+
+T(300us)/T(10ms) rise ratio (median, 5-95%): {'p05': 0.5927141712801006, 'p50': 0.641984879753202, 'p95': 0.6966093214676479}
+validation: all passed = True

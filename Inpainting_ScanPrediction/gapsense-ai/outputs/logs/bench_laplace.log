@@ -1,0 +1,12 @@
+  1/61 images, 35 rows, 4s
+  11/61 images, 385 rows, 44s
+  21/61 images, 735 rows, 95s
+  31/61 images, 1085 rows, 136s
+  41/61 images, 1435 rows, 178s
+  51/61 images, 1785 rows, 220s
+  61/61 images, 2135 rows, 266s
+                  MSE       PSNR      SSIM   Pearson  gradient_Pearson  spectrum_error
+method                                                                                
+laplace  4.817466e+06  32.453145  0.942856  0.957285          0.703385        0.213045
+seconds per method: {'laplace': 180.6}
+-> C:\Users\hossa\Downloads\MicroscopyHackathon2026\Inpainting_ScanPrediction\gapsense-ai\outputs\benchmark\laplace_cases.csv

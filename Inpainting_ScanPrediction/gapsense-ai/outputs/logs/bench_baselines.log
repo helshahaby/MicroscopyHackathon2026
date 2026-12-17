@@ -1,0 +1,15 @@
+  1/61 images, 140 rows, 43s
+  11/61 images, 1540 rows, 520s
+  21/61 images, 2940 rows, 905s
+  31/61 images, 4340 rows, 1167s
+  41/61 images, 5740 rows, 1343s
+  51/61 images, 7140 rows, 1607s
+  61/61 images, 8540 rows, 1867s
+                        MSE       PSNR      SSIM   Pearson  gradient_Pearson  spectrum_error
+method                                                                                      
+linear         4.691115e+06  32.626082  0.944260  0.955942          0.722680        0.155029
+navier_stokes  5.780847e+06  31.647606  0.935569  0.947176          0.652466        0.148887
+nearest        6.799001e+06  30.135573  0.925270  0.937958          0.611731        0.110267
+telea          6.035298e+06  31.219195  0.934805  0.945042          0.639571        0.155007
+seconds per method: {'nearest': 12.6, 'linear': 1353.7, 'telea': 66.3, 'navier_stokes': 56.4}
+-> C:\Users\hossa\Downloads\MicroscopyHackathon2026\Inpainting_ScanPrediction\gapsense-ai\outputs\benchmark\baselines_cases.csv

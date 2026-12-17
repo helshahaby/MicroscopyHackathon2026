@@ -1,0 +1,52 @@
+{
+ "matcher": {
+  "resolution_scales": [
+   0.0,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   2.6
+  ],
+  "shift_step_meV": 0.4,
+  "shift_max_meV": 8.0,
+  "gate_edge_positions_per_side": 5,
+  "c_nl_grid": [
+   -0.2,
+   0.2,
+   0.02
+  ],
+  "dE0_grid": [
+   -1.6,
+   1.6,
+   0.4
+  ],
+  "gamma_grid": [
+   -1.6,
+   1.6,
+   0.4
+  ],
+  "topk_stage2": 12,
+  "emax_meV": 60,
+  "smoothing_meV": 1.5
+ },
+ "posterior": {
+  "tau": 369.8353463392059,
+  "beta": 1.0,
+  "ml_model": "et_phys",
+  "decision": "Bayes near-hit, keep MAP unless +1% near mass",
+  "sigma_floor": {
+   "theta": 0.01,
+   "eps": 0.5,
+   "w0w1": 0.03
+  }
+ },
+ "ood_rule": "best corr < min(best corr of synthetic val+holdout items with the same MAP cascade) - 0.02",
+ "seeds": {
+  "synthetic_val": 1001,
+  "ml_train": 2001,
+  "synthetic_holdout": 3001,
+  "stress": 4242
+ },
+ "data_revision": null
+}

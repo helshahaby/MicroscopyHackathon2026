@@ -1,0 +1,32 @@
+{
+ "miscalibrated x3": {
+  "n": 40,
+  "matcher": 1.0,
+  "baseline": 0.2
+ },
+ "mixed x3": {
+  "n": 40,
+  "matcher": 1.0,
+  "baseline": 0.325
+ },
+ "gate calibration x3": {
+  "n": 40,
+  "matcher": 1.0,
+  "baseline": 0.375
+ },
+ "gate nonlinearity x3": {
+  "n": 40,
+  "matcher": 1.0,
+  "baseline": 0.85
+ },
+ "tip gating x3": {
+  "n": 40,
+  "matcher": 1.0,
+  "baseline": 0.55
+ },
+ "energy resolution x3": {
+  "n": 40,
+  "matcher": 0.975,
+  "baseline": 0.95
+ }
+}

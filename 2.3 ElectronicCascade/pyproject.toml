@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cascade-ai"
+version = "1.0.0"
+description = "Calibration-aware simulation-based inference for the Cascade Hunters challenge (MIC Hackathon 3, challenge 2.3)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+  "cascade-hunters @ git+https://github.com/omniscale-ai/cascade-hunters",
+  "numpy", "scipy", "matplotlib", "pandas", "scikit-learn", "lightgbm", "joblib",
+  "huggingface_hub", "streamlit", "plotly",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

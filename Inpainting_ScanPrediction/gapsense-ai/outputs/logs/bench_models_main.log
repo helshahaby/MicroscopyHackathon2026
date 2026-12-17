@@ -1,0 +1,14 @@
+  1/61 images, 105 rows, 17s
+  11/61 images, 1155 rows, 183s
+  21/61 images, 2205 rows, 360s
+  31/61 images, 3255 rows, 546s
+  41/61 images, 4305 rows, 739s
+  51/61 images, 5355 rows, 919s
+  61/61 images, 6405 rows, 1093s
+                       MSE       PSNR      SSIM   Pearson  gradient_Pearson  spectrum_error
+method                                                                                     
+ensemble      4.114785e+06  33.084008  0.951433  0.961367          0.722287        0.207542
+ensemble_raw  4.114785e+06  33.084008  0.951433  0.961367          0.722287        0.207542
+unet          4.359061e+06  33.008690  0.950483  0.960326          0.718901        0.196629
+seconds per method: {'ensemble': 402.1, 'ensemble_raw': 401.7, 'unet': 83.8}
+-> C:\Users\hossa\Downloads\MicroscopyHackathon2026\Inpainting_ScanPrediction\gapsense-ai\outputs\benchmark\models_main_cases.csv

@@ -1,0 +1,355 @@
+{
+ "material": "superconducting_wire",
+ "results": {
+  "field20:afm_topography->se60": {
+   "pair": "field20:afm_topography->se60",
+   "reference": "se",
+   "moving": "afm_topography",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "reliable",
+   "world_offset_um": [
+    5.2972414340892335,
+    18.701700579200423
+   ],
+   "transform_world": [
+    [
+     1.0,
+     0.0,
+     5.2972414340892335
+    ],
+    [
+     0.0,
+     1.0,
+     18.701700579200423
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "peak_ncc": 0.46266559428433257,
+   "peak_z": 10.996328074439111,
+   "peak_ratio": 1.6869910362331413,
+   "overlap_px": 108900,
+   "bootstrap_sigma_um": [
+    0.2098080274287064,
+    0.20611333309948118
+   ],
+   "bootstrap_n_agree": 9,
+   "bootstrap_n": 9,
+   "nmi_stage": 1.0026196916248364,
+   "nmi_registered": 1.0235025093371106,
+   "pixel_um": 0.06,
+   "comparison": {
+    "stage_coordinate_offset_note": "offset relative to stored stage coordinates of the 20 µm AFM; AFM is nested in the 60 µm field by metadata"
+   },
+   "notes": [
+    "polarity=positive"
+   ],
+   "sigma_um": 0.2941124180562638
+  },
+  "field60:afm_labelled_60um->se60 (scale-corrected)": {
+   "pair": "field60:afm_labelled_60um->se60 (scale-corrected)",
+   "reference": "se",
+   "moving": "afm_labelled_60um",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "uncertain",
+   "world_offset_um": [
+    1.1307719035021542,
+    1.627700685916711
+   ],
+   "transform_world": [
+    [
+     2.9680707672318634,
+     0.0,
+     12.719622087390043
+    ],
+    [
+     0.0,
+     2.9680707672318634,
+     77.27348002858537
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 0.3369191904183061,
+   "rotation_deg": 0.0,
+   "peak_ncc": 0.4633803293994586,
+   "peak_z": 11.186203801967862,
+   "peak_ratio": 1.6953851659827133,
+   "overlap_px": 110889,
+   "bootstrap_sigma_um": [
+    0.22182551474515255,
+    0.22289201536825134
+   ],
+   "bootstrap_n_agree": 9,
+   "bootstrap_n": 9,
+   "nmi_stage": 1.0008335003555577,
+   "nmi_registered": 1.027776930094634,
+   "pixel_um": 0.06,
+   "comparison": {
+    "best_scale_vs_stated": 0.3369191904183061,
+    "implied_fov_um": 20.215151425098366,
+    "ncc_at_stated_scale": 0.08991823449368067
+   },
+   "notes": [
+    "polarity=positive",
+    "Image content supports a FOV of ≈20.2 µm rather than the stated 60 µm."
+   ],
+   "sigma_um": 0.31446368551372145
+  },
+  "afm_labelled_60um->afm20": {
+   "pair": "afm_labelled_60um->afm20",
+   "reference": "afm_topography",
+   "moving": "afm_labelled_60um",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "reliable",
+   "world_offset_um": [
+    -4.180885690440586,
+    -17.070696768272732
+   ],
+   "transform_world": [
+    [
+     2.9680707672318634,
+     0.0,
+     -3.0457535427365396
+    ],
+    [
+     0.0,
+     2.9680707672318634,
+     21.775313150722994
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 0.3369191904183061,
+   "rotation_deg": 0.0,
+   "peak_ncc": 0.9442001131181968,
+   "peak_z": 11.702595564979193,
+   "peak_ratio": 1.7852853856694877,
+   "overlap_px": 247009,
+   "bootstrap_sigma_um": null,
+   "bootstrap_n_agree": null,
+   "bootstrap_n": 0,
+   "nmi_stage": 1.0151743663459616,
+   "nmi_registered": 1.109368494230942,
+   "pixel_um": 0.04,
+   "comparison": {},
+   "notes": [
+    "polarity=positive"
+   ],
+   "sigma_um": null
+  },
+  "field60:eds_Nb->se60": {
+   "pair": "field60:eds_Nb->se60",
+   "reference": "se",
+   "moving": "eds_Nb",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "reliable",
+   "world_offset_um": [
+    -1.4701369450408492,
+    -0.6271110241803398
+   ],
+   "transform_world": [
+    [
+     1.0,
+     0.0,
+     -1.4701369450408492
+    ],
+    [
+     0.0,
+     1.0,
+     -0.6271110241803398
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "peak_ncc": 0.5566896664238666,
+   "peak_z": 24.982207492394373,
+   "peak_ratio": 2.401629681996216,
+   "overlap_px": 959364,
+   "bootstrap_sigma_um": [
+    0.14520041309527654,
+    0.19039551842877822
+   ],
+   "bootstrap_n_agree": 4,
+   "bootstrap_n": 4,
+   "nmi_stage": 1.0012645067205084,
+   "nmi_registered": 1.031264315432898,
+   "pixel_um": 0.06,
+   "comparison": {},
+   "notes": [
+    "polarity=positive"
+   ],
+   "sigma_um": 0.23944438477609406
+  },
+  "field60:eds_Cu->se60": {
+   "pair": "field60:eds_Cu->se60",
+   "reference": "se",
+   "moving": "eds_Cu",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "reliable",
+   "world_offset_um": [
+    -1.4706093676259389,
+    -0.6258482506710311
+   ],
+   "transform_world": [
+    [
+     1.0,
+     0.0,
+     -1.4706093676259389
+    ],
+    [
+     0.0,
+     1.0,
+     -0.6258482506710311
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "peak_ncc": -0.5643748953523298,
+   "peak_z": 25.132449473075987,
+   "peak_ratio": 2.409248357027402,
+   "overlap_px": 959364,
+   "bootstrap_sigma_um": [
+    0.14570956085331538,
+    0.1890496569882832
+   ],
+   "bootstrap_n_agree": 4,
+   "bootstrap_n": 4,
+   "nmi_stage": 1.0014953036943819,
+   "nmi_registered": 1.0377176611147536,
+   "pixel_um": 0.06,
+   "comparison": {},
+   "notes": [
+    "polarity=negative"
+   ],
+   "sigma_um": 0.23868608868439223
+  },
+  "overview700:eds_Cu->se700": {
+   "pair": "overview700:eds_Cu->se700",
+   "reference": "se",
+   "moving": "eds_Cu",
+   "representation": "gradmag",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "failed",
+   "world_offset_um": [
+    -1.9980873838862747,
+    2.8430027221320184
+   ],
+   "transform_world": [
+    [
+     1.0,
+     0.0,
+     -1.9980873838862747
+    ],
+    [
+     0.0,
+     1.0,
+     2.8430027221320184
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "peak_ncc": 0.09835514755309473,
+   "peak_z": 4.436151724947061,
+   "peak_ratio": 1.6106061376110081,
+   "overlap_px": 235744,
+   "bootstrap_sigma_um": [
+    1.0317055480100206,
+    0.6053332104542083
+   ],
+   "bootstrap_n_agree": 2,
+   "bootstrap_n": 3,
+   "nmi_stage": 1.1376238508364398,
+   "nmi_registered": 1.1110877210521328,
+   "pixel_um": 1.4,
+   "comparison": {},
+   "notes": [
+    "polarity=positive",
+    "only 2/3 sub-patches agree with the global solution"
+   ],
+   "sigma_um": 1.1961791811737301
+  }
+ },
+ "by_construction": {
+  "field20:afm_topography<->afm_phase": "Same AFM scan (topography and phase channels)."
+ },
+ "scale_scans": {
+  "afm_labelled_60um:se": [
+   [
+    0.28,
+    0.318636597865356
+   ],
+   [
+    0.3,
+    0.304942798151596
+   ],
+   [
+    0.32,
+    0.4191256092556566
+   ],
+   [
+    0.333,
+    0.47258370552428747
+   ],
+   [
+    0.34,
+    0.4492297248515405
+   ],
+   [
+    0.36,
+    0.2857720325697359
+   ],
+   [
+    0.38,
+    0.2499717864503438
+   ],
+   [
+    0.5,
+    0.18930905049834013
+   ],
+   [
+    0.75,
+    0.12013996847607533
+   ],
+   [
+    1.0,
+    0.08991823449368067
+   ]
+  ]
+ },
+ "notes": [
+  "A wider exploratory scale sweep (0.1×–12×) of EDS-60 vs SE-60 found no significant match (max |NCC| 0.16); see dataset_analysis_report.md §4.",
+  "Overview (Wire11) and fine field (Wire10) are separate experiments and are never registered to each other."
+ ]
+}

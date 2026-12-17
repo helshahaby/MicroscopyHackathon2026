@@ -1,0 +1,366 @@
+{
+ "material": "polymer",
+ "results": {
+  "fine:afm_trace->sem_frame": {
+   "pair": "fine:afm_trace->sem_frame",
+   "reference": "bsd_sfs_height",
+   "moving": "afm_trace",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "reliable",
+   "world_offset_um": [
+    -2.735164462002423,
+    3.9799973287784134
+   ],
+   "transform_world": [
+    [
+     1.0,
+     0.0,
+     -2.735164462002423
+    ],
+    [
+     0.0,
+     1.0,
+     3.9799973287784134
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "peak_ncc": 0.460028347913645,
+   "peak_z": 15.666396564619555,
+   "peak_ratio": 3.1317480904304413,
+   "overlap_px": 131769,
+   "bootstrap_sigma_um": [
+    0.16053484388795536,
+    0.2275519457377448
+   ],
+   "bootstrap_n_agree": 7,
+   "bootstrap_n": 9,
+   "nmi_stage": 1.0073225328876756,
+   "nmi_registered": 1.0244529674977148,
+   "pixel_um": 0.06,
+   "comparison": {
+    "alt_reference_bsd_composition_offset_um": [
+     -2.7919627086934646,
+     3.9617961065258447
+    ],
+    "alt_reference_disagreement_um": 0.059643317468630205
+   },
+   "notes": [
+    "polarity=positive"
+   ],
+   "sigma_um": 0.2784803837098113
+  },
+  "fine:fire_topography->afm_frame": {
+   "pair": "fine:fire_topography->afm_frame",
+   "reference": "afm_trace",
+   "moving": "fire_topography",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "reliable",
+   "world_offset_um": [
+    -0.1635344488246236,
+    0.0546769596862317
+   ],
+   "transform_world": [
+    [
+     1.0,
+     0.0,
+     -0.1635344488246236
+    ],
+    [
+     0.0,
+     1.0,
+     0.0546769596862317
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "peak_ncc": 0.6396850376460507,
+   "peak_z": 20.632757286537537,
+   "peak_ratio": 3.4200728774386073,
+   "overlap_px": 243045,
+   "bootstrap_sigma_um": [
+    0.15090299206877023,
+    0.021704734532067844
+   ],
+   "bootstrap_n_agree": 9,
+   "bootstrap_n": 9,
+   "nmi_stage": 1.077997106664254,
+   "nmi_registered": 1.0879255186659107,
+   "pixel_um": 0.0441,
+   "comparison": {},
+   "notes": [
+    "polarity=positive"
+   ],
+   "sigma_um": 0.15245592319229473
+  },
+  "fine:se_15kV->se": {
+   "pair": "fine:se_15kV->se",
+   "reference": "se",
+   "moving": "se_15kV",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "failed",
+   "world_offset_um": [
+    2.762093421165032,
+    -1.0095243734309862
+   ],
+   "transform_world": [
+    [
+     1.0,
+     0.0,
+     2.762093421165032
+    ],
+    [
+     0.0,
+     1.0,
+     -1.0095243734309862
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "peak_ncc": -0.0295567739005459,
+   "peak_z": 2.9893028304305997,
+   "peak_ratio": 1.1864822525336443,
+   "overlap_px": 899232,
+   "bootstrap_sigma_um": null,
+   "bootstrap_n_agree": null,
+   "bootstrap_n": 0,
+   "nmi_stage": 1.000178376361842,
+   "nmi_registered": 1.0002204267151207,
+   "pixel_um": 0.04,
+   "comparison": {},
+   "notes": [
+    "polarity=negative"
+   ],
+   "sigma_um": null
+  },
+  "fine:eds->sem_frame[bsd_composition]": {
+   "pair": "fine:eds->sem_frame[bsd_composition]",
+   "reference": "bsd_composition",
+   "moving": "eds_total_counts",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "failed",
+   "world_offset_um": [
+    -3.4612827897446663,
+    -2.4358764558620205
+   ],
+   "transform_world": [
+    [
+     1.0,
+     0.0,
+     -3.4612827897446663
+    ],
+    [
+     0.0,
+     1.0,
+     -2.4358764558620205
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "peak_ncc": -0.048954964201435594,
+   "peak_z": 3.5572735499452794,
+   "peak_ratio": 1.1348381298699708,
+   "overlap_px": 26726,
+   "bootstrap_sigma_um": null,
+   "bootstrap_n_agree": null,
+   "bootstrap_n": 0,
+   "nmi_stage": 1.0055798760714743,
+   "nmi_registered": 1.006640157086487,
+   "pixel_um": 0.2222,
+   "comparison": {},
+   "notes": [
+    "polarity=negative",
+    "Polymer EDS is weak (Si substrate dominated); failure is reported, never forced."
+   ],
+   "sigma_um": null
+  },
+  "fine:eds->sem_frame[se]": {
+   "pair": "fine:eds->sem_frame[se]",
+   "reference": "se",
+   "moving": "eds_total_counts",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "failed",
+   "world_offset_um": [
+    -5.478739006559622,
+    -2.5862269415254975
+   ],
+   "transform_world": [
+    [
+     1.0,
+     0.0,
+     -5.478739006559622
+    ],
+    [
+     0.0,
+     1.0,
+     -2.5862269415254975
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "peak_ncc": 0.03413083860384021,
+   "peak_z": 3.563547983795538,
+   "peak_ratio": 1.1751259593878731,
+   "overlap_px": 25080,
+   "bootstrap_sigma_um": null,
+   "bootstrap_n_agree": null,
+   "bootstrap_n": 0,
+   "nmi_stage": 1.0051652638793416,
+   "nmi_registered": 1.0061780314637667,
+   "pixel_um": 0.2222,
+   "comparison": {},
+   "notes": [
+    "polarity=positive",
+    "Polymer EDS is weak (Si substrate dominated); failure is reported, never forced."
+   ],
+   "sigma_um": null
+  },
+  "broad:afm_trace->sem_frame": {
+   "pair": "broad:afm_trace->sem_frame",
+   "reference": "bsd_sfs_height",
+   "moving": "afm_trace",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "uncertain",
+   "world_offset_um": [
+    -1.9602910780930838,
+    0.6283643862712367
+   ],
+   "transform_world": [
+    [
+     1.0,
+     0.0,
+     -1.9602910780930838
+    ],
+    [
+     0.0,
+     1.0,
+     0.6283643862712367
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "peak_ncc": 0.7268940455679503,
+   "peak_z": 6.116408597936838,
+   "peak_ratio": 1.2042118563693058,
+   "overlap_px": 130680,
+   "bootstrap_sigma_um": [
+    0.09947812295965751,
+    0.1411853816817539
+   ],
+   "bootstrap_n_agree": 9,
+   "bootstrap_n": 9,
+   "nmi_stage": 1.0924657883554951,
+   "nmi_registered": 1.1249354552945687,
+   "pixel_um": 0.06,
+   "comparison": {
+    "alt_reference_bsd_composition_offset_um": [
+     -2.147271927830282,
+     0.7309701513840423
+    ],
+    "alt_reference_disagreement_um": 0.21328333550193013
+   },
+   "notes": [
+    "polarity=positive"
+   ],
+   "sigma_um": 0.17271134574254024
+  },
+  "broad:fire_stiffness->afm_frame": {
+   "pair": "broad:fire_stiffness->afm_frame",
+   "reference": "afm_trace",
+   "moving": "fire_stiffness",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "uncertain",
+   "world_offset_um": [
+    0.010606103473795331,
+    -0.042430616504500036
+   ],
+   "transform_world": [
+    [
+     1.0,
+     0.0,
+     0.010606103473795331
+    ],
+    [
+     0.0,
+     1.0,
+     -0.042430616504500036
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "peak_ncc": -0.3970951910530356,
+   "peak_z": 6.578775484588206,
+   "peak_ratio": 1.9945613906409463,
+   "overlap_px": 245025,
+   "bootstrap_sigma_um": null,
+   "bootstrap_n_agree": null,
+   "bootstrap_n": 0,
+   "nmi_stage": 1.013487459984499,
+   "nmi_registered": 1.0151323516900854,
+   "pixel_um": 0.0441,
+   "comparison": {},
+   "notes": [
+    "polarity=negative"
+   ],
+   "sigma_um": null
+  }
+ },
+ "by_construction": {
+  "fine:se<->bsd_NE": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+  "fine:se<->bsd_NW": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+  "fine:se<->bsd_SE": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+  "fine:se<->bsd_SW": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+  "fine:se<->bsd_composition": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+  "fine:se<->bsd_sfs_height": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+  "broad:se<->bsd_NE": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+  "broad:se<->bsd_NW": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+  "broad:se<->bsd_SE": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+  "broad:se<->bsd_SW": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+  "broad:se<->bsd_composition": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+  "broad:se<->bsd_sfs_height": "Same SEM/BSD frame dimensions and stored scan coordinates."
+ },
+ "scale_scans": {},
+ "notes": []
+}

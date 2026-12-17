@@ -1,0 +1,191 @@
+{
+  "zero_power": {
+    "passed": true,
+    "max_abs_dT_K": 0.0,
+    "note": "P_inc = 0 -> T stays at T0 = 298 K in analytic, numerical and radial solvers"
+  },
+  "cw_calibration": {
+    "passed": true,
+    "fitted_quantity": "G_eff (bare MoSe2) fitted to R_cw = 17 K/mW of reported power",
+    "G_bare_W_per_K": 3.0590020618726667e-06,
+    "model_K_per_mW": 17.0,
+    "eels_linear_r2": 0.9786868988679559,
+    "implied_dEdT_meV_per_K": 0.3398086353900481,
+    "implied_dEdT_within_literature": true,
+    "k_MoSe2_implied_if_hole_limited_W_per_mK": 32.24831349984572,
+    "k_MoSe2_literature_range": [
+      20.0,
+      60.0
+    ]
+  },
+  "numerical_vs_analytic": {
+    "passed": true,
+    "max_rel_err": 1.257353687833529e-10,
+    "no_overshoot_or_negative": true,
+    "details": [
+      {
+        "t_p": 0.0003,
+        "tau": 2e-08,
+        "max_rel_err": 1.1769857872637016e-10,
+        "min_dT": -6.956333988281156e-16,
+        "overshoot": 2.66766164713772e-10
+      },
+      {
+        "t_p": 0.0003,
+        "tau": 3e-06,
+        "max_rel_err": 1.257353687833529e-10,
+        "min_dT": 0.0,
+        "overshoot": -2.2737367544323206e-13
+      },
+      {
+        "t_p": 0.0003,
+        "tau": 0.0004,
+        "max_rel_err": 2.3172052512082326e-14,
+        "min_dT": 0.0,
+        "overshoot": -133.8371899432875
+      },
+      {
+        "t_p": 0.0003,
+        "tau": 0.015,
+        "max_rel_err": 8.651902723667103e-16,
+        "min_dT": 0.0,
+        "overshoot": -277.722957436914
+      },
+      {
+        "t_p": 0.01,
+        "tau": 2e-08,
+        "max_rel_err": 1.1769396437825087e-10,
+        "min_dT": -7.036948550595536e-16,
+        "overshoot": 2.67959876509849e-10
+      },
+      {
+        "t_p": 0.01,
+        "tau": 3e-06,
+        "max_rel_err": 1.2431495205793694e-10,
+        "min_dT": -7.032701795011126e-16,
+        "overshoot": 0.0
+      },
+      {
+        "t_p": 0.01,
+        "tau": 0.0004,
+        "max_rel_err": 1.2538447770245566e-10,
+        "min_dT": 0.0,
+        "overshoot": -3.934871983801713e-09
+      },
+      {
+        "t_p": 0.01,
+        "tau": 0.015,
+        "max_rel_err": 2.1667373777531528e-14,
+        "min_dT": 0.0,
+        "overshoot": -145.46818372590099
+      }
+    ]
+  },
+  "timestep_convergence": {
+    "passed": true,
+    "rel_err_by_step": [
+      5.659300165749461e-11,
+      2.2282949994982293e-13,
+      1.1034310720039204e-15,
+      5.015595781836001e-16
+    ],
+    "steps": [
+      "t_p/50",
+      "t_p/200",
+      "t_p/800",
+      "t_p/1600"
+    ]
+  },
+  "energy_conservation": {
+    "passed": true,
+    "max_rel_residual": 1.3612878393071982e-07,
+    "details": [
+      {
+        "t_p": 0.0003,
+        "tau": 3e-06,
+        "E_abs_J": 2.5499999999999994e-07,
+        "E_stored_J": 2.549999999999998e-09,
+        "E_conducted_J": 2.524499864374535e-07,
+        "rel_residual": 5.318645664354543e-08
+      },
+      {
+        "t_p": 0.0003,
+        "tau": 0.0004,
+        "E_abs_J": 2.5499999999999994e-07,
+        "E_stored_J": 1.7939537206805497e-07,
+        "E_conducted_J": 7.56046262456535e-08,
+        "rel_residual": 6.612907720692849e-09
+      },
+      {
+        "t_p": 0.0003,
+        "tau": 0.005,
+        "E_abs_J": 2.5499999999999994e-07,
+        "E_stored_J": 2.475007322669427e-07,
+        "E_conducted_J": 7.499267717576188e-09,
+        "rel_residual": 6.070993817313104e-11
+      },
+      {
+        "t_p": 0.01,
+        "tau": 3e-06,
+        "E_abs_J": 8.5e-06,
+        "E_stored_J": 2.55e-09,
+        "E_conducted_J": 8.497449972631165e-06,
+        "rel_residual": 3.219862814639971e-09
+      },
+      {
+        "t_p": 0.01,
+        "tau": 0.0004,
+        "E_abs_J": 8.5e-06,
+        "E_stored_J": 3.3999999999527814e-07,
+        "E_conducted_J": 8.159998842910058e-06,
+        "rel_residual": 1.3612878393071982e-07
+      },
+      {
+        "t_p": 0.01,
+        "tau": 0.005,
+        "E_abs_J": 8.5e-06,
+        "E_stored_J": 3.6748250462443986e-06,
+        "E_conducted_J": 4.825174713813309e-06,
+        "rel_residual": 2.822850500187083e-08
+      }
+    ],
+    "note": "absorbed energy = stored (C dT_end) + conducted (G int dT dt) at end of pulse"
+  },
+  "steady_state_limit": {
+    "passed": true,
+    "dT_long_pulse": 283.3333333333333,
+    "P_over_G": 283.3333333333333
+  },
+  "laser_profile": {
+    "passed": true,
+    "max_abs_err": 2.2870594307278225e-14,
+    "fraction_footprint": 0.8646647167634034,
+    "fraction_whole_plane": 1.0000000000000229
+  },
+  "radial_solver": {
+    "passed": true,
+    "steady_state_rel_err": 2.1768095242454857e-12,
+    "uniform_disc_rel_err": 1.0416682412692777e-05
+  },
+  "energy_identities": {
+    "passed": true,
+    "E_abs_ratio_10ms_over_300us": 33.333333333333336,
+    "cases": {
+      "Graphene 9.2 mW 10 ms": {
+        "E_inc_J": 9.2e-05,
+        "E_abs_J": 5.72679386881348e-06,
+        "absorbed_fraction": 0.062247759443624776
+      },
+      "MoSe2 9.2 mW 10 ms": {
+        "E_inc_J": 9.2e-05,
+        "E_abs_J": 8.522522960642068e-06,
+        "absorbed_fraction": 0.09263611913741379
+      },
+      "MoSe2 9.2 mW 300 \u00b5s": {
+        "E_inc_J": 2.76e-06,
+        "E_abs_J": 2.55675688819262e-07,
+        "absorbed_fraction": 0.09263611913741379
+      }
+    }
+  }
+}

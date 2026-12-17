@@ -1,0 +1,8 @@
+S1 done 10 jobs; wall 74.2 s; instrument 21.9 s
+S4 done 10 jobs; wall 109.6 s; instrument 22.3 s
+S7 done 10 jobs; wall 106.3 s; instrument 20.9 s
+S10 done 10 jobs; wall 51.4 s; instrument 23.0 s
+S13 done 10 jobs; wall 85.7 s; instrument 23.0 s
+S16 done 10 jobs; wall 83.5 s; instrument 21.6 s
+memory allocation of 215987712 bytes failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

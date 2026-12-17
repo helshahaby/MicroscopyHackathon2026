@@ -1,0 +1,21 @@
+[sicm m4] 3.50 M params, 433 train images, 350 val cases, device=cuda
+  it  1000 loss 0.0034 val_mse 1.085e-03 val_nll -3.625 (450s)
+  it  2000 loss 0.0060 val_mse 1.077e-03 val_nll -3.439 (892s)
+  it  3000 loss 0.0042 val_mse 1.058e-03 val_nll -3.704 (1499s)
+Traceback (most recent call last):
+  File "C:\Users\hossa\Downloads\MicroscopyHackathon2026\Inpainting_ScanPrediction\gapsense-ai\experiments\train.py", line 175, in <module>
+    main()
+  File "C:\Users\hossa\Downloads\MicroscopyHackathon2026\Inpainting_ScanPrediction\gapsense-ai\experiments\train.py", line 151, in main
+    loss, parts = total_loss(mu.float(), lv.float(), x, miss, cfg["loss"])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hossa\Downloads\MicroscopyHackathon2026\Inpainting_ScanPrediction\gapsense-ai\src\gapsense\models\losses.py", line 64, in total_loss
+    return loss, {k: float(v.detach()) for k, v in parts.items()}
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\hossa\Downloads\MicroscopyHackathon2026\Inpainting_ScanPrediction\gapsense-ai\src\gapsense\models\losses.py", line 64, in <dictcomp>
+    return loss, {k: float(v.detach()) for k, v in parts.items()}
+                     ^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: an illegal memory access was encountered
+Search for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+

@@ -1,0 +1,374 @@
+{
+ "table": [
+  {
+   "material": "brass",
+   "display_name": "Duplex Cu–Zn brass",
+   "fields": "main",
+   "n_features": 147,
+   "n_channels": 19,
+   "median_equivalent_diameter_um": 0.35334060315841354,
+   "registration_reliable/uncertain/failed": "3/0/0",
+   "median_registration_sigma_um": 0.20722940659669817,
+   "median_detection_confidence": 1.0,
+   "fraction_features_with_afm": 0.6598639455782312,
+   "demo1_height_r": "main: 0.85",
+   "retrospective_spearman": "main: 0.15",
+   "top_recommendation": "EDS point spectrum / high-dwell EDS map on the feature @ BR-PB-004"
+  },
+  {
+   "material": "polymer",
+   "display_name": "Phase-separated PS/LDPE on Si",
+   "fields": "fine, broad",
+   "n_features": 287,
+   "n_channels": 17,
+   "median_equivalent_diameter_um": 1.1322162513919696,
+   "registration_reliable/uncertain/failed": "2/2/3",
+   "median_registration_sigma_um": 0.17271134574254024,
+   "median_detection_confidence": 1.0,
+   "fraction_features_with_afm": 0.2926829268292683,
+   "demo1_height_r": "fine: 0.46; broad: 0.76",
+   "retrospective_spearman": "fine: 0.50; broad: -0.15",
+   "top_recommendation": "AFM topography + FIRE mechanical line/area scan across the boundary @ POB-RB-001"
+  },
+  {
+   "material": "superconducting_wire",
+   "display_name": "Nb3Sn superconducting wire cross-section",
+   "fields": "field60, overview700",
+   "n_features": 587,
+   "n_channels": 12,
+   "median_equivalent_diameter_um": 2.8546877460268414,
+   "registration_reliable/uncertain/failed": "4/1/1",
+   "median_registration_sigma_um": 0.2667784014161789,
+   "median_detection_confidence": 1.0,
+   "fraction_features_with_afm": 0.06814310051107325,
+   "demo1_height_r": "n/a (no BSD)",
+   "retrospective_spearman": "field60: 0.91",
+   "top_recommendation": "EDS point spectrum / high-dwell EDS map on the feature @ WO-Al-038"
+  }
+ ],
+ "detail": {
+  "brass": {
+   "channels": [
+    "afm_retrace",
+    "afm_trace",
+    "bsd_NE",
+    "bsd_NW",
+    "bsd_SE",
+    "bsd_SW",
+    "bsd_composition",
+    "bsd_height_estimate",
+    "bsd_sfs_height",
+    "bsd_sum",
+    "eds_CuZn_Ka_sum",
+    "eds_Cu_Ka",
+    "eds_Cu_fraction_K",
+    "eds_Cu_fraction_K_sigma",
+    "eds_Cu_fraction_L",
+    "eds_Cu_fraction_L_sigma",
+    "eds_Zn_Ka",
+    "eds_total_counts",
+    "se"
+   ],
+   "demo1": {
+    "main": {
+     "slope_gx_r": 0.2840105062347282,
+     "slope_gy_r": 0.303463318194914,
+     "height_r_all": 0.8493417299843823,
+     "height_r_excl_mask": -0.23873764188147478,
+     "vendor_sfs_height_r": 0.6152029766291928,
+     "vendor_scale_afm_per_sfs": 0.524541364334973,
+     "agree_fraction": 0.13205045195839213,
+     "empirical_azimuths": {
+      "NE": 227.0,
+      "NW": 42.8,
+      "SE": 313.6,
+      "SW": 133.8
+     },
+     "pipeline_azimuths": {
+      "NE": 225.0,
+      "NW": 45.0,
+      "SE": 315.0,
+      "SW": 135.0
+     }
+    }
+   },
+   "registration": {
+    "afm_trace->sem_frame": {
+     "status": "reliable",
+     "sigma_um": 0.20143234640732854
+    },
+    "afm_retrace->sem_frame": {
+     "status": "reliable",
+     "sigma_um": 0.20722940659669817
+    },
+    "eds->sem_frame": {
+     "status": "reliable",
+     "sigma_um": 0.40308778156424213
+    }
+   },
+   "warnings": [
+    "composition_raw.tif contains no finite values and is excluded.",
+    "height_shape_from_shading_raw.tif contains no finite values and is excluded."
+   ],
+   "retrospective": {
+    "main": {
+     "label": "RETROSPECTIVE validation using AFM data already in the dataset — not a newly acquired measurement",
+     "n_features": 97,
+     "spearman_predicted_vs_realized": 0.14817039164076445,
+     "mean_predicted_eig_bits": 0.01629415785838192,
+     "mean_realized_reduction_bits": 0.034332959694808984,
+     "top_quintile_mean_realized_bits": 0.18002404380476889,
+     "fraction_hypothesis_changed": 0.061855670103092786,
+     "bsd_vs_afm_dh_sign_agreement_significant_features": 1.0,
+     "bsd_vs_afm_dh_spearman": 0.5465232484746476,
+     "n_significant_afm_features": 5
+    }
+   }
+  },
+  "polymer": {
+   "channels": [
+    "afm_retrace",
+    "afm_trace",
+    "bsd_NE",
+    "bsd_NW",
+    "bsd_SE",
+    "bsd_SW",
+    "bsd_composition",
+    "bsd_height_estimate",
+    "bsd_sfs_height",
+    "bsd_sum",
+    "eds_Si",
+    "eds_total_counts",
+    "fire_adhesion",
+    "fire_error",
+    "fire_stiffness",
+    "fire_topography",
+    "se"
+   ],
+   "demo1": {
+    "fine": {
+     "slope_gx_r": 0.46565022951024015,
+     "slope_gy_r": 0.40369979619740853,
+     "height_r_all": 0.4646985643725019,
+     "height_r_excl_mask": 0.4646985643725019,
+     "vendor_sfs_height_r": 0.571128068408777,
+     "vendor_scale_afm_per_sfs": 0.7979186596609397,
+     "agree_fraction": 0.18074701079727987,
+     "empirical_azimuths": {
+      "NE": 231.2,
+      "NW": 50.4,
+      "SE": 335.0,
+      "SW": 157.1
+     },
+     "pipeline_azimuths": {
+      "NE": 225.0,
+      "NW": 45.0,
+      "SE": 315.0,
+      "SW": 135.0
+     }
+    },
+    "broad": {
+     "slope_gx_r": 0.5271481198450826,
+     "slope_gy_r": 0.42506539242838653,
+     "height_r_all": 0.7623695891975699,
+     "height_r_excl_mask": 0.7623695891975699,
+     "vendor_sfs_height_r": 0.8132689553980383,
+     "vendor_scale_afm_per_sfs": 0.38871756660574847,
+     "agree_fraction": 0.1757423348486314,
+     "empirical_azimuths": {
+      "NE": 230.0,
+      "NW": 51.7,
+      "SE": 343.2,
+      "SW": 165.2
+     },
+     "pipeline_azimuths": {
+      "NE": 225.0,
+      "NW": 45.0,
+      "SE": 315.0,
+      "SW": 135.0
+     }
+    }
+   },
+   "registration": {
+    "fine:afm_trace->sem_frame": {
+     "status": "reliable",
+     "sigma_um": 0.2784803837098113
+    },
+    "fine:fire_topography->afm_frame": {
+     "status": "reliable",
+     "sigma_um": 0.15245592319229473
+    },
+    "fine:se_15kV->se": {
+     "status": "failed",
+     "sigma_um": null
+    },
+    "fine:eds->sem_frame[bsd_composition]": {
+     "status": "failed",
+     "sigma_um": null
+    },
+    "fine:eds->sem_frame[se]": {
+     "status": "failed",
+     "sigma_um": null
+    },
+    "broad:afm_trace->sem_frame": {
+     "status": "uncertain",
+     "sigma_um": 0.17271134574254024
+    },
+    "broad:fire_stiffness->afm_frame": {
+     "status": "uncertain",
+     "sigma_um": null
+    }
+   },
+   "warnings": [
+    "EDS maps Ne, Sc, Rh, Xe are implausible for PS/LDPE on Si and are not loaded (fit artefacts)."
+   ],
+   "retrospective": {
+    "fine": {
+     "label": "RETROSPECTIVE validation using AFM data already in the dataset — not a newly acquired measurement",
+     "n_features": 79,
+     "spearman_predicted_vs_realized": 0.49796047140165134,
+     "mean_predicted_eig_bits": 0.016929234681261226,
+     "mean_realized_reduction_bits": 0.13091604763503634,
+     "top_quintile_mean_realized_bits": 0.3427438782522753,
+     "fraction_hypothesis_changed": 0.012658227848101266,
+     "bsd_vs_afm_dh_sign_agreement_significant_features": 1.0,
+     "bsd_vs_afm_dh_spearman": 0.813412852969815,
+     "n_significant_afm_features": 8
+    },
+    "broad": {
+     "label": "RETROSPECTIVE validation using AFM data already in the dataset — not a newly acquired measurement",
+     "n_features": 5,
+     "spearman_predicted_vs_realized": -0.15389675281277312,
+     "mean_predicted_eig_bits": 0.3452781429903639,
+     "mean_realized_reduction_bits": 0.28383894523250275,
+     "top_quintile_mean_realized_bits": 0.3199796422525674,
+     "fraction_hypothesis_changed": 0.2,
+     "bsd_vs_afm_dh_sign_agreement_significant_features": 1.0,
+     "bsd_vs_afm_dh_spearman": 0.7,
+     "n_significant_afm_features": 4
+    }
+   }
+  },
+  "superconducting_wire": {
+   "channels": [
+    "afm_phase",
+    "afm_topography",
+    "eds_Al",
+    "eds_C",
+    "eds_Cu",
+    "eds_N",
+    "eds_Nb",
+    "eds_O",
+    "eds_Si",
+    "eds_Sn",
+    "eds_Ta",
+    "se"
+   ],
+   "demo1": {},
+   "registration": {
+    "field20:afm_topography->se60": {
+     "status": "reliable",
+     "sigma_um": 0.2941124180562638
+    },
+    "field60:afm_labelled_60um->se60 (scale-corrected)": {
+     "status": "uncertain",
+     "sigma_um": 0.31446368551372145
+    },
+    "afm_labelled_60um->afm20": {
+     "status": "reliable",
+     "sigma_um": null
+    },
+    "field60:eds_Nb->se60": {
+     "status": "reliable",
+     "sigma_um": 0.23944438477609406
+    },
+    "field60:eds_Cu->se60": {
+     "status": "reliable",
+     "sigma_um": 0.23868608868439223
+    },
+    "overview700:eds_Cu->se700": {
+     "status": "failed",
+     "sigma_um": 1.1961791811737301
+    }
+   },
+   "warnings": [],
+   "retrospective": {
+    "field60": {
+     "label": "RETROSPECTIVE validation using AFM data already in the dataset — not a newly acquired measurement",
+     "n_features": 40,
+     "spearman_predicted_vs_realized": 0.9101787942603656,
+     "mean_predicted_eig_bits": 0.2859017766900762,
+     "mean_realized_reduction_bits": 0.705397846322534,
+     "top_quintile_mean_realized_bits": 0.8470506761606611,
+     "fraction_hypothesis_changed": 0.05
+    }
+   }
+  }
+ },
+ "generalisation": [
+  {
+   "component": "Ingestion / metadata geometry",
+   "generalises": "yes",
+   "material_specific": "three sidecar schemas handled by one parser; per-material file lists"
+  },
+  {
+   "component": "Registration engine (masked NCC, bootstrap, NMI)",
+   "generalises": "yes",
+   "material_specific": "choice of channel pairs and high-pass scale (1–5 µm) per field; scale refinement only adopted when two references agree"
+  },
+  {
+   "component": "Blob detection (hysteresis robust-z + stability)",
+   "generalises": "yes (algorithm)",
+   "material_specific": "contrast channel (BSD sum / BSD composition / SE), z threshold 4–5, minimum area"
+  },
+  {
+   "component": "Phase classification (GMM + posterior)",
+   "generalises": "yes (algorithm)",
+   "material_specific": "feature space: EDS line fractions (brass), FIRE mechanics (polymer), Cu/Nb/Sn maps (wire overview)"
+  },
+  {
+   "component": "Sparse-count hot-spot test (Poisson, Bonferroni)",
+   "generalises": "yes",
+   "material_specific": "none (applied where >50 % of map pixels are zero)"
+  },
+  {
+   "component": "BSD geometry-prior slope model (Demo 1)",
+   "generalises": "yes where BSD+AFM exist",
+   "material_specific": "detector azimuths read from each dataset's own stored pipeline; κ learned per field"
+  },
+  {
+   "component": "EDS peak fitting / ROI screen",
+   "generalises": "partly",
+   "material_specific": "line groups per material; only brass has a spectral cube co-registered with SE"
+  },
+  {
+   "component": "Evidence engine (C/T latent variables)",
+   "generalises": "yes (framework)",
+   "material_specific": "channel→latent weights per material (EVIDENCE_MODEL); C means 'chemistry' for brass/wire, 'phase/mechanics' for polymer"
+  },
+  {
+   "component": "Recommendation engine (EIG + priority)",
+   "generalises": "yes",
+   "material_specific": "relevance prior table; reference effect sizes taken from each dataset's own measurements"
+  }
+ ],
+ "material_limitations": {
+  "brass": [
+   "Cu (Z=29) and Zn (Z=30) are nearly indistinguishable in BSD → phases only from EDS",
+   "AFM covers ~38 % of the SE/BSD frame; matrix-level BSD height is not recoverable (scratch scale ≈ registration σ)",
+   "EDS 0.45 µm pixels and ≈0.95 µm X-ray range limit sub-micron features"
+  ],
+  "polymer": [
+   "EDS cannot discriminate PS from LDPE (both C/H; Si substrate dominates)",
+   "FIRE stiffness/adhesion uncalibrated → relative mechanical classes only; domain identity is a hypothesis",
+   "EDS↔SE image registration failed; EDS used only at stage coordinates"
+  ],
+  "superconducting_wire": [
+   "No BSD → Demo 1 not applicable",
+   "'60 µm' AFM scan size inconsistent with content → excluded",
+   "Overview and fine field are separate experiments → never linked",
+   "Overview 'Si' signal tracks the filament core; spectral origin (Si Kα vs artefact) unresolved without a cube of that field"
+  ]
+ },
+ "note": "All three materials processed by the same engine; material-specific parameters are listed and were chosen from each dataset's own physics/metadata, not tuned against a held-out material. Not all materials could be validated equally (see limitations)."
+}

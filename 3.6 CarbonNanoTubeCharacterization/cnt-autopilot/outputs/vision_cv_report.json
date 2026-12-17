@@ -1,0 +1,31 @@
+{
+ "chunk_auc": 0.9836151817006553,
+ "n_chunks": 15958,
+ "survey": {
+  "tubes": 633,
+  "false_pos_rate": 0.009478672985781977,
+  "median_rel_err": 0.010297374541496146,
+  "mad_rel": 0.02636818499413942,
+  "frac_within_10pct": 0.8038277511961722,
+  "abs_err_nm_median": 0.24122043200348742,
+  "bundle_frac": 0.10207336523125997
+ },
+ "zoom": {
+  "tubes": 415,
+  "false_pos_rate": 0.002409638554216831,
+  "median_rel_err": 0.001976522503025482,
+  "mad_rel": 0.038109582729217446,
+  "frac_within_10pct": 0.7222222222222222,
+  "abs_err_nm_median": 0.12372019447329308,
+  "bundle_frac": 0.391304347826087
+ },
+ "zoom_hi": {
+  "tubes": 130,
+  "false_pos_rate": 0.0,
+  "median_rel_err": -0.0008414373454734279,
+  "mad_rel": 0.02642891700429765,
+  "frac_within_10pct": 0.7692307692307693,
+  "abs_err_nm_median": 0.10475971057511413,
+  "bundle_frac": 0.38461538461538464
+ }
+}

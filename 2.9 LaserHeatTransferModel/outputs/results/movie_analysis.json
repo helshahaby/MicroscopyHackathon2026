@@ -1,0 +1,128 @@
+{
+  "S1": {
+    "movie_id": "S1",
+    "substrate": "graphene",
+    "n_frames": 231,
+    "fps": 4.0,
+    "frame_size_px": [
+      678,
+      678
+    ],
+    "frames_at_power": [
+      76,
+      77,
+      78,
+      79,
+      80
+    ],
+    "baseline_frames": [
+      0
+    ],
+    "representative_frame": 78,
+    "baseline_frame": 0,
+    "playback_time_s": 19.5,
+    "calibration": {
+      "length_px": 168,
+      "row": 658,
+      "x_start": 16,
+      "x_end": 184,
+      "bar_nm": 5.0,
+      "nm_per_px": 0.02976190476190476
+    },
+    "field_of_view_nm": 20.178571428571427,
+    "roi_px": [
+      445,
+      149,
+      136,
+      136
+    ],
+    "roi_nm": [
+      13.244047619047619,
+      4.434523809523809,
+      4.0476190476190474,
+      4.0476190476190474
+    ],
+    "roi_coherence_9p2mW": 0.34801629523719835,
+    "roi_coherence_0mW_registered": 0.17114722400316426,
+    "frame_coherence_whole_field_0mW": 0.25777493269883156,
+    "frame_coherence_9p2mW_block": {
+      "76": 0.19009963679476566,
+      "77": 0.19379913148515562,
+      "78": 0.20124220223443137,
+      "79": 0.1830865325962346,
+      "80": 0.1346840349670698
+    },
+    "roi_dominant_period_nm_9p2mW": 0.6746031746031745,
+    "roi_peak_excess_9p2mW": 3.068319214015305,
+    "roi_dominant_period_nm_0mW": 0.6227106227106227,
+    "roi_peak_excess_0mW": 2.690758061217089,
+    "registration_shift_px": [
+      14.733275647309767,
+      -0.0331251653207687
+    ],
+    "registration_response": 0.07807113173567219
+  },
+  "S2": {
+    "movie_id": "S2",
+    "substrate": "MoSe2",
+    "n_frames": 178,
+    "fps": 4.0,
+    "frame_size_px": [
+      678,
+      678
+    ],
+    "frames_at_power": [
+      76,
+      77,
+      78,
+      79,
+      80
+    ],
+    "baseline_frames": [
+      0
+    ],
+    "representative_frame": 79,
+    "baseline_frame": 0,
+    "playback_time_s": 19.75,
+    "calibration": {
+      "length_px": 169,
+      "row": 661,
+      "x_start": 13,
+      "x_end": 182,
+      "bar_nm": 10.0,
+      "nm_per_px": 0.05917159763313609
+    },
+    "field_of_view_nm": 40.11834319526627,
+    "roi_px": [
+      284,
+      17,
+      136,
+      136
+    ],
+    "roi_nm": [
+      16.80473372781065,
+      1.0059171597633136,
+      8.04733727810651,
+      8.04733727810651
+    ],
+    "roi_coherence_9p2mW": 0.5890993617574926,
+    "roi_coherence_0mW_registered": 0.3452883475999961,
+    "frame_coherence_whole_field_0mW": 0.2941596221560804,
+    "frame_coherence_9p2mW_block": {
+      "76": 0.24130085898295553,
+      "77": 0.25826045501537687,
+      "78": 0.273670165577187,
+      "79": 0.3527077777082148,
+      "80": 0.2863570822746823
+    },
+    "roi_dominant_period_nm_9p2mW": 0.2617020253042767,
+    "roi_peak_excess_9p2mW": 10.597831807232774,
+    "roi_dominant_period_nm_0mW": 0.25547102470179395,
+    "roi_peak_excess_0mW": 6.487354245348991,
+    "registration_shift_px": [
+      -0.0636916829622578,
+      0.2517917273986541
+    ],
+    "registration_response": 0.08134462686232578
+  }
+}

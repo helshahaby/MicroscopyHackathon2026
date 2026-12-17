@@ -1,0 +1,28 @@
+
+Evaluated 528 image(s)
+
+MEAN over images                missing pixels   whole image (reference)
+  MSE                                2.772e+06          1.3e+06
+  PSNR                                   34.46            37.54
+  SSIM                                  0.9689           0.9769
+  Pearson                               0.9803           0.9897
+  MAE                                      411
+  NRMSE                                0.02256
+  max error                          2.964e+04
+  gradient correlation                  0.7662
+  distribution distance               0.002593
+  spectrum error (whole image)          0.2156
+  uncertainty vs error                  0.6181
+  coverage 90 % (ideal 0.90)            0.9113
+
+  higher is better: PSNR, SSIM, Pearson, gradient correlation, uncertainty vs error
+  lower is better : MSE, MAE, NRMSE, max error, distribution distance, spectrum error
+
+per-image results -> C:\Users\hossa\Downloads\MicroscopyHackathon2026\Inpainting_ScanPrediction\gapsense-ai\outputs\official_eval\ensemble\evaluation.csv
+ 
+                       PSNR      SSIM   Pearson  coverage_90
+label                                                       
+mixed_40          31.612555  0.947059  0.962930     0.898756
+pixel_runs_40     36.202545  0.984224  0.987935     0.923697
+random_lines_60   34.282230  0.966214  0.983786     0.905683
+regular_lines_60  35.757831  0.977961  0.986718     0.917259

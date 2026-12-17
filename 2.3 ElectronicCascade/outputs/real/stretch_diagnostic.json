@@ -1,0 +1,98 @@
+[
+ {
+  "dataset": "wong2020",
+  "panel": "fig1c_low_res",
+  "corr_no_stretch": 0.22681958572639688,
+  "corr_stretch": 0.22681958572639688,
+  "stretch": 1.0,
+  "best_stretch_model": "th1.08_w0.7_xi10_eps6",
+  "theta": 1.08,
+  "eps": 6.0,
+  "w0w1": 0.7,
+  "eps_equiv": 6.0
+ },
+ {
+  "dataset": "wong2020",
+  "panel": "fig1c_high_res",
+  "corr_no_stretch": 0.29026867678507945,
+  "corr_stretch": 0.29026867678507945,
+  "stretch": 1.0,
+  "best_stretch_model": "th1.00_w0.9_xi10_eps6",
+  "theta": 1.0,
+  "eps": 6.0,
+  "w0w1": 0.9,
+  "eps_equiv": 6.0
+ },
+ {
+  "dataset": "oh2021",
+  "panel": "fig1c",
+  "corr_no_stretch": 0.3758355557250112,
+  "corr_stretch": 0.3758355557250112,
+  "stretch": 1.0,
+  "best_stretch_model": "th1.08_w0.7_xi10_eps8",
+  "theta": 1.08,
+  "eps": 8.0,
+  "w0w1": 0.7,
+  "eps_equiv": 8.0
+ },
+ {
+  "dataset": "wong2020",
+  "panel": "fig3a",
+  "corr_no_stretch": 0.43184679475672233,
+  "corr_stretch": 0.43184679475672233,
+  "stretch": 1.0,
+  "best_stretch_model": "th1.08_w0.7_xi10_eps10",
+  "theta": 1.08,
+  "eps": 10.0,
+  "w0w1": 0.7,
+  "eps_equiv": 10.0
+ },
+ {
+  "dataset": "choi2021natphys",
+  "panel": "fig4a",
+  "corr_no_stretch": 0.4163296679530411,
+  "corr_stretch": 0.4163296679530411,
+  "stretch": 1.0,
+  "best_stretch_model": "th1.08_w0.7_xi10_eps10",
+  "theta": 1.08,
+  "eps": 10.0,
+  "w0w1": 0.7,
+  "eps_equiv": 10.0
+ },
+ {
+  "dataset": "zhang2026",
+  "panel": "fig1b",
+  "corr_no_stretch": 0.1663453583480311,
+  "corr_stretch": 0.1663453583480311,
+  "stretch": 1.0,
+  "best_stretch_model": "th1.00_w0.7_xi10_eps4",
+  "theta": 1.0,
+  "eps": 4.0,
+  "w0w1": 0.7,
+  "eps_equiv": 4.0
+ },
+ {
+  "dataset": "xiao2026",
+  "panel": "fig4a",
+  "corr_no_stretch": 0.6602491328464967,
+  "corr_stretch": 0.6602491328464967,
+  "stretch": 1.0,
+  "best_stretch_model": "th1.08_w0.7_xi10_eps10",
+  "theta": 1.08,
+  "eps": 10.0,
+  "w0w1": 0.7,
+  "eps_equiv": 10.0
+ },
+ {
+  "dataset": "qmc",
+  "panel": "cascade_plot_2",
+  "corr_no_stretch": 0.7665938032422209,
+  "corr_stretch": 0.7681962932755373,
+  "stretch": 0.8,
+  "best_stretch_model": "th1.00_w0.9_xi10_eps8",
+  "theta": 1.0,
+  "eps": 8.0,
+  "w0w1": 0.9,
+  "eps_equiv": 10.0
+ }
+]

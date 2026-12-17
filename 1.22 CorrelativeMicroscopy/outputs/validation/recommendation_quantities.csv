@@ -1,0 +1,1022 @@
+material,rank,feature_id,priority_score_heuristic,predicted_information_gain_bits_heuristic,target_of_action,detection_confidence,interpretation_entropy_bits,measurement_uncertainty_afm_dh_um,registration_worst_channel,registration_status,registration_sigma_um,expected_cost_s,cost_source
+brass,1,BR-PB-004,0.6947375885705861,0.5468410764417873,material/composition (C),,0.6673371532577881,0.00024966779672311795,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,2,BR-B-003,0.672223964610065,0.4049918051044474,material/composition (C),0.6666666666666666,0.4657311098000032,0.0015249124670942253,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,3,BR-B-015,0.6457336607497072,0.780574086303188,material/composition (C),0.8333333333333334,0.8915681001885426,0.005419462805661415,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,4,BR-B-014,0.6385605551101744,0.8951468450536848,material/composition (C),1.0,1.7995680326507963,0.004159708791697261,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,5,BR-D-057,0.6093578332833528,0.8932029133344277,material/composition (C),1.0,1.2652229669598622,0.0013861985898147105,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,6,BR-D-026,0.6058315141804289,0.7740577028923354,material/composition (C),0.5,1.745390575448532,0.005219770665846862,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,7,BR-D-039,0.603498213852121,0.780574086303188,material/composition (C),1.0,0.7894000831867211,0.001607716677364596,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,8,BR-D-104,0.6012889049712179,0.7786286186737511,material/composition (C),0.6666666666666666,1.2543615817783262,0.007069028319611425,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,9,BR-D-061,0.597303280539315,0.780574086303188,material/composition (C),0.8333333333333334,1.3757757428646964,0.008118646757523386,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,10,BR-D-082,0.5929472745614441,0.7804360333956977,material/composition (C),0.6666666666666666,1.5611481726063758,0.0033888279249911645,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,11,BR-D-048,0.5921787253250613,0.780574086303188,material/composition (C),0.8333333333333334,0.7950840050881024,0.0031501205343057066,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,12,BR-D-069,0.5891317945027897,0.780574086303188,material/composition (C),1.0,1.5265359910591383,0.0021776809603940035,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,13,BR-D-032,0.5890527000062669,0.8932029133344277,material/composition (C),1.0,0.9020289102179606,0.005615590498709524,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,14,BR-D-090,0.5867177344741991,0.780574086303188,material/composition (C),0.6666666666666666,0.8159042275291485,0.0061558178111795385,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,15,BR-D-068,0.5852980963045644,0.7498763410825164,material/composition (C),0.5,1.4066771843190433,0.0038194130852298295,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,16,BR-D-046,0.5847874363911878,0.7802807031238108,material/composition (C),0.6666666666666666,0.7894000831867211,0.005244845634555482,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,17,BR-D-112,0.5843946739836261,0.780574086303188,material/composition (C),1.0,1.5611481726063758,0.0008326981996187498,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,18,BR-D-038,0.5793888438692028,0.7805740863031836,material/composition (C),1.0,1.2679518964950658,0.00418139712055545,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,19,BR-B-010,0.5784474789981303,0.175,segmentation,1.0,0.18214426907854753,0.0007862814984992376,eds_Cu_fraction_K,reliable,0.40308778156424213,,unknown (SEM dwell time not recorded)
+brass,20,BR-D-100,0.5731871868310027,0.7804806260709092,material/composition (C),1.0,1.3710261373585475,0.003436052313356948,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,21,BR-D-065,0.5704277286546032,0.7805722057594453,material/composition (C),1.0,1.2723366754983843,0.004662887066968709,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,22,BR-D-030,0.5681777725692306,0.7805738819269008,material/composition (C),1.0,1.5611481726063758,0.008164211148001766,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,23,BR-D-054,0.5673321436225233,0.9246070633230238,material/composition (C),1.0,1.5971314089359057,0.0045066034943681025,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,24,BR-D-062,0.565412131833566,0.780151996423586,material/composition (C),1.0,1.5611481726063758,0.002030669416750248,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,25,BR-D-045,0.5634481065413296,0.9160554278216949,material/composition (C),0.8333333333333334,1.1545093244076337,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,26,BR-D-033,0.5593620783949962,0.7498763410825164,material/composition (C),0.5,1.6346237266574015,0.004464797209624282,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,27,BR-D-094,0.5578530095382078,0.780574086303132,material/composition (C),1.0,1.2661818186358955,0.0017121113386715857,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,28,BR-D-013,0.5569450368492637,0.8932029133344277,material/composition (C),1.0,1.1316568099203665,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,29,BR-D-109,0.5550357810869291,0.7786286186737511,material/composition (C),0.8333333333333334,0.8170116613126311,0.001731363635708921,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,30,BR-D-060,0.5542806720895963,0.7804806260709092,material/composition (C),1.0,1.5611481726063758,0.002496099131662896,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,31,BR-D-044,0.5540497610526768,0.780574086303188,material/composition (C),1.0,1.0974223608953417,0.010870983759192042,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,32,BR-D-110,0.5524891351145536,0.7658615062476071,material/composition (C),1.0,1.4825768209922585,0.0030369968146869344,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,33,BR-D-089,0.5511406457455017,0.780546576725058,material/composition (C),0.6666666666666666,1.5432222448464097,0.013855049526980837,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,34,BR-D-058,0.5497304067362833,0.7805740863031836,material/composition (C),1.0,0.7894000831867211,0.0027302406802511146,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,35,BR-D-085,0.547986621559751,0.780574086303188,material/composition (C),1.0,0.7894000831867211,0.0014065158261849554,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,36,BR-D-083,0.5464875198009664,0.7805740858762857,material/composition (C),1.0,1.3731938878184113,0.0023958238785323476,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,37,BR-D-055,0.544217514696786,0.780574086303188,material/composition (C),0.8333333333333334,0.79172609462243,0.018880407678458323,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,38,BR-D-053,0.5428021133349687,0.7805740843986779,material/composition (C),1.0,0.8010611260411623,0.0029309212694655635,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,39,BR-D-107,0.5427893679326166,0.7805710801809526,material/composition (C),1.0,0.7894000831867211,0.00280887818692908,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,40,BR-D-064,0.5426159911759283,0.7805740863031866,material/composition (C),1.0,0.7894000831867211,0.0013820861885406098,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,41,BR-D-074,0.5405682766910463,0.780573746460484,material/composition (C),1.0,0.7894000831867211,0.008589035919747837,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,42,BR-D-097,0.5402575218813914,0.780574086303188,material/composition (C),0.8333333333333334,1.0775878539712043,0.002445277263777331,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,43,BR-B-017,0.5400275063196703,0.7805739644658833,material/composition (C),0.16666666666666666,0.8119478752174539,0.004131224912702303,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,44,BR-D-081,0.5396402771573159,0.7536952878665559,material/composition (C),0.6666666666666666,1.5777162419261304,0.0025288729524744983,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,45,BR-D-095,0.5388842522302572,0.7803719480264867,material/composition (C),0.3333333333333333,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,46,BR-PB-001,0.5318007595235426,0.5336892834830412,material/composition (C),,0.5512912978940915,0.003740473050568628,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,47,BR-PB-002,0.5280159150645185,0.555977871932355,material/composition (C),,1.3592242735601046,0.00028506979601699764,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,48,BR-B-011,0.5271799477295496,0.7805740852491727,material/composition (C),0.5,0.7894000831867211,0.011895028123557257,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,49,BR-D-067,0.5270024346474286,0.915569676634858,material/composition (C),1.0,1.555583785091027,0.0019393758993066377,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,50,BR-D-042,0.5262745096840271,0.7782938130620484,material/composition (C),1.0,0.8014785437072484,0.0026179980300443423,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,51,BR-D-119,0.5262083144447197,0.780574086302961,material/composition (C),1.0,0.800843030098227,0.001635488792616853,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,52,BR-D-050,0.5251699139550037,0.780574086303188,material/composition (C),0.8333333333333334,1.2455883978702051,0.0030647920446817867,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,53,BR-D-019,0.5241142048353387,0.7805740863031079,material/composition (C),0.6666666666666666,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,54,BR-D-073,0.5240602544059872,0.780574086303188,material/composition (C),0.8333333333333334,1.157226461065677,0.007750580816404077,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,55,BR-D-004,0.5231604748892625,0.780574086303188,material/composition (C),1.0,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,56,BR-D-027,0.5215546347009248,0.780574086303188,material/composition (C),1.0,0.8241234731671958,0.01386472183599084,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,57,BR-B-007,0.521488142679724,0.780574086303188,material/composition (C),0.5,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,58,BR-D-105,0.5210980678844319,0.7805401713503765,material/composition (C),1.0,0.7894000831867211,0.0023336683378876676,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,59,BR-D-116,0.5207504672968015,0.780574086303188,material/composition (C),0.8333333333333334,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,60,BR-D-076,0.5203563589892912,0.780574086303188,material/composition (C),1.0,0.801293717143192,0.0038188872484465593,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,61,BR-D-028,0.5198623331785966,0.78057407564165,material/composition (C),0.6666666666666666,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,62,BR-D-029,0.5194451720030235,0.780574086303188,material/composition (C),1.0,1.1664596257933755,0.009698660376098239,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,63,BR-D-051,0.5182621026721194,0.780574086303188,material/composition (C),1.0,0.8672383936674901,0.005920148740581755,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,64,BR-D-047,0.5181889541189212,0.7805739644658833,material/composition (C),0.6666666666666666,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,65,BR-D-084,0.5181560114336475,0.7563395365569793,material/composition (C),0.6666666666666666,0.7939821972961311,0.0030005745666620495,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,66,BR-D-093,0.5180450322284134,0.780573746460484,material/composition (C),1.0,0.7894000831867211,0.00195859158506151,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,67,BR-B-013,0.5180243434717738,0.7805740541278029,material/composition (C),1.0,1.5181631574409935,0.010909223252827676,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,68,BR-D-005,0.5174886051123774,0.780574086303188,material/composition (C),1.0,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,69,BR-D-077,0.5151395986101619,0.8902422191831642,material/composition (C),1.0,1.8744689453872614,0.0034655044795906895,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,70,BR-D-022,0.5147378288674967,0.29255437268490914,material/composition (C),1.0,0.30138036956844205,0.007956473753106869,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,71,BR-B-018,0.5139420279549965,0.7803719480264867,material/composition (C),0.5,1.0869539456060369,0.006146192070311126,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,72,BR-D-071,0.5133117542490053,0.780574086303188,material/composition (C),1.0,1.007515741193899,0.004437932983838058,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,73,BR-B-002,0.5126937642914374,0.780574086303188,material/composition (C),0.5,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,74,BR-D-017,0.5123316999093035,0.780574086303188,material/composition (C),0.6666666666666666,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,75,BR-D-001,0.5118773043032981,0.7805740862766644,material/composition (C),0.8333333333333334,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,76,BR-D-115,0.511714610768961,0.780574086303188,material/composition (C),1.0,0.8366611571566229,0.004551672324164954,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,77,BR-D-066,0.5082484512285229,0.780574086303188,material/composition (C),0.8333333333333334,0.9352366228920301,0.0014989843391825213,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,78,BR-D-011,0.5068067488887421,0.7805740862931891,material/composition (C),1.0,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,79,BR-D-092,0.5067344218364705,0.780574086303188,material/composition (C),1.0,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,80,BR-D-024,0.5065152044549011,0.7789179097577655,material/composition (C),1.0,0.7923045908935318,0.0030482318088217095,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,81,BR-D-087,0.506138033350749,0.7805726038051172,material/composition (C),1.0,1.6737715712133066,0.002219011662112087,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,82,BR-D-006,0.5049463787369074,0.7461375792281152,material/composition (C),0.3333333333333333,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,83,BR-D-096,0.5049266325231135,0.780574086303188,material/composition (C),0.6666666666666666,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,84,BR-D-072,0.5045708506284329,0.780574086303188,material/composition (C),1.0,1.0127338106444765,0.005127377576091222,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,85,BR-D-023,0.5034465066318166,0.780574086303188,material/composition (C),1.0,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,86,BR-D-021,0.5029845412572356,0.7805710801809526,material/composition (C),1.0,0.7894000831867211,0.009218696215279284,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,87,BR-B-008,0.5025209969759348,0.780574086303188,material/composition (C),0.8333333333333334,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,88,BR-D-049,0.5014269162208377,0.7805739925406336,material/composition (C),1.0,1.073066834290744,0.007620615699473155,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,89,BR-D-103,0.5014221798803661,0.780574086303188,material/composition (C),1.0,0.8775712402735619,0.006561714649968953,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,90,BR-D-102,0.501255610610996,0.7763639661336842,material/composition (C),1.0,0.8120627738658222,0.003966219752616455,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,91,BR-D-034,0.5009836137195154,0.9302653391149854,material/composition (C),0.3333333333333333,1.701005861888139,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,92,BR-D-078,0.5007548649651347,0.7805740143038966,material/composition (C),1.0,0.9725542604102383,0.004221653471542018,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,93,BR-D-012,0.5005356322783965,0.7805717060619306,material/composition (C),0.8333333333333334,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,94,BR-D-080,0.500282657576217,0.7805740143038966,material/composition (C),1.0,0.792850781548986,0.013164810409859713,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,95,BR-D-015,0.49920833675112536,0.780151996423586,material/composition (C),0.8333333333333334,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,96,BR-B-016,0.4984537337237164,0.715016003513537,material/composition (C),0.6666666666666666,0.8942283573966818,0.009481868419521505,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,97,BR-B-009,0.49825140968074577,0.780574086303188,material/composition (C),1.0,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,98,BR-D-007,0.4979467220922734,0.7420276721172301,material/composition (C),0.5,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,99,BR-B-005,0.49723059038505935,0.780151996423586,material/composition (C),0.6666666666666666,1.3048290285550141,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,100,BR-D-041,0.4970582609286219,0.7749283167562727,material/composition (C),1.0,0.9632356384012255,0.006562450594674147,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,101,BR-PH-004,0.4960141122527312,0.175,segmentation,,0.7379785829747236,0.00025451630967808617,eds_Cu_fraction_K,reliable,0.40308778156424213,,unknown (SEM dwell time not recorded)
+brass,102,BR-D-070,0.49577925259794303,0.715016003513537,material/composition (C),0.6666666666666666,1.651518035416662,0.005248607827993308,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,103,BR-D-043,0.49563751666652184,0.7836918057485467,material/composition (C),0.3333333333333333,1.3617191669531288,0.008127033943325267,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,104,BR-B-004,0.49486657025045944,0.4161855446195715,material/composition (C),0.0,0.6546394412055103,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,105,BR-D-002,0.4942410203782686,0.7803719480264867,material/composition (C),1.0,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,106,BR-D-086,0.4940800454296983,0.7749283167562727,material/composition (C),1.0,0.8582725975806614,0.0032147778670569777,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,107,BR-D-059,0.4932702210495259,0.7803719480264867,material/composition (C),1.0,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,108,BR-D-099,0.4931948173948141,0.7272158502304645,material/composition (C),0.6666666666666666,1.4224414959853557,0.0022513549934258152,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,109,BR-D-018,0.49231072169496465,0.780151996423586,material/composition (C),0.8333333333333334,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,110,BR-D-056,0.4921558221811426,0.7804068525013561,material/composition (C),1.0,1.2227612490936073,0.008139060165202886,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,111,BR-D-117,0.49010952236314415,0.7763639661336842,material/composition (C),1.0,1.65829200969118,0.002134183901395378,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,112,BR-D-091,0.4891990656461955,0.77569334466469,material/composition (C),1.0,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,113,BR-D-025,0.48919765369326235,0.7805740862666332,material/composition (C),1.0,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,114,BR-D-075,0.4889467488121468,0.7805740855216379,material/composition (C),1.0,0.7935891980461101,0.0031157200807537546,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,115,BR-D-113,0.4887176170047717,0.780151996423586,material/composition (C),1.0,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,116,BR-B-001,0.4875762889994357,0.7805740863031879,material/composition (C),0.8333333333333334,1.6390119702380637,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,117,BR-D-052,0.4872665806484373,0.7325925484849813,material/composition (C),0.6666666666666666,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,118,BR-B-006,0.48720756777918733,0.7805740828918479,material/composition (C),0.8333333333333334,1.3074913235330368,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,119,BR-D-079,0.4850252275266814,0.780546576725058,material/composition (C),1.0,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,120,BR-D-003,0.4842877949509232,0.780574086303188,material/composition (C),1.0,1.426002989593846,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,121,BR-D-035,0.48240566833841564,0.780151996423586,material/composition (C),1.0,1.066483816903735,0.003459020945920129,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,122,BR-D-118,0.4808520888265278,0.7420276721172301,material/composition (C),0.5,1.2691542506911304,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,123,BR-B-012,0.4789410932768948,0.35755149356640686,registration,1.0,0.36269256028411634,0.016585123502990008,eds_Cu_fraction_K,reliable,0.40308778156424213,,unknown
+brass,124,BR-D-008,0.47784230255707477,0.7793817238653589,material/composition (C),0.8333333333333334,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,125,BR-D-040,0.4769016439833248,0.780151996423586,material/composition (C),1.0,0.8141790963021277,0.0046918962682825985,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,126,BR-D-063,0.47657373198272596,0.7805401713503765,material/composition (C),1.0,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,127,BR-D-114,0.47385197601146145,0.7719500058191994,material/composition (C),1.0,1.0516599813581868,0.0017940547202783545,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,128,BR-D-111,0.4737998065842608,0.5899230790493349,material/composition (C),0.6666666666666666,0.6060943326663477,0.005072301553380158,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,129,BR-D-120,0.47289175923928756,0.8943281068515219,material/composition (C),1.0,1.1835644840164854,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,130,BR-PH-005,0.4728410870289481,0.175,segmentation,,0.4972122342695303,,eds_Cu_fraction_K,reliable,0.40308778156424213,,unknown (SEM dwell time not recorded)
+brass,131,BR-D-108,0.46818680494783343,0.7272158502304645,material/composition (C),0.6666666666666666,1.2217879392981865,0.0020174855849825497,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,132,BR-D-036,0.46749825979151216,0.715016003513537,material/composition (C),0.5,1.2138370796973315,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,133,BR-D-031,0.46742162610678717,0.761608603239682,material/composition (C),0.8333333333333334,1.224559120042227,0.0034797335039779757,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,134,BR-D-037,0.46388407385237396,0.8540088410467781,material/composition (C),1.0,1.135463406698182,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,135,BR-D-088,0.4634672398462509,0.5260221051683931,material/composition (C),1.0,0.9905140940201115,0.0053847798004496425,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,136,BR-D-098,0.463311463620132,0.8063057055264727,material/composition (C),0.8333333333333334,1.6627326558892812,0.0061982814110042505,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,137,BR-D-101,0.46264357505235665,0.7532688877975684,material/composition (C),1.0,0.8769732261152113,0.0028622843377943954,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,138,BR-D-106,0.4602578594754032,0.7902788421450545,material/composition (C),0.6666666666666666,1.0840680472377784,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,139,BR-D-020,0.4599382706669533,0.8326482745034619,material/composition (C),0.8333333333333334,1.7618744703598401,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,140,BR-D-010,0.45525761221541,0.780151996423586,material/composition (C),1.0,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,141,BR-D-016,0.45496531208291235,0.780566604124419,material/composition (C),1.0,1.0190279828891269,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,142,BR-D-014,0.45422523512025215,0.8102067820952046,material/composition (C),1.0,1.1207607844804528,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,143,BR-D-009,0.45206554809913496,0.8173525247144423,material/composition (C),1.0,1.7960658970437338,,eds_Cu_fraction_K,reliable,0.40308778156424213,60.0,planned 60 s live time; output rate 15103 cps from point-spectrum metadata
+brass,144,BR-PH-003,0.414109773000893,0.175,segmentation,,0.040142613824119544,0.0018616759261010354,eds_Cu_fraction_K,reliable,0.40308778156424213,,unknown (SEM dwell time not recorded)
+brass,145,BR-PH-001,0.4117353382676312,0.175,segmentation,,0.1276185663843722,0.0010928243513126077,eds_Cu_fraction_K,reliable,0.40308778156424213,,unknown (SEM dwell time not recorded)
+brass,146,BR-PH-002,0.4116822528372515,0.175,segmentation,,0.042513918107706716,0.0002974480712769968,eds_Cu_fraction_K,reliable,0.40308778156424213,,unknown (SEM dwell time not recorded)
+brass,147,BR-PB-003,0.331165547512414,0.175,segmentation,,0.8232730802039692,0.0011320972911727577,eds_Cu_fraction_K,reliable,0.40308778156424213,,unknown (SEM dwell time not recorded)
+polymer,1,POB-RB-001,0.5634136959099494,0.8630446419704452,material/composition (C),,1.498102886012531,,se,by_construction,0.0,,unknown
+polymer,2,POF-D-061,0.49591837481912265,0.4209839516487186,registration,1.0,0.010558141738364805,0.0037426127413062054,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,3,POF-D-066,0.49420848793510785,0.4108252699627146,registration,1.0,0.01865238324694154,0.0026275466706349904,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,4,POF-B-035,0.48819651593485386,0.5,registration,1.0,0.332941144942786,0.00675377566209708,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,5,POF-B-043,0.47920562525704746,0.5,registration,1.0,0.4205853460412799,0.013405687224892025,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,6,POF-B-040,0.4778096963602933,0.5,registration,1.0,0.010494901333319664,0.00707234090942368,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,7,POF-B-060,0.4749746314637892,0.5,registration,1.0,0.8198301291914958,0.010002865471134895,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,8,POF-D-062,0.47346999664918643,0.28478806894330483,registration,1.0,0.5572372704599721,0.0013191563662639492,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,9,POF-D-046,0.46860660530527576,0.47153274782375726,registration,0.8333333333333334,0.016721815803110187,0.004157585963875514,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,10,POF-B-030,0.4631838659752122,0.4182208137803432,registration,1.0,0.1321100960969556,0.007644645614853668,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,11,POF-B-017,0.46306556988006425,0.03407356206985009,segmentation,1.0,0.2520292104938003,0.00642507020868342,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,12,POF-D-121,0.462269019488614,0.35713769481313207,registration,1.0,1.067084705238384,0.002494447802095209,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,13,POF-D-109,0.45930479269437385,0.2909183560987314,registration,1.0,0.1495012849292651,0.006273239486424846,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,14,POF-B-024,0.45905266392491456,0.45597428798885353,registration,0.8333333333333334,0.244675287711146,0.01634134525010903,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,15,POF-D-075,0.4560610509994843,0.5,registration,1.0,0.03171788645004032,0.0051776502360893996,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,16,POF-B-019,0.4528107890161103,0.5,registration,1.0,0.018190555161121544,0.011324225477557142,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,17,POF-D-114,0.4513289358181133,0.30824461855372126,registration,1.0,0.6834495294686594,0.0012509871613029001,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,18,POF-D-042,0.44705618914323203,0.4636055350432191,registration,1.0,0.07506136726135063,0.0014140710163051341,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,19,POF-D-038,0.44136283557523226,0.27949831007594644,registration,0.8333333333333334,0.013193352950910371,0.006652952179114664,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,20,POF-D-060,0.4408200497653461,0.4601784310829372,registration,0.8333333333333334,0.44369163027006026,0.0020442889535292534,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,21,POF-D-100,0.4397006261975985,0.33494255940768686,registration,1.0,0.8134584923747193,0.003629065305405417,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,22,POF-D-059,0.4388975936729256,0.2595043253846152,registration,1.0,0.00933267925147924,0.00281783514252887,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,23,POF-D-031,0.43172053127388027,0.45267288850883863,registration,1.0,0.18564299061546186,0.0013200839856273103,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,24,POF-D-041,0.4310383053623958,0.36921398990635307,registration,1.0,0.017649300267183848,0.0025447754532473684,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,25,POF-D-113,0.4297319745952727,0.049581416775535944,segmentation,1.0,0.19999043826316854,0.0020608197364562625,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,26,POF-D-039,0.4296992286682669,0.3486250809799853,registration,1.0,0.10844900350345366,0.0014188144688165388,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,27,POF-B-033,0.42933372763649486,0.4088582057375873,registration,1.0,0.058586630150215736,0.004083643833129982,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,28,POF-D-073,0.4266574143576594,0.054129388727298576,segmentation,1.0,0.6120932840585892,0.0015585187287911822,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,29,POF-D-077,0.42613735980881884,0.05076883447212953,segmentation,1.0,0.6340523928921359,0.001764059387510173,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,30,POF-D-025,0.42138548755820615,0.33035957577512515,registration,1.0,0.013324402045486218,0.0018870063458887216,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,31,POF-D-044,0.4194600267435996,0.3054380529046609,registration,1.0,0.013413387567244415,0.007448656131075896,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,32,POF-D-049,0.41724895290411695,0.041563409059524214,segmentation,1.0,0.3229362821430901,0.000985088848896554,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,33,POF-D-023,0.4161696630612461,0.5,registration,0.8333333333333334,0.6136263280440145,0.00828475667804551,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,34,POF-D-074,0.41279827533971375,0.32081045073621034,registration,1.0,0.03541079669332061,0.002738920962363255,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,35,POF-D-108,0.4077847098411628,0.3490865252780464,registration,1.0,1.008976451873106,0.0014629464266431675,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,36,POF-D-088,0.40768505678955813,0.4049858017172725,registration,1.0,0.0626467689679909,0.0032248096078112357,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,37,POF-B-057,0.40574327198115034,0.42168108758332,registration,1.0,1.0160945283736835,0.00870085934907629,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,38,POF-B-044,0.4057293642760337,0.5,registration,1.0,0.2685838429497532,0.007240139907727433,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,39,POF-D-128,0.405061812184573,0.5541882256769239,topography (T),1.0,1.244604097396363,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,40,POF-D-101,0.40277804983421867,0.3013281664750417,registration,1.0,0.0443602742406359,0.002124278330013022,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,41,POF-D-028,0.3995347512977593,0.3181349910171066,registration,1.0,0.016721815803110187,0.0027207343873784273,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,42,POF-D-057,0.3963204032486605,0.2640257103468111,registration,1.0,0.02585223673236463,0.004411468418537635,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,43,POF-D-081,0.3938117734018589,0.39264080330156065,registration,1.0,0.1311453684912251,0.0055743975627291584,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,44,POF-B-059,0.39365849158056376,0.5,registration,1.0,1.5505557804105445,0.011039675646824423,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,45,POF-D-024,0.39336460985426314,0.3345203055935495,registration,1.0,0.015096592168100177,0.008387769084041782,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,46,POB-B-002,0.38870671704985726,0.10905340835529283,segmentation,1.0,0.015032261272742382,0.0022700577173121986,afm_trace,uncertain,0.17271134574254024,,unknown (SEM dwell time not recorded)
+polymer,47,POF-D-090,0.3847395289482201,0.3006545280864299,registration,1.0,0.01460942466162964,0.002657660980596932,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,48,POF-D-045,0.378346121819254,0.2909183560987314,registration,1.0,0.011745807212350367,0.00636823803646559,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,49,POF-D-078,0.37750922042947965,0.3620641162863386,registration,1.0,0.20191594497570794,0.005744213324002378,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,50,POB-D-007,0.37728635195666244,0.10184541707040141,segmentation,0.6666666666666666,1.3673984123970178,0.026651504802598314,afm_trace,uncertain,0.17271134574254024,,unknown (SEM dwell time not recorded)
+polymer,51,POF-D-027,0.3764837490298948,0.25537984324839147,registration,1.0,0.014246307936087504,0.008740546381078663,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,52,POF-D-080,0.37325362748286156,0.32872608745857973,registration,1.0,0.19362381324550132,0.0030809053630721206,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,53,POF-D-092,0.37099516417422335,0.3251130481571105,registration,1.0,0.07486226526989968,0.002350663561653304,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,54,POF-D-120,0.3690790449751521,0.25024054894981596,registration,1.0,0.41565643266794555,0.003651499180278678,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,55,POB-D-003,0.367640572904253,0.23845283357351432,topography (T),1.0,0.7655192375891008,,se,by_construction,0.0,452.0,AFM line rate from metadata × planned lines
+polymer,56,POF-D-053,0.36136386163765954,0.03012645489423835,segmentation,1.0,0.016721815803110187,0.0034704253234504553,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,57,POF-D-018,0.3611491827377719,0.14783912617169268,segmentation,1.0,0.012440165638910764,0.003412174694219568,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,58,POB-B-004,0.3603788197692151,0.2381775662831718,topography (T),1.0,0.7655192375891008,,se,by_construction,0.0,452.0,AFM line rate from metadata × planned lines
+polymer,59,POF-D-026,0.3597309696585666,0.036153983763199844,segmentation,1.0,0.016721815803110187,0.004245946611754029,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,60,POB-D-006,0.35512440971360126,0.059245414015162874,segmentation,1.0,0.2790034300603897,0.003944018083185822,afm_trace,uncertain,0.17271134574254024,,unknown (SEM dwell time not recorded)
+polymer,61,POF-D-047,0.3523731506907948,0.03952751150120269,segmentation,1.0,0.009439592852186887,0.0010491938564866693,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,62,POF-D-119,0.3512846013853724,0.04366076203599108,segmentation,1.0,0.7242644397549388,0.001662816681319718,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,63,POF-B-031,0.350762195967633,0.3595826580010469,registration,1.0,0.008337085819860056,0.014432016146121357,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,64,POF-D-064,0.35022593692754966,0.29602669667417686,registration,1.0,0.4062026089591515,0.0052978451917356905,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,65,POF-D-082,0.34931328493321484,0.06699930550565839,segmentation,1.0,0.011320570691455941,0.0010193379119563637,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,66,POB-D-008,0.34744682265105437,0.23845348543402645,topography (T),1.0,0.7655192375891008,,se,by_construction,0.0,452.0,AFM line rate from metadata × planned lines
+polymer,67,POF-B-026,0.34617024788088696,0.311468129284508,registration,1.0,0.014808279512772778,0.008338871991952476,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,68,POB-D-002,0.3440035313079308,0.23845389658593877,topography (T),1.0,0.7655192375891008,,se,by_construction,0.0,452.0,AFM line rate from metadata × planned lines
+polymer,69,POF-D-085,0.343939678561616,0.2684497353329336,registration,1.0,0.4651093437344467,0.003800104738640826,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,70,POF-D-050,0.34192560278143813,0.02562205929999317,segmentation,1.0,0.016721815803110187,0.006933627851293558,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,71,POF-D-159,0.3411482270432347,0.26249999999999996,segmentation,0.5,1.244604097396363,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,72,POF-D-076,0.3402957882441632,0.04008670452902068,segmentation,1.0,0.008337085819860056,0.0014986080808679055,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,73,POF-D-152,0.3337740891068476,0.3220512836099269,topography (T),0.8333333333333334,1.244604097396363,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,74,POF-D-022,0.3307779931669633,0.10701800426144124,segmentation,1.0,0.17041906637009782,0.0007181845427864125,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,75,POB-D-004,0.32744085597850353,0.175,segmentation,1.0,0.03887143883822704,0.02684354790816668,afm_trace,uncertain,0.17271134574254024,,unknown (SEM dwell time not recorded)
+polymer,76,POF-D-058,0.324182234678096,0.031605077225237206,segmentation,1.0,0.02150627508235626,0.003564740103053696,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,77,POF-B-038,0.32362089695963564,0.2520843006754655,registration,1.0,0.051214638168779095,0.015480351201598616,fire_topography,reliable,0.31748091695026115,,unknown
+polymer,78,POB-D-001,0.32112563572048275,0.15942361581691228,topography (T),0.8333333333333334,0.8531759101140358,,se,by_construction,0.0,452.0,AFM line rate from metadata × planned lines
+polymer,79,POF-D-051,0.3192900456892611,0.283637836330764,topography (T),1.0,1.1487559092965929,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,80,POF-D-099,0.31821167926368416,0.04716080041680914,segmentation,1.0,0.009394164164962974,0.002251525932534863,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,81,POF-D-162,0.3131290203017189,0.27076099707777374,topography (T),1.0,0.9804444670953573,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,82,POF-D-052,0.3100907572251092,0.2582336021201776,topography (T),1.0,1.111099283103561,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,83,POF-D-115,0.3087060186853263,0.03287281499538311,segmentation,1.0,0.025272829261193515,0.004934807970557037,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,84,POB-B-001,0.30856058292436056,0.12451934534893894,topography (T),1.0,0.7655192375891008,,se,by_construction,0.0,452.0,AFM line rate from metadata × planned lines
+polymer,85,POB-D-005,0.3044077392833988,0.11370121062636182,segmentation,1.0,0.04439691558570073,0.01944984381066476,afm_trace,uncertain,0.17271134574254024,,unknown (SEM dwell time not recorded)
+polymer,86,POF-D-106,0.3027618699001469,0.0452098309569251,segmentation,1.0,0.008406700930713905,0.003731465825892479,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,87,POF-D-040,0.30212660630864197,0.027053388345491303,segmentation,1.0,0.014042401338140907,0.005857342173905437,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,88,POF-D-139,0.30154234919903594,0.18742766899963856,segmentation,0.6666666666666666,1.0624703668102427,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,89,POF-D-097,0.3012105960727743,0.03438797261327307,segmentation,1.0,0.03322301194943054,0.013633005987090612,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,90,POF-D-174,0.2966648727346518,0.21226229373438482,topography (T),1.0,1.1611499366653835,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,91,POF-D-093,0.2929667568847883,0.049880532831512094,segmentation,1.0,0.018396115101435937,0.0015559580656300343,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,92,POF-D-107,0.2928054744468133,0.03641188730602346,segmentation,1.0,0.016721815803110187,0.015509568560271433,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,93,POF-D-048,0.29270969038928524,0.0466160223487031,segmentation,1.0,0.10184585819687796,0.0008524946955943194,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,94,POF-D-072,0.29171102037430663,0.05059989398887815,segmentation,1.0,0.02353925375720498,0.0014949466748828,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,95,POF-D-105,0.28963924622956705,0.032526939746899054,segmentation,1.0,0.08667970813653975,0.01230887348983193,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,96,POF-D-067,0.28962487931917863,0.052016181643333825,segmentation,1.0,0.01149536672165023,0.002389700582308278,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,97,POF-D-035,0.2874525208838875,0.057650803004166945,segmentation,1.0,0.03440236719948198,0.0021863081291310857,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,98,POF-D-176,0.2874427446837111,0.17431467007309806,segmentation,1.0,1.1586174967903882,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,99,POF-D-063,0.286270459176428,0.04055987744584824,segmentation,1.0,0.037408985040995255,0.0007509746323752599,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,100,POF-D-118,0.28424312598524,0.17799916885370803,topography (T),1.0,1.244604097396363,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,101,POF-D-177,0.28363025040365875,0.175,segmentation,1.0,0.8221660254732178,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,102,POF-D-129,0.28205025135551637,0.16303474596123077,topography (T),1.0,0.866727111973181,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,103,POF-D-034,0.2784390451794495,0.17592323026340095,topography (T),1.0,1.1792489401788346,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,104,POF-D-140,0.27829063031702195,0.1628980027288882,topography (T),1.0,0.8378349236589461,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,105,POF-D-141,0.27815054048383525,0.175,segmentation,1.0,1.210050272587902,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,106,POF-D-009,0.2778436324334706,0.16512483939006117,topography (T),1.0,1.1490037752832183,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,107,POF-D-056,0.2776900280726491,0.18352197574215345,topography (T),1.0,1.1106576595611242,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,108,POB-B-003,0.27553395582809104,0.18877835398601087,segmentation,0.8333333333333334,0.8644763414577803,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,109,POF-D-104,0.27506403154275944,0.04002875642813465,segmentation,1.0,0.008890450664863646,0.009303486385509794,fire_topography,reliable,0.31748091695026115,,unknown (SEM dwell time not recorded)
+polymer,110,POF-D-006,0.2733732131062168,0.1384227362604611,topography (T),1.0,1.244604097396363,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,111,POF-D-165,0.2715451052934815,0.12866828130921903,topography (T),1.0,1.244604097396363,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,112,POF-D-069,0.27136304453307414,0.13066293726725747,topography (T),1.0,1.1423538102929027,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,113,POF-D-087,0.27078741286748415,0.13754816562782013,topography (T),1.0,1.244604097396363,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,114,POF-D-117,0.26957100418204916,0.13177785229598282,topography (T),1.0,1.232314439019727,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,115,POF-D-143,0.2695670488122577,0.1332248924372601,topography (T),1.0,1.244604097396363,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,116,POF-D-135,0.26951912190612787,0.13052936058574183,topography (T),1.0,1.179028199382886,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,117,POF-D-124,0.2681438555627904,0.12357389008508479,topography (T),1.0,1.1909103640853065,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,118,POF-D-071,0.26601728582511996,0.13245004365635954,segmentation,1.0,0.9252262987582004,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,119,POF-D-156,0.26533458291460166,0.12105206957964643,topography (T),1.0,1.009240968498475,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,120,POF-D-008,0.26517022784424177,0.10347613795564618,segmentation,1.0,1.244604097396363,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,121,POF-D-150,0.26399419926631773,0.10813000337517296,segmentation,1.0,1.2165594976561172,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,122,POF-D-002,0.26359744978479815,0.11938757978925751,topography (T),1.0,1.086968225368534,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,123,POF-D-126,0.2614583925029758,0.10768916044451221,segmentation,1.0,1.2007755874863915,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,124,POF-D-181,0.26103116596816633,0.14515208792283396,segmentation,1.0,1.038174216759301,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,125,POF-D-079,0.2596503173386147,0.08553048479835033,segmentation,1.0,1.2044492620791392,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,126,POF-D-015,0.25870026277393254,0.08823306345078634,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,127,POF-D-083,0.2579355831917935,0.09649295817423414,segmentation,1.0,1.244604097396363,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,128,POF-D-164,0.2578776418514353,0.10557849760054187,segmentation,1.0,0.808661845387156,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,129,POF-D-130,0.2570671320945745,0.09779191790703146,topography (T),1.0,1.1941167947311295,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,130,POF-D-125,0.2566109327507798,0.1078241865835382,topography (T),1.0,1.2226146524167272,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,131,POF-D-146,0.2562618892179673,0.07973959657384679,segmentation,1.0,1.1961256708863413,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,132,POF-D-030,0.2557938419952933,0.09429992078342708,topography (T),1.0,1.244604097396363,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,133,POF-D-033,0.2555965525291544,0.10528764316908434,topography (T),1.0,1.244604097396363,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,134,POF-D-110,0.2555715310078711,0.09022237382793785,topography (T),1.0,1.0431354968356699,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,135,POF-D-157,0.2554388528052035,0.09221558473024936,segmentation,1.0,1.244604097396363,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,136,POF-D-184,0.25471938513507514,0.18385291766586728,segmentation,0.6666666666666666,1.3942829656216238,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,137,POF-D-182,0.2545451590469663,0.10240697800439645,segmentation,0.8333333333333334,1.0598928202525344,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,138,POF-D-154,0.2542982927891061,0.05484880726691187,segmentation,1.0,0.88571706665819,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,139,POF-D-171,0.25329949194234275,0.0765241569909564,segmentation,1.0,1.2067126046234413,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,140,POF-D-091,0.25317391414371027,0.06927578174502345,segmentation,1.0,1.107457067817197,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,141,POF-D-144,0.25218199150032855,0.08843145002279074,segmentation,1.0,0.9891276149731192,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,142,POF-D-020,0.25209757213265205,0.09315144066222825,topography (T),1.0,1.244604097396363,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,143,POF-D-017,0.251991100320211,0.07975731672353414,topography (T),1.0,1.2322410271243385,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,144,POF-D-021,0.25068366810778403,0.08795981065420855,topography (T),1.0,1.244604097396363,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,145,POF-D-005,0.25043781790591124,0.0901072048656193,topography (T),1.0,1.244604097396363,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,146,POF-D-167,0.2503203126725235,0.08388882859010609,segmentation,1.0,1.1369119372660668,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,147,POF-B-005,0.24964867861909903,0.21705313660862724,topography (T),1.0,1.244604097396363,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,148,POF-D-029,0.24889178999837597,0.06902630458830983,segmentation,1.0,0.8858867260433685,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,149,POF-D-012,0.24888525961890928,0.08160648989310304,topography (T),1.0,1.244604097396363,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,150,POF-D-016,0.24856065656871845,0.08887296835307146,topography (T),1.0,1.244604097396363,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,151,POF-D-147,0.24786435328400572,0.07334257028013672,segmentation,1.0,1.244604097396363,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,152,POF-D-089,0.2478133861727101,0.051585747295012176,segmentation,1.0,1.068312447086187,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,153,POF-D-111,0.24756333406832873,0.05890696533962969,topography (T),1.0,1.1970168198573279,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,154,POF-D-116,0.24751274800771642,0.057840808702605565,segmentation,1.0,1.181998784174398,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,155,POF-D-178,0.246742248508108,0.07408358532731095,segmentation,1.0,1.2302259611614925,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,156,POF-D-054,0.24661910670632795,0.06025203932474897,segmentation,1.0,0.7991964481062555,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,157,POF-D-138,0.2465559316057934,0.058638010238785704,segmentation,1.0,0.8869898689784562,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,158,POF-D-166,0.24648420745247795,0.05995603977683538,segmentation,1.0,1.1536516847614995,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,159,POF-D-172,0.24614125728686848,0.07228689386241254,segmentation,1.0,1.0138623525943422,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,160,POF-D-043,0.24590597951296395,0.05284479968388967,segmentation,1.0,1.244604097396363,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,161,POF-D-086,0.24561995482030166,0.06858620758275563,topography (T),1.0,1.0680686317223087,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,162,POF-D-037,0.2455889691663939,0.08660094303271015,topography (T),1.0,1.1616333268519443,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,163,POF-D-155,0.24514042581585493,0.06933050416056563,topography (T),1.0,1.244604097396363,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,164,POF-D-007,0.24501226190945707,0.06408575287718309,segmentation,1.0,1.2166380230564937,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,165,POF-D-095,0.24489882489347223,0.06115567182299961,segmentation,1.0,1.244604097396363,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,166,POF-D-096,0.24481716421229963,0.06551459123108513,segmentation,1.0,1.1773657367969272,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,167,POF-D-004,0.24472522511655045,0.06671859108556423,segmentation,1.0,1.244604097396363,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,168,POF-D-179,0.24453979425545705,0.06922039385819878,segmentation,1.0,1.2191032950944685,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,169,POF-D-103,0.2444467698294687,0.06271228608365066,segmentation,1.0,1.244604097396363,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,170,POF-D-123,0.24430568717845574,0.052811242845659793,segmentation,1.0,0.8458773994289502,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,171,POF-D-163,0.24395891822304866,0.060908136248598574,segmentation,1.0,1.0164677049086235,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,172,POF-D-094,0.24373168812247278,0.062029211524014596,segmentation,1.0,1.1045748197691412,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,173,POF-D-084,0.24371110195719756,0.061824508702235874,segmentation,1.0,1.244604097396363,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,174,POF-D-019,0.24367663649402907,0.05670479187661929,segmentation,1.0,1.084621430946777,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,175,POF-D-169,0.2436325359569549,0.07062685790565115,segmentation,1.0,1.183663200098108,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,176,POF-D-151,0.24212655989461218,0.055315517806160126,segmentation,1.0,1.2050918282114826,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,177,POF-D-133,0.24188449675272203,0.055000574876989665,segmentation,1.0,0.8599401586339731,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,178,POF-D-132,0.2416840247390341,0.058802334430827496,segmentation,1.0,1.177028810305485,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,179,POF-D-183,0.24167331911858542,0.1715797442656648,segmentation,1.0,1.5965803037010815,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,180,POF-D-180,0.24139390831163954,0.05603920449418301,segmentation,1.0,1.244604097396363,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,181,POF-D-112,0.24133940038420695,0.05542048134345381,segmentation,1.0,1.1114140612607366,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,182,POF-D-098,0.24117735516296956,0.06589428464926458,segmentation,1.0,1.244604097396363,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,183,POF-D-136,0.24104408440013778,0.049116430524205584,segmentation,1.0,0.9153778382675959,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,184,POF-D-175,0.24084966558952142,0.04692051591599634,segmentation,1.0,0.7677504683629839,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,185,POF-D-137,0.24074671205252043,0.06463629590243422,segmentation,1.0,0.998164080558636,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,186,POF-D-036,0.24023555216368414,0.04993941984298297,segmentation,1.0,1.0950906605849104,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,187,POF-D-173,0.2398896932603125,0.05698248082006525,segmentation,1.0,1.244604097396363,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,188,POF-D-065,0.23974973722481466,0.03487972390550684,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,189,POF-D-158,0.23925243907873212,0.05784896682820424,segmentation,1.0,1.1074637519989479,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,190,POF-D-032,0.23889588226905215,0.051169972452395684,topography (T),1.0,0.9436431652973742,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,191,POF-D-070,0.23868412984539683,0.05411523467606649,topography (T),1.0,1.09087758572301,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,192,POF-D-068,0.23851839895697827,0.044995643016512106,segmentation,1.0,0.7972148846742466,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,193,POF-D-013,0.2384906920255606,0.06117859708785204,segmentation,1.0,1.244604097396363,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,194,POF-D-149,0.2381218083821794,0.05025943365013683,segmentation,1.0,1.0228856888603866,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,195,POF-D-170,0.2379342307513452,0.04974369383886104,segmentation,1.0,0.8710794624884204,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,196,POF-D-134,0.2378948650340669,0.0476451455389207,segmentation,1.0,1.2197034585004556,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,197,POF-D-014,0.23782614268470678,0.05267587157905549,segmentation,1.0,1.0639116495033683,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,198,POF-D-168,0.23778835752004177,0.04049195804969204,segmentation,1.0,1.157232382284784,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,199,POF-D-142,0.23765681644704262,0.046700353525891046,segmentation,1.0,0.8642043042776109,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,200,POF-D-127,0.23761417487797526,0.03961144065754084,segmentation,1.0,0.9709071438606044,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,201,POF-D-122,0.23727067271827246,0.04368573927583471,segmentation,1.0,1.0261382739350744,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,202,POF-D-148,0.23719100264451976,0.03775719643249755,segmentation,1.0,0.8683376436753466,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,203,POF-D-153,0.23694446886024004,0.047679796053406664,topography (T),1.0,1.1791807969965256,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,204,POF-D-131,0.23670953460836744,0.04720301703662644,topography (T),1.0,1.2218503413425152,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,205,POF-D-055,0.2366274953184479,0.041262411098230374,segmentation,1.0,0.865739773665895,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,206,POF-D-145,0.23660282842744992,0.03489083710122847,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,207,POF-D-161,0.23642144987960864,0.05368625368890423,topography (T),1.0,1.1908025565196492,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,208,POF-D-102,0.23603164911927452,0.045833717232597326,segmentation,1.0,0.9701629470084611,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,209,POF-D-010,0.23492527702386704,0.035698988743650927,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,210,POF-D-160,0.2348968528180304,0.042847923165480445,segmentation,1.0,1.1575412730694183,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,211,POF-D-001,0.23373248701566257,0.04536586966186711,segmentation,1.0,0.963824036334251,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,212,POF-D-011,0.2319908345400004,0.02555004406989636,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,213,POF-B-084,0.22966477392358414,0.175,segmentation,1.0,0.871300566896533,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,214,POF-D-003,0.2290626393508771,0.03131083568582702,segmentation,1.0,0.978955302627367,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,215,POF-B-083,0.2077304235562484,0.10579266944080272,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,216,POF-B-002,0.20600896223201912,0.24488546534599046,segmentation,0.0,1.55748029437637,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,217,POF-B-047,0.20184437621275114,0.23001814017975605,segmentation,0.5,1.6644860238766999,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,218,POF-B-080,0.19879976525511905,0.07120181004128207,segmentation,1.0,0.9864431365391844,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,219,POF-B-067,0.19402960453601248,0.05555028307214879,segmentation,1.0,1.1318041459801331,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,220,POF-B-065,0.19331330224310217,0.03583963014151286,segmentation,0.6666666666666666,1.5258083794944146,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,221,POF-B-048,0.19267666783288334,0.05555070632185377,topography (T),1.0,1.102816264028864,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,222,POF-B-053,0.1922109635565426,0.032555106308190716,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,223,POF-B-008,0.1897672737986554,0.03483137292338328,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,224,POF-B-082,0.1892718006942404,0.04251212785815397,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,225,POF-B-073,0.18789683655054246,0.04298392198290821,topography (T),1.0,0.7655192375891008,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,226,POF-B-074,0.18788709767214407,0.03072178954399894,segmentation,1.0,0.7663523914343581,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,227,POF-B-076,0.18743848506490748,0.034012888601198055,segmentation,1.0,0.7949570150348102,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,228,POF-B-012,0.18719456394926381,0.031885598826307864,segmentation,1.0,1.1664476715485013,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,229,POF-B-055,0.18698604717139405,0.04040397467687162,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,230,POF-B-070,0.18688855614793934,0.02222596657475339,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,231,POF-B-016,0.18636317015204978,0.04463770757444368,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,232,POF-B-037,0.18613475458968262,0.041018760028952314,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,233,POF-B-032,0.18599933971372556,0.03350795894291517,topography (T),1.0,0.7655192375891008,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,234,POF-B-029,0.18535289887391448,0.046251333025116866,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,235,POF-B-042,0.18527335123489927,0.031142017028974164,segmentation,1.0,1.2304568636252713,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,236,POF-B-051,0.18524095644310204,0.03138248008593534,segmentation,1.0,1.0202456405780365,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,237,POF-B-018,0.18493025313215863,0.028487276475255285,topography (T),1.0,0.97773514519689,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,238,POF-B-078,0.18479214387058615,0.04119705450134442,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,239,POF-B-081,0.18466443387975331,0.026594243251854194,topography (T),1.0,0.7655192375891008,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,240,POF-B-039,0.1839592174916527,0.02123089327256592,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,241,POF-B-015,0.18381966774982134,0.03114833557256767,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,242,POF-B-003,0.18367278975654483,0.022632797086345764,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,243,POF-B-069,0.18364101080562872,0.028534415726665315,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,244,POF-B-011,0.18359186152651197,0.04021208831295531,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,245,POF-B-068,0.1835750019919427,0.020290977184483826,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,246,POF-B-013,0.18350079537856978,0.03417872776587031,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,247,POF-B-056,0.18337728668317244,0.035895208580669906,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,248,POF-B-004,0.18334519571578872,0.12597665347781142,segmentation,1.0,1.2742166816141829,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,249,POF-B-034,0.182972973284668,0.025707809647274888,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,250,POF-B-036,0.18267120197344866,0.03470948343258172,segmentation,1.0,0.8301504906646503,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,251,POF-B-064,0.182589483506624,0.025264414933168635,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,252,POF-B-086,0.1824399790765891,0.027028873631639416,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,253,POF-B-058,0.18237304987126138,0.02678658094708439,segmentation,1.0,1.244604097396363,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,254,POF-B-072,0.18225766658971546,0.028913030858768327,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,255,POF-B-077,0.18208939839338975,0.033298039993585014,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,256,POF-B-049,0.1819742078648793,0.024756474949140926,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,257,POF-B-025,0.18185851813120116,0.03415991729572074,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,258,POF-B-010,0.1816197949155652,0.03035020961240544,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,259,POF-B-071,0.1815997621104809,0.02651974065268636,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,260,POF-B-088,0.1814553914940851,0.027915219733954767,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,261,POF-B-050,0.18143984166943436,0.028982818620136828,segmentation,1.0,0.7937982387243553,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,262,POF-B-045,0.18128517426592666,0.030126421809120344,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,263,POF-B-085,0.18122504567829162,0.020458930023223968,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,264,POF-B-054,0.18117959306281411,0.02185596418791726,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,265,POF-B-062,0.18115745018407314,0.03163235612598168,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,266,POF-B-075,0.1810577344314643,0.022616739475950515,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,267,POF-B-027,0.18048712184802845,0.020974801160678052,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,268,POF-B-028,0.1802338402066376,0.018130574307499953,topography (T),1.0,0.7655192375891008,,se,by_construction,0.0,113.0,AFM line rate from metadata × planned lines
+polymer,269,POF-B-006,0.18013888191165733,0.030166050562653667,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,270,POF-B-046,0.18000587379525748,0.021481370832567098,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,271,POF-B-061,0.17983268539845498,0.020510780740509382,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,272,POF-B-079,0.17973391162325159,0.020260433443860998,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,273,POF-B-020,0.17970740995201406,0.018302794290609003,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,274,POF-B-087,0.1797073558033844,0.027575923133532465,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,275,POF-B-014,0.17964938713365722,0.02250387532885657,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,276,POF-B-063,0.1795961202621412,0.029693343705534888,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,277,POF-B-009,0.17949735163984848,0.02090958698202655,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,278,POF-B-052,0.17928095058022572,0.02243567003671917,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,279,POF-B-023,0.17872140375053103,0.022754967645167528,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,280,POF-B-022,0.17841194346387898,0.024356675865036467,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,281,POF-B-089,0.17781092416439362,0.026893048091183258,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,282,POF-B-007,0.17747679914645065,0.02481906480487505,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,283,POF-B-041,0.17666213898484343,0.01762838693645756,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,284,POF-B-021,0.1759106786764344,0.0188780954262322,segmentation,1.0,0.7655192375891008,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,285,POF-B-090,0.1741892173628292,0.1272346558994658,segmentation,1.0,0.9512284721460512,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,286,POF-B-001,0.17088949700779457,0.2793121116673467,segmentation,0.8333333333333334,1.8372087126468313,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+polymer,287,POF-B-066,0.16254951512474625,0.17590866296476323,segmentation,1.0,1.2383475760542704,,se,by_construction,0.0,,unknown (SEM dwell time not recorded)
+superconducting_wire,1,WO-Al-038,0.5912134504261359,0.6460970903434538,material/composition (C),,1.7880944057562826,,se,reference,0.0,,unknown
+superconducting_wire,2,WO-Al-058,0.5816894872098755,0.6306916340939828,material/composition (C),,1.9127967311559766,,se,reference,0.0,,unknown
+superconducting_wire,3,WO-Al-029,0.5755242281534956,0.6117080262467917,material/composition (C),,1.7398380002857028,,se,reference,0.0,,unknown
+superconducting_wire,4,WO-O-020,0.5685534959033721,0.6447485799228527,material/composition (C),,1.9683246425637262,,se,reference,0.0,,unknown
+superconducting_wire,5,WO-Al-022,0.5675229797439758,0.6232737968138834,material/composition (C),,1.9533806202621056,,se,reference,0.0,,unknown
+superconducting_wire,6,WO-Al-107,0.5616141185885142,0.574587796494959,material/composition (C),,1.846497193696794,,se,reference,0.0,,unknown
+superconducting_wire,7,WO-Al-030,0.5605265364428256,0.5592792270653942,material/composition (C),,1.8763284455960374,,se,reference,0.0,,unknown
+superconducting_wire,8,WO-O-001,0.547322505095731,0.4837479376783454,material/composition (C),,1.5611481726063758,,se,reference,0.0,,unknown
+superconducting_wire,9,WO-O-005,0.5470011735488439,0.4837479376783454,material/composition (C),,1.5611481726063758,,se,reference,0.0,,unknown
+superconducting_wire,10,WO-Al-122,0.5466470384702925,0.5100515369773115,material/composition (C),,1.7513503731241562,,se,reference,0.0,,unknown
+superconducting_wire,11,WO-O-010,0.5454586716044347,0.4837479376783454,material/composition (C),,1.5611481726063758,,se,reference,0.0,,unknown
+superconducting_wire,12,WO-Al-127,0.5450004874813036,0.48476005592250976,material/composition (C),,1.5625386075378378,,se,reference,0.0,,unknown
+superconducting_wire,13,WO-Si-013,0.5439218767239056,0.4837479376783454,material/composition (C),,1.5611481726063758,,se,reference,0.0,,unknown
+superconducting_wire,14,WO-Si-015,0.5426920252365063,0.4837479376783454,material/composition (C),,1.5611481726063758,,se,reference,0.0,,unknown
+superconducting_wire,15,WO-Al-113,0.541727354304338,0.5349992240707608,material/composition (C),,1.7884754328460803,,se,reference,0.0,,unknown
+superconducting_wire,16,WO-O-022,0.540351096679024,0.6363058535245996,material/composition (C),,1.9506381326058693,,se,reference,0.0,,unknown
+superconducting_wire,17,WO-Al-074,0.5385446878877601,0.4753889468985677,material/composition (C),,1.6432486198767915,,se,reference,0.0,,unknown
+superconducting_wire,18,WO-Si-004,0.5361000354591006,0.4837479376783454,material/composition (C),,1.7184617167848448,,se,reference,0.0,,unknown
+superconducting_wire,19,WO-Al-087,0.5350702077847684,0.46860066375495235,material/composition (C),,1.5402988254191121,,se,reference,0.0,,unknown
+superconducting_wire,20,WO-Si-038,0.5318431026011976,0.454302612481708,material/composition (C),,1.733107025867943,,se,reference,0.0,,unknown
+superconducting_wire,21,WO-Al-126,0.5302479157349194,0.5979848262541998,material/composition (C),,1.935183942147809,,se,reference,0.0,,unknown
+superconducting_wire,22,WO-Si-012,0.520029272084964,0.4837479376783454,material/composition (C),,1.7184617167848448,,se,reference,0.0,,unknown
+superconducting_wire,23,WO-R-002,0.518091791647083,0.36179737616785446,material/composition (C),,1.3908139628051144,,se,reference,0.0,,unknown
+superconducting_wire,24,WO-Al-020,0.5170049233732917,0.4063619937269331,material/composition (C),,1.6247055682340843,,se,reference,0.0,,unknown
+superconducting_wire,25,WO-Si-037,0.5113578666499918,0.4837479376783457,material/composition (C),,1.5611481726063758,,se,reference,0.0,,unknown
+superconducting_wire,26,WO-Si-036,0.5085281956826148,0.3683226658402502,topography (T),,1.5034116464371448,,se,reference,0.0,,unknown
+superconducting_wire,27,WO-Al-076,0.5059987110665924,0.36809676965259674,topography (T),,1.1908822326444821,,se,reference,0.0,,unknown
+superconducting_wire,28,WO-Al-023,0.5054406022090763,0.36479546373294147,material/composition (C),,1.3950785528665943,,se,reference,0.0,,unknown
+superconducting_wire,29,WO-Al-118,0.5049375446236599,0.36141518286797414,topography (T),,1.2592310963991806,,se,reference,0.0,,unknown
+superconducting_wire,30,WO-O-017,0.5036727798538223,0.36673519215345884,material/composition (C),,1.3978353019488914,,se,reference,0.0,,unknown
+superconducting_wire,31,WO-Al-069,0.5023648758045787,0.3684623789446094,topography (T),,1.1005038612134426,,se,reference,0.0,,unknown
+superconducting_wire,32,WO-O-015,0.5016541413474955,0.34820042928400874,topography (T),,1.342175985184887,,se,reference,0.0,,unknown
+superconducting_wire,33,WO-Al-088,0.5003740485102635,0.3569340843469946,topography (T),,1.0900474352483012,,se,reference,0.0,,unknown
+superconducting_wire,34,WO-Al-010,0.5002869860755319,0.3623003096627886,topography (T),,1.2611374409324267,,se,reference,0.0,,unknown
+superconducting_wire,35,WO-Al-129,0.5001884948234805,0.3677868422900945,topography (T),,1.2729338282823979,,se,reference,0.0,,unknown
+superconducting_wire,36,WO-Si-025,0.4991667246300402,0.4285221764700639,material/composition (C),,1.681605056707444,,se,reference,0.0,,unknown
+superconducting_wire,37,WO-Al-065,0.49915708975246975,0.3530414445426473,topography (T),,1.0466680106513166,,se,reference,0.0,,unknown
+superconducting_wire,38,WO-Al-101,0.4991072517750647,0.35059563100733615,topography (T),,1.3147219641230279,,se,reference,0.0,,unknown
+superconducting_wire,39,WO-Si-003,0.49864352067121653,0.3613752025255057,topography (T),,1.4518867003024116,,se,reference,0.0,,unknown
+superconducting_wire,40,WO-Al-046,0.4979135791698172,0.34019560953017847,topography (T),,1.3738522638446378,,se,reference,0.0,,unknown
+superconducting_wire,41,WO-Al-005,0.49779340133128747,0.3411228978920985,material/composition (C),,1.3612791170377272,,se,reference,0.0,,unknown
+superconducting_wire,42,WO-Al-016,0.497331772160478,0.34564056945886745,topography (T),,1.091298810825991,,se,reference,0.0,,unknown
+superconducting_wire,43,WO-R-003,0.4971605008798529,0.3469595976495249,material/composition (C),,1.3696402165543526,,se,reference,0.0,,unknown
+superconducting_wire,44,WO-Al-098,0.4961174497298532,0.3518446599118734,topography (T),,1.481072539728624,,se,reference,0.0,,unknown
+superconducting_wire,45,WO-O-002,0.4957335001500566,0.33994973503312464,topography (T),,1.005701255267679,,se,reference,0.0,,unknown
+superconducting_wire,46,WO-O-007,0.49555931150458593,0.36020700732947064,topography (T),,1.1937348152910305,,se,reference,0.0,,unknown
+superconducting_wire,47,WO-Al-112,0.49544816479471804,0.34666245702376974,topography (T),,1.2273199725997843,,se,reference,0.0,,unknown
+superconducting_wire,48,WO-Al-110,0.49538926018699997,0.35379299050818114,topography (T),,1.3197156401182895,,se,reference,0.0,,unknown
+superconducting_wire,49,WO-Al-062,0.4951101719600487,0.34252827564771426,topography (T),,1.1875913342297122,,se,reference,0.0,,unknown
+superconducting_wire,50,WO-Al-079,0.49494943610901754,0.3425882990538558,topography (T),,1.0769470469880271,,se,reference,0.0,,unknown
+superconducting_wire,51,WO-O-025,0.49446116482460317,0.4927449017620337,material/composition (C),,1.792686920020667,,se,reference,0.0,,unknown
+superconducting_wire,52,WO-R-004,0.4938571252115938,0.2696527630510911,topography (T),,1.1938349806315178,,se,reference,0.0,,unknown
+superconducting_wire,53,WO-O-004,0.4935095944208427,0.3481497862858227,topography (T),,1.2305491373376922,,se,reference,0.0,,unknown
+superconducting_wire,54,WO-Al-121,0.4934847083619609,0.3471701629233058,material/composition (C),,1.5272550513281236,,se,reference,0.0,,unknown
+superconducting_wire,55,WO-Si-006,0.49267134462692863,0.4837479376783454,material/composition (C),,1.7184617167848448,,se,reference,0.0,,unknown
+superconducting_wire,56,WO-Al-114,0.49264178089755933,0.35013157494504243,topography (T),,1.2855421989790656,,se,reference,0.0,,unknown
+superconducting_wire,57,WO-Al-090,0.4925780445121825,0.34019560953017847,topography (T),,1.136663391163347,,se,reference,0.0,,unknown
+superconducting_wire,58,WO-Si-031,0.4924804707082717,0.36101925912346866,topography (T),,1.3875583451636648,,se,reference,0.0,,unknown
+superconducting_wire,59,WO-Al-117,0.4921567785552957,0.35402998094734084,topography (T),,1.5600226500770225,,se,reference,0.0,,unknown
+superconducting_wire,60,WO-Al-033,0.4920911795606366,0.3272346196818319,topography (T),,1.105870009930138,,se,reference,0.0,,unknown
+superconducting_wire,61,WO-O-013,0.491581221659209,0.3409563673935583,topography (T),,1.5087401327225125,,se,reference,0.0,,unknown
+superconducting_wire,62,WO-Al-125,0.49148771279268594,0.34223464966101314,topography (T),,1.0851164658136856,,se,reference,0.0,,unknown
+superconducting_wire,63,WO-R-001,0.4914219721652356,0.2696527630510911,topography (T),,1.055934033597867,,se,reference,0.0,,unknown
+superconducting_wire,64,WO-Al-085,0.49022571491600964,0.36786692144964483,topography (T),,1.1117485652237913,,se,reference,0.0,,unknown
+superconducting_wire,65,WO-Al-093,0.48969470040908125,0.31545814805578387,topography (T),,1.3535103477663821,,se,reference,0.0,,unknown
+superconducting_wire,66,WO-Al-120,0.48883567595709865,0.3536401522673046,topography (T),,1.0932918427882443,,se,reference,0.0,,unknown
+superconducting_wire,67,WO-O-008,0.48870250075185806,0.3676224435163775,topography (T),,1.210123776070591,,se,reference,0.0,,unknown
+superconducting_wire,68,WO-Al-116,0.48859499815336027,0.3172986361454757,topography (T),,1.2027975335951393,,se,reference,0.0,,unknown
+superconducting_wire,69,WO-O-019,0.48845100810252884,0.34411561049408546,topography (T),,1.1259703617470054,,se,reference,0.0,,unknown
+superconducting_wire,70,WO-Al-025,0.4881953513173102,0.36059376998608705,topography (T),,1.257461156327001,,se,reference,0.0,,unknown
+superconducting_wire,71,WO-Al-123,0.4867556218994356,0.35661822303039803,topography (T),,1.4652024590801638,,se,reference,0.0,,unknown
+superconducting_wire,72,WO-Al-036,0.4866313454317527,0.3651299224422212,topography (T),,1.4051265656839294,,se,reference,0.0,,unknown
+superconducting_wire,73,WO-Si-028,0.4863911313684751,0.34019560953017847,topography (T),,1.3340186828140412,,se,reference,0.0,,unknown
+superconducting_wire,74,WO-Si-022,0.48583852768755514,0.3787233806375093,material/composition (C),,1.563451058602805,,se,reference,0.0,,unknown
+superconducting_wire,75,WO-Al-026,0.4855990084511466,0.35408692087822846,topography (T),,1.0811638879495868,,se,reference,0.0,,unknown
+superconducting_wire,76,WO-Al-032,0.48554128573934874,0.32648688736112463,topography (T),,1.2230785546264773,,se,reference,0.0,,unknown
+superconducting_wire,77,WI-F-002,0.484956555117268,0.35309711050017945,topography (T),1.0,1.0284315075442416,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,78,WO-Al-008,0.48445143099362337,0.2960745450876753,topography (T),,1.1895373073630209,,se,reference,0.0,,unknown
+superconducting_wire,79,WO-Al-073,0.48410610696422013,0.35344617986786,topography (T),,1.3799271356757414,,se,reference,0.0,,unknown
+superconducting_wire,80,WO-Si-020,0.48296625387536524,0.34019560953017847,topography (T),,1.377328225588086,,se,reference,0.0,,unknown
+superconducting_wire,81,WO-Al-096,0.4821002005077328,0.3648487607673472,topography (T),,1.4143954521028919,,se,reference,0.0,,unknown
+superconducting_wire,82,WO-Si-001,0.4818836168734481,0.3594540575343581,topography (T),,1.283421355130986,,se,reference,0.0,,unknown
+superconducting_wire,83,WO-Al-024,0.4809293158515207,0.3524263801644979,topography (T),,1.053388997863426,,se,reference,0.0,,unknown
+superconducting_wire,84,WO-Al-053,0.47977539412448206,0.3033451313560359,topography (T),,0.9495402087188723,,se,reference,0.0,,unknown
+superconducting_wire,85,WO-Si-011,0.47944711999008677,0.2696527630510911,topography (T),,1.055934033597867,,se,reference,0.0,,unknown
+superconducting_wire,86,WO-Si-016,0.4791599572824748,0.2696527630510911,topography (T),,1.055934033597867,,se,reference,0.0,,unknown
+superconducting_wire,87,WO-Si-033,0.4791417975355854,0.2696527630510911,topography (T),,1.055934033597867,,se,reference,0.0,,unknown
+superconducting_wire,88,WO-Si-018,0.4790752683663434,0.35483635642888384,material/composition (C),,1.4903075449100802,,se,reference,0.0,,unknown
+superconducting_wire,89,WO-Al-071,0.4785563276730216,0.2696527630510911,topography (T),,1.055934033597867,,se,reference,0.0,,unknown
+superconducting_wire,90,WO-O-011,0.4785211244978184,0.30401792118097765,material/composition (C),,1.3076652311929973,,se,reference,0.0,,unknown
+superconducting_wire,91,WO-Al-051,0.47765466888659497,0.2696527630510911,topography (T),,1.055934033597867,,se,reference,0.0,,unknown
+superconducting_wire,92,WO-Si-034,0.477247405922709,0.36838244898190575,topography (T),,1.5347223514810746,,se,reference,0.0,,unknown
+superconducting_wire,93,WO-Al-063,0.47718456127308423,0.2969337777991772,topography (T),,1.3316765187479924,,se,reference,0.0,,unknown
+superconducting_wire,94,WO-O-016,0.4771114589790563,0.2696527630510911,topography (T),,1.055934033597867,,se,reference,0.0,,unknown
+superconducting_wire,95,WO-O-003,0.4769199339054147,0.3443785857714099,topography (T),,1.4371548935339786,,se,reference,0.0,,unknown
+superconducting_wire,96,WO-Si-040,0.47674084402315664,0.2696527630510911,topography (T),,1.055934033597867,,se,reference,0.0,,unknown
+superconducting_wire,97,WI-F-366,0.47671418274260796,0.34019560953017847,topography (T),1.0,1.00623734061849,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,98,WO-Al-066,0.4766580716105139,0.3238659397385504,topography (T),,1.3153734287299246,,se,reference,0.0,,unknown
+superconducting_wire,99,WO-Si-032,0.4765635224471428,0.2696527630510911,topography (T),,1.1710678686934823,,se,reference,0.0,,unknown
+superconducting_wire,100,WO-Al-128,0.4765384176520843,0.2696527630510911,topography (T),,1.055934033597867,,se,reference,0.0,,unknown
+superconducting_wire,101,WO-Si-024,0.4764408728593037,0.36855698065884446,topography (T),,1.2745869084517172,,se,reference,0.0,,unknown
+superconducting_wire,102,WO-Si-041,0.4752328225720977,0.3626580469239147,material/composition (C),,1.5087267532142943,,se,reference,0.0,,unknown
+superconducting_wire,103,WO-Al-103,0.4752102363675766,0.32210031341794054,topography (T),,1.4396713920482072,,se,reference,0.0,,unknown
+superconducting_wire,104,WO-Al-007,0.4749492834487091,0.26980386970588044,topography (T),,1.056435242616478,,se,reference,0.0,,unknown
+superconducting_wire,105,WO-Al-006,0.474392271868855,0.2696527630510911,topography (T),,1.055934033597867,,se,reference,0.0,,unknown
+superconducting_wire,106,WO-Al-132,0.4714519513226339,0.2696527630510911,topography (T),,1.098369021748612,,se,reference,0.0,,unknown
+superconducting_wire,107,WO-Si-023,0.4711830845434188,0.4016451453541383,material/composition (C),,1.6478289484277502,,se,reference,0.0,,unknown
+superconducting_wire,108,WO-O-023,0.4710331003164628,0.34019560953017847,topography (T),,1.4103160362574485,,se,reference,0.0,,unknown
+superconducting_wire,109,WO-Al-082,0.4708532572601156,0.3489083128935745,topography (T),,1.1338627154031247,,se,reference,0.0,,unknown
+superconducting_wire,110,WO-Al-060,0.4705362591812758,0.36569519355096514,topography (T),,1.4063416903686334,,se,reference,0.0,,unknown
+superconducting_wire,111,WO-Al-042,0.47021655776359617,0.2696527630510911,topography (T),,1.055934033597867,,se,reference,0.0,,unknown
+superconducting_wire,112,WO-Al-035,0.4687529676813644,0.2696527630510911,topography (T),,1.055934033597867,,se,reference,0.0,,unknown
+superconducting_wire,113,WO-Al-099,0.46766451103157125,0.2696527630510911,topography (T),,0.9576018133521527,,se,reference,0.0,,unknown
+superconducting_wire,114,WO-Al-133,0.4674102376947524,0.36312959951552337,topography (T),,1.4375817943353293,,se,reference,0.0,,unknown
+superconducting_wire,115,WO-Al-081,0.4663779273089668,0.2696527630510911,topography (T),,1.055934033597867,,se,reference,0.0,,unknown
+superconducting_wire,116,WO-Al-055,0.4648387911078066,0.2696527630510911,topography (T),,1.1938349806315178,,se,reference,0.0,,unknown
+superconducting_wire,117,WO-Al-011,0.46452372478572523,0.34019560953017847,topography (T),,1.0062373406184901,,se,reference,0.0,,unknown
+superconducting_wire,118,WO-Al-012,0.463401392925808,0.36484920674908417,topography (T),,1.1051432382080928,,se,reference,0.0,,unknown
+superconducting_wire,119,WO-Al-104,0.4633574306986228,0.2696527630510911,topography (T),,1.1938349806315178,,se,reference,0.0,,unknown
+superconducting_wire,120,WI-F-346,0.4622185975293564,0.34019560953017847,topography (T),1.0,1.00623734061849,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,121,WO-Al-044,0.46196994240556644,0.2696527630510911,topography (T),,1.1938349806315178,,se,reference,0.0,,unknown
+superconducting_wire,122,WO-Al-037,0.4618896762814202,0.2696527630510911,topography (T),,1.2261884580086817,,se,reference,0.0,,unknown
+superconducting_wire,123,WO-Si-008,0.4605635544172192,0.3298272693579446,topography (T),,1.3690655414980473,,se,reference,0.0,,unknown
+superconducting_wire,124,WO-Al-106,0.46032265607661493,0.2696527630510911,topography (T),,0.9576018133521527,,se,reference,0.0,,unknown
+superconducting_wire,125,WO-Al-089,0.45902379088192974,0.2696527630510911,topography (T),,1.1938349806315178,,se,reference,0.0,,unknown
+superconducting_wire,126,WO-Al-064,0.45853105822012463,0.2696527630510911,topography (T),,1.1938349806315178,,se,reference,0.0,,unknown
+superconducting_wire,127,WO-Al-041,0.45820647845407936,0.2696527630510911,topography (T),,1.0576708448318908,,se,reference,0.0,,unknown
+superconducting_wire,128,WO-Al-047,0.45721384614343785,0.2696527630510911,topography (T),,1.1938349806315178,,se,reference,0.0,,unknown
+superconducting_wire,129,WO-Al-014,0.4563811264829596,0.34019560953017847,topography (T),,1.1134475402516495,,se,reference,0.0,,unknown
+superconducting_wire,130,WO-Al-080,0.45633056233729796,0.2696527630510911,topography (T),,0.9576018133521527,,se,reference,0.0,,unknown
+superconducting_wire,131,WO-Al-049,0.45591503387031723,0.2696527630510911,topography (T),,1.1938349806315178,,se,reference,0.0,,unknown
+superconducting_wire,132,WO-Al-078,0.45574109294776166,0.2696527630510911,topography (T),,1.1938349806315178,,se,reference,0.0,,unknown
+superconducting_wire,133,WO-Al-094,0.4552231314283737,0.3459882134192098,topography (T),,1.0508372644025534,,se,reference,0.0,,unknown
+superconducting_wire,134,WO-Al-056,0.4551847728290945,0.2696527630510911,topography (T),,1.1938349806315178,,se,reference,0.0,,unknown
+superconducting_wire,135,WO-Al-105,0.45495164856332254,0.2696527630510911,topography (T),,1.1938349806315178,,se,reference,0.0,,unknown
+superconducting_wire,136,WO-Al-070,0.4548626465222185,0.27119238468922235,topography (T),,1.1973518109387098,,se,reference,0.0,,unknown
+superconducting_wire,137,WO-Al-135,0.45462559516695544,0.34019560953017847,topography (T),,1.2018709959424885,,se,reference,0.0,,unknown
+superconducting_wire,138,WO-Al-086,0.45450525761544885,0.2696527630510911,topography (T),,0.9576018133521527,,se,reference,0.0,,unknown
+superconducting_wire,139,WO-Al-091,0.45382161389399317,0.2696527630510911,topography (T),,1.1938349806315178,,se,reference,0.0,,unknown
+superconducting_wire,140,WI-F-237,0.4532742406696854,0.2696527630510911,topography (T),0.75,0.8489237964400209,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,141,WO-Al-059,0.45289492063190384,0.2696527630510911,topography (T),,1.1938349806315178,,se,reference,0.0,,unknown
+superconducting_wire,142,WO-Al-040,0.4518770146048288,0.2696527630510911,topography (T),,1.1938349806315178,,se,reference,0.0,,unknown
+superconducting_wire,143,WO-Al-095,0.4505437134497808,0.2696527630510911,topography (T),,1.1938349806315178,,se,reference,0.0,,unknown
+superconducting_wire,144,WO-Al-034,0.45019283187689624,0.34019560953017847,topography (T),,1.1599984878695475,,se,reference,0.0,,unknown
+superconducting_wire,145,WO-Al-100,0.44994174569158013,0.36801690090060146,topography (T),,1.1588627524078972,,se,reference,0.0,,unknown
+superconducting_wire,146,WO-Al-061,0.44931408108355275,0.2696527630510911,topography (T),,0.9576018133521527,,se,reference,0.0,,unknown
+superconducting_wire,147,WO-Al-045,0.4491153185317257,0.2696527630510911,topography (T),,1.1938349806315178,,se,reference,0.0,,unknown
+superconducting_wire,148,WO-Al-097,0.4489656043956014,0.2696527630510911,topography (T),,0.9576018133521527,,se,reference,0.0,,unknown
+superconducting_wire,149,WO-O-018,0.4468086874599961,0.2696527630510911,topography (T),,1.1451894698803446,,se,reference,0.0,,unknown
+superconducting_wire,150,WO-Al-084,0.4461370834951475,0.2748520254393052,topography (T),,0.9823872229426062,,se,reference,0.0,,unknown
+superconducting_wire,151,WO-O-009,0.4449396960197438,0.35248707742702656,topography (T),,1.0299427100567144,,se,reference,0.0,,unknown
+superconducting_wire,152,WO-Si-002,0.44421219522978017,0.36317423739256327,topography (T),,1.1166387333059298,,se,reference,0.0,,unknown
+superconducting_wire,153,WO-Al-048,0.4435097430294179,0.34019560953017847,topography (T),,1.0864041913797136,,se,reference,0.0,,unknown
+superconducting_wire,154,WO-Si-021,0.44216784137470294,0.35841833814613355,topography (T),,1.2669796352938119,,se,reference,0.0,,unknown
+superconducting_wire,155,WI-T-004,0.44210526315789467,0.5,registration,,0.8806314044570781,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,156,WO-Si-027,0.4391774115088293,0.2696527630510911,topography (T),,1.038290920108946,,se,reference,0.0,,unknown
+superconducting_wire,157,WO-Si-007,0.4389058950435526,0.3419761030757338,topography (T),,1.1509843394097332,,se,reference,0.0,,unknown
+superconducting_wire,158,WO-O-014,0.4226883427051788,0.3465055901974922,material/composition (C),,1.526304055965467,,se,reference,0.0,,unknown
+superconducting_wire,159,WO-Al-027,0.4209195639302256,0.2696527630510911,topography (T),,1.077133165295284,,se,reference,0.0,,unknown
+superconducting_wire,160,WO-O-012,0.41414839702797385,0.2696527630510911,topography (T),,1.1726907756082408,,se,reference,0.0,,unknown
+superconducting_wire,161,WI-F-032,0.41254037201374366,0.4721868146997149,registration,0.5,0.7833443223017482,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,162,WI-F-245,0.40826856304923215,0.2696527630510911,topography (T),1.0,0.9791560591258975,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,163,WI-F-063,0.4072113854541372,0.5,registration,0.75,0.9594961533356282,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,164,WI-T-003,0.4038696103731113,0.5,registration,,1.0354211110039624,0.034021360673073764,afm_topography,reliable,0.2941124180562638,,unknown
+superconducting_wire,165,WI-T-002,0.4015541686267626,0.5,registration,,1.1644242042173039,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,166,WI-T-001,0.3854787504462222,0.5,registration,,1.7600094246956806,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,167,WI-F-347,0.38139524611026676,0.6417294493477738,material/composition (C),0.5,1.953986556246053,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,168,WI-T-007,0.37436820727859255,0.4986949252805894,registration,,1.7833791926056004,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,169,WI-F-205,0.37015535417903417,0.17483313435835934,segmentation,1.0,0.05191556518503053,0.0043526379328730925,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,170,WI-F-206,0.36741123618944127,0.175,segmentation,1.0,0.19943137067080002,0.003850459954271559,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,171,WI-T-008,0.3590142683811001,0.2696527630510911,topography (T),,0.8280471130562352,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,172,WI-T-005,0.35628504650258513,0.4011534111834463,registration,,1.1868102237528402,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,173,WI-F-007,0.3518322567148863,0.4166051888293072,registration,1.0,0.9877227916110176,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,174,WI-F-062,0.3513959829171745,0.37801224393464483,registration,1.0,1.0098287532582098,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,175,WI-F-091,0.3486316362097211,0.12312213659899529,segmentation,1.0,0.05024883764239378,0.007199007029484459,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,176,WI-F-114,0.34854701919134373,0.12169021765686837,segmentation,1.0,0.05214399209252205,0.005627548641693812,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,177,WI-F-160,0.3481656233608969,0.10818302390868649,segmentation,1.0,0.04969572399516643,0.0041919074405217605,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,178,WI-F-183,0.347033479601427,0.175,segmentation,1.0,0.05026170178731859,0.013700832209853348,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,179,WI-F-153,0.34563299841900336,0.6342107617323396,material/composition (C),1.0,1.9220261118805704,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,180,WI-F-374,0.34536890957534844,0.35759628209011163,registration,1.0,0.7821131485284177,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,181,WI-F-006,0.34418889921713514,0.36678409491664166,topography (T),0.75,1.0079407830193794,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,182,WI-F-228,0.34341538459030885,0.37162584868061377,registration,1.0,0.9050337650574699,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,183,WI-F-269,0.33875762054812353,0.1224417076974138,segmentation,1.0,0.08181502299152958,0.01438870484539213,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,184,WI-F-235,0.3375163645122878,0.36397866704375914,topography (T),0.75,1.0453353011739637,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,185,WI-F-171,0.33727083739668684,0.09293130889107148,segmentation,1.0,0.06094052763626291,0.009170471787673547,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,186,WI-F-214,0.33624552501299604,0.3689122158538036,topography (T),1.0,1.0017694543606999,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,187,WI-F-260,0.3344693762261368,0.3681927155967455,topography (T),0.75,1.0002253791495699,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,188,WI-F-019,0.3329582340216687,0.36698112272485295,topography (T),0.75,0.9976239209125971,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,189,WI-F-009,0.3328949501745488,0.36659599117195174,topography (T),1.0,1.0004807178847288,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,190,WI-F-008,0.33283891883733396,0.361461321208165,topography (T),1.0,1.0120817617025009,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,191,WI-F-307,0.3322985747380447,0.36853450246557684,topography (T),0.75,1.0009589403331391,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,192,WI-F-369,0.3320033791471011,0.36064757131161485,topography (T),1.0,0.994882454039693,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,193,WI-F-226,0.3309237413773483,0.36887366622031736,topography (T),1.0,1.011383420315047,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,194,WI-F-231,0.33032424625134915,0.3585905548647501,topography (T),0.75,0.9795616736947048,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,195,WI-F-003,0.32896701613512663,0.36773185282418397,topography (T),1.0,1.0036437529519162,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,196,WI-F-216,0.328769659543456,0.368247527301545,topography (T),0.75,1.000343027903826,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,197,WI-F-012,0.32628074692007697,0.3675555878648644,topography (T),1.0,0.998857586331292,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,198,WI-F-365,0.3262464981163448,0.3684546751079292,topography (T),1.0,1.0258444207398725,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,199,WI-F-031,0.32547081418899576,0.368223010474368,topography (T),1.0,1.000290405001414,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,200,WI-F-150,0.3247067000466514,0.15798585994758835,segmentation,1.0,0.1330567486069024,0.022231988067122628,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,201,WI-F-357,0.3240150445232311,0.36436397909345863,topography (T),1.0,0.9948050281176771,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,202,WI-F-067,0.3234857297144251,0.367905184763358,topography (T),1.0,1.0039492840199387,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,203,WI-F-071,0.32337751754525307,0.36674325817940534,topography (T),1.0,0.9974405756268381,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,204,WI-F-240,0.3228723795845678,0.3647188353773668,topography (T),1.0,0.995382562424633,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,205,WI-F-193,0.3228235010332501,0.36584083377005383,topography (T),1.0,1.0001905324407614,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,206,WI-F-022,0.3228079532673848,0.3688019196649488,topography (T),1.0,1.0015327927020201,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,207,WI-F-304,0.32280244814586656,0.3670746847085433,topography (T),1.0,0.9978248712450535,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,208,WI-F-040,0.32242864595057297,0.3688121192405872,topography (T),1.0,1.0015546784306664,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,209,WI-F-056,0.322382301273268,0.36375905491840643,topography (T),1.0,0.9906974982745602,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,210,WI-F-329,0.3223011624439595,0.360122583148372,topography (T),1.0,0.9832550985452476,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,211,WI-F-351,0.3213403710256251,0.3610853490330017,topography (T),1.0,0.9868235803300845,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,212,WI-F-146,0.32121244273266847,0.01908342937400613,segmentation,1.0,0.05030271203946713,0.004740655600585075,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,213,WI-F-118,0.3211409413026097,0.018835237846011398,segmentation,1.0,0.05151342327946329,0.013158299724330079,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,214,WI-F-147,0.3207877456477431,0.01812788583466937,segmentation,1.0,0.050690103508865804,0.015869382998684095,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,215,WI-F-054,0.32073132656516634,0.34019560953017847,topography (T),1.0,0.9594539832754556,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,216,WI-F-037,0.32056232285769704,0.3677151001771397,topography (T),1.0,0.9992000725682991,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,217,WI-F-181,0.3201408580280481,0.02300496427559052,segmentation,1.0,0.05074319366785949,0.008440485207157226,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,218,WI-F-028,0.3201175082948788,0.3662248923916449,topography (T),1.0,0.9959993383182713,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,219,WI-F-362,0.3200448000944178,0.3666141928228036,topography (T),1.0,1.0078544256749837,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,220,WI-F-330,0.3198020836631644,0.36556576771144567,topography (T),1.0,0.9999540007909353,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,221,WI-F-234,0.31952475737951797,0.36855360598066267,topography (T),1.0,1.0009999373918816,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,222,WI-F-170,0.31915782553512667,0.11065204692206405,topography (T),1.0,1.0019166133208426,0.009264633517190722,afm_topography,reliable,0.2941124180562638,,unknown
+superconducting_wire,223,WI-F-247,0.31911387424459264,0.3327593007281664,topography (T),0.75,0.9234198939014445,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,224,WI-F-327,0.3189710713558718,0.36863783603752254,topography (T),1.0,1.0011806941801784,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,225,WI-F-015,0.3187137614829029,0.3678541031972775,topography (T),1.0,0.9994984999684444,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,226,WI-F-294,0.31857439411077465,0.35788547433390483,topography (T),1.0,0.9780401036663869,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,227,WI-F-328,0.3183928329384354,0.35776212067656643,topography (T),1.0,0.9777738448403113,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,228,WI-F-204,0.3182364573659974,0.36179999483627745,topography (T),1.0,0.9864802698548238,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,229,WI-F-363,0.3182008810586349,0.34019560953017847,topography (T),1.0,0.9493695452906298,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,230,WI-F-050,0.3179598133948585,0.35731597612949983,topography (T),1.0,0.9768106912137025,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,231,WI-F-349,0.3177831911141125,0.362245752956073,topography (T),1.0,0.9874402368132186,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,232,WI-F-064,0.317622858125555,0.3435256489108437,topography (T),1.0,0.9469208530953792,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,233,WI-F-034,0.31755879014355687,0.354589657189321,topography (T),1.0,0.9709198562780795,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,234,WI-F-284,0.3174790410562824,0.3599675663186085,topography (T),1.0,0.9837180590244382,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,235,WI-F-249,0.31747028635507785,0.36840344847632445,topography (T),1.0,1.0008111528057717,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,236,WI-F-151,0.3173245564128307,0.01691790868218535,segmentation,1.0,0.05162650397462008,0.008148252632555277,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,237,WI-F-187,0.3171812454828164,0.34019560953017847,topography (T),1.0,0.9447596725849148,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,238,WI-F-189,0.3170179875856486,0.34019560953017847,topography (T),1.0,0.9396678488944381,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,239,WI-F-094,0.31670087577064093,0.01670321925687393,segmentation,1.0,0.04969572399516643,0.01854559256395565,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,240,WI-F-254,0.3166595928939375,0.017716633659451263,segmentation,1.0,0.04989547469680617,0.008724770647299828,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,241,WI-F-065,0.3165731055367047,0.35405902633941966,topography (T),1.0,0.9697722719708078,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,242,WI-F-190,0.3165047530011566,0.34882050052836067,topography (T),1.0,0.9584247138359681,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,243,WI-F-025,0.31638421989955123,0.34609361779812176,topography (T),1.0,0.9525045031815934,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,244,WI-F-251,0.3161601491220424,0.3549919014059634,topography (T),1.0,0.9717895560385854,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,245,WI-F-217,0.3159607850547583,0.35041760117279985,topography (T),1.0,0.9618878542664423,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,246,WI-T-006,0.31552784289809366,0.3824045763167726,registration,,1.780574086303188,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,247,WI-F-264,0.315402516910333,0.35555651586327475,topography (T),1.0,0.9752002964295716,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,248,WI-F-275,0.3151203646696035,0.3515074245998071,topography (T),1.0,0.9642492289477497,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,249,WI-F-203,0.3150725402812631,0.01820072655718542,segmentation,1.0,0.0500049367887736,0.009471273796800555,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,250,WI-F-098,0.3148758701316713,0.014532760302286717,segmentation,1.0,0.0503896470229654,0.013788161063149356,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,251,WI-F-023,0.3146173900659552,0.34558293170639254,topography (T),1.0,0.9513947512681055,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,252,WI-F-088,0.3144714869985636,0.34880369725592164,topography (T),1.0,0.9583882611166303,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,253,WI-F-030,0.31432387461083156,0.34019560953017847,topography (T),1.0,0.9517836259244943,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,254,WI-F-149,0.31404759031028523,0.35204034792379224,topography (T),1.0,1.0036638344820408,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,255,WI-F-011,0.3139925523559455,0.35731814245661186,topography (T),1.0,0.9768153685333324,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,256,WI-F-184,0.3138584891260939,0.02548836443067464,segmentation,1.0,0.05045768721260264,0.008773680201751365,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,257,WI-F-045,0.3137849650352646,0.3665745511703231,topography (T),1.0,0.9967505792399358,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,258,WI-F-082,0.3133934652644601,0.3403265087901084,topography (T),1.0,0.9399532198999639,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,259,WI-F-046,0.31337094576360497,0.36050546570037567,topography (T),1.0,0.9863596342058337,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,260,WI-F-243,0.3124062407935186,0.35751855183041426,topography (T),1.0,0.9825296875670666,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,261,WI-F-089,0.3120931110059692,0.3389150130978811,topography (T),1.0,0.9368748919216577,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,262,WI-F-311,0.3120339758092959,0.34019560953017847,topography (T),1.0,0.9396678488944381,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,263,WI-F-035,0.31180316116119833,0.327154218793145,topography (T),1.0,0.9111251802344821,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,264,WI-F-180,0.31135303941148623,0.10901545733510325,segmentation,1.0,0.0619849559977729,0.007229396826483956,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,265,WI-F-303,0.3112933050371185,0.33001962026240284,topography (T),1.0,0.9174156386802248,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,266,WI-F-043,0.31084177129058305,0.3484536921329848,topography (T),1.0,0.9576288872838065,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,267,WI-F-052,0.3096164260205585,0.34019560953017847,topography (T),1.0,0.9422411220344599,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,268,WI-F-333,0.30942209088768563,0.3315665221629729,topography (T),1.0,0.9208070314760513,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,269,WI-F-250,0.3094138946924393,0.34019560953017847,topography (T),1.0,0.9396678488944381,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,270,WI-F-273,0.3093769304962173,0.31637875342920074,topography (T),1.0,0.8873696337603612,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,271,WI-F-135,0.30882644702633133,0.3289022313350233,topography (T),1.0,0.9149639233943427,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,272,WI-F-086,0.3076692246144942,0.2931437867837494,topography (T),1.0,0.8490189932027978,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,273,WI-F-219,0.30735546574243466,0.338242043431793,topography (T),1.0,0.9363963949438384,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,274,WI-F-039,0.30735527740053564,0.32247496840081347,topography (T),1.0,0.9008289433178173,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,275,WI-F-060,0.3070347005474314,0.32310081892078046,topography (T),1.0,0.9022077945721804,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,276,WI-F-178,0.3070112797247412,0.0245298424138677,segmentation,1.0,0.050583228343847944,0.0092474692684815,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,277,WI-F-048,0.30641923937679133,0.3194434601542988,topography (T),1.0,0.8941423979233482,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,278,WI-F-010,0.3063477743967836,0.2696527630510911,topography (T),0.75,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,279,WI-F-079,0.30524007165753236,0.30767187384048855,topography (T),1.0,0.8706475084528209,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,280,WI-F-168,0.3052400511149855,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,281,WI-F-057,0.3043879408280383,0.2696527630510911,topography (T),0.75,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,282,WI-F-200,0.3040317101557968,0.3084347977620139,topography (T),1.0,0.8697520211676211,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,283,WI-F-215,0.3039473167985871,0.3196414265962746,topography (T),1.0,0.8967707664634073,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,284,WI-F-332,0.303810062634072,0.31408850397797816,topography (T),1.0,0.882299725765182,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,285,WI-F-140,0.30359853147787835,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,286,WI-F-194,0.3032379526972547,0.3085626897500172,topography (T),1.0,0.8700363732708899,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,287,WI-F-288,0.3028721046561303,0.313863563827976,topography (T),1.0,0.8818013758561155,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,288,WI-F-287,0.30267184540437175,0.36774089926637854,topography (T),1.0,1.0053338477673182,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,289,WI-F-175,0.30220658191694166,0.175,segmentation,1.0,0.10721588205786045,0.007700054313326805,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,290,WI-F-238,0.3015579359421577,0.293475326801802,topography (T),1.0,0.8363229104462594,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,291,WI-F-076,0.30152342268275195,0.3126547219570994,topography (T),1.0,0.8791219764885798,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,292,WI-F-033,0.3015013045474035,0.3056789598469537,topography (T),1.0,0.8636189288585715,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,293,WI-F-337,0.3008035735549602,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,294,WI-F-211,0.30066531061250373,0.01617299754372436,segmentation,1.0,0.05086013779524304,0.017256164655210703,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,295,WI-F-368,0.300265141742154,0.29689054245572566,topography (T),1.0,0.8439846812369665,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,296,WI-F-186,0.2994324904511085,0.2696527630510911,topography (T),1.0,0.7853141926876515,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,297,WI-F-166,0.29875885943606945,0.34019560953017847,topography (T),1.0,0.9671022293381053,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,298,WI-F-325,0.2983516186808987,0.2696527630510911,topography (T),1.0,0.7836664319700234,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,299,WI-F-340,0.29834298268069137,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,300,WI-F-138,0.29780590341913526,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,301,WI-F-373,0.29779252085934677,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,302,WI-F-126,0.29766583956746595,0.3082569940486739,topography (T),1.0,0.8693566567922841,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,303,WI-F-295,0.2976497988519757,0.29453225713011255,topography (T),1.0,0.83869598743936,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,304,WI-F-130,0.2976166993413788,0.2851398642545794,topography (T),1.0,0.8175457363929741,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,305,WI-F-324,0.29711883213696627,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,306,WI-F-244,0.2968005109932474,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,307,WI-F-320,0.2967654717383152,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,308,WI-F-227,0.29652460037035805,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,309,WI-F-335,0.2964212373181555,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,310,WI-F-158,0.296416875292373,0.2855284689058899,topography (T),1.0,0.818423618871819,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,311,WI-F-001,0.2962218936303132,0.2696527630510911,topography (T),1.0,0.7825932427301497,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,312,WI-F-321,0.2962028421599997,0.27879802712157076,topography (T),1.0,0.8031840537031305,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,313,WI-F-229,0.29619621942345176,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,314,WI-F-314,0.2961093810659984,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,315,WI-F-277,0.29533753632196896,0.29224387984231315,topography (T),1.0,0.8335557945839537,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,316,WI-F-120,0.29526238716881226,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,317,WI-F-097,0.2951545906516544,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,318,WI-F-213,0.29507714196564455,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,319,WI-F-020,0.2950743331838391,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,320,WI-F-309,0.29505124654949827,0.28688493592189823,topography (T),1.0,0.8214860438618453,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,321,WI-F-132,0.2949697035193957,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,322,WI-F-029,0.29483223903823147,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,323,WI-F-041,0.29476818718807546,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,324,WI-F-286,0.2947028644852094,0.36891679901829666,topography (T),1.0,1.0833017296037848,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,325,WI-F-092,0.2946847118970889,0.07341933513163339,topography (T),1.0,0.7252791234589121,0.003347766175145062,afm_topography,reliable,0.2941124180562638,,unknown
+superconducting_wire,326,WI-F-119,0.29451548924823345,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,327,WI-F-197,0.2944825741665077,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,328,WI-F-221,0.29435243589039606,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,329,WI-F-319,0.2942719728457641,0.28353109104623264,topography (T),1.0,0.8139087958785431,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,330,WI-F-360,0.2942490623982825,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,331,WI-F-117,0.2941793991037549,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,332,WI-F-167,0.2941719322923149,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,333,WI-F-252,0.29416425167197924,0.2888020244110663,topography (T),1.0,0.8258090948210376,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,334,WI-F-068,0.2940877953071493,0.2696527630510911,topography (T),1.0,0.7914086633880025,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,335,WI-F-005,0.29377713824255464,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,336,WI-F-105,0.29375445332188055,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,337,WI-F-075,0.29372797307147186,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,338,WI-F-095,0.29356082388191174,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,339,WI-F-305,0.29348057811928535,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,340,WI-F-004,0.293445657701818,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,341,WI-F-085,0.29341707534997646,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,342,WI-F-354,0.293384106465426,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,343,WI-F-115,0.29333636099457344,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,344,WI-F-322,0.29328170623306343,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,345,WI-F-137,0.2932676100837181,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,346,WI-F-306,0.2932386513662056,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,347,WI-F-144,0.29323521428022564,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,348,WI-F-207,0.29319190717360755,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,349,WI-F-280,0.29308716348845343,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,350,WI-F-361,0.2930455725452443,0.2696527630510911,topography (T),1.0,0.7979654841424015,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,351,WI-F-355,0.2929972132252814,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,352,WI-F-259,0.29289310605150665,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,353,WI-F-069,0.2928819097787273,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,354,WI-F-058,0.2928391704902563,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,355,WI-F-208,0.29282744196591565,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,356,WI-F-191,0.2927855452186771,0.40633752749186824,material/composition (C),0.5,1.6628470633871568,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,357,WI-F-371,0.2927219725115519,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,358,WI-F-059,0.2927180285763104,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,359,WI-F-218,0.2926645527245658,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,360,WI-F-185,0.2926204530193627,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,361,WI-F-061,0.2926095555210352,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,362,WI-F-192,0.2926038804215272,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,363,WI-F-334,0.2925839962064456,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,364,WI-F-074,0.29254622269371333,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,365,WI-F-223,0.2925145542599089,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,366,WI-F-169,0.29247073965945536,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,367,WI-F-125,0.2924517462739196,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,368,WI-F-131,0.2924501459320687,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,369,WI-F-051,0.29244465518828283,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,370,WI-F-049,0.29241321644882406,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,371,WI-F-109,0.29234608502749126,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,372,WI-F-016,0.29233307534693215,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,373,WI-F-042,0.2923078334951177,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,374,WI-F-133,0.2922885446754268,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,375,WI-F-282,0.2921736823002529,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,376,WI-F-299,0.29217030601072186,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,377,WI-F-163,0.2921465623631983,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,378,WI-F-077,0.2920533921055018,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,379,WI-F-292,0.29203826024307894,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,380,WI-F-338,0.2920224217964322,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,381,WI-F-353,0.29200526726274,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,382,WI-F-315,0.29197039774000094,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,383,WI-F-099,0.29195711897246573,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,384,WI-F-013,0.29182615512433163,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,385,WI-F-053,0.29182203762540376,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,386,WI-F-044,0.29177600497271805,0.2696527630510911,topography (T),1.0,0.8016143626840007,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,387,WI-F-112,0.291767318281934,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,388,WI-F-210,0.29176045553727076,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,389,WI-F-027,0.29172286441830503,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,390,WI-F-301,0.2916981423044418,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,391,WI-F-139,0.29164854289842845,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,392,WI-F-263,0.29153570793863043,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,393,WI-F-136,0.29150547318016246,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,394,WI-F-090,0.29147398845758976,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,395,WO-Si-039,0.29144165103309594,0.35784090474213803,topography (T),,1.3062041554984585,,se,reference,0.0,,unknown
+superconducting_wire,396,WI-F-265,0.29141106838690634,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,397,WI-F-331,0.2913942283036798,0.2696527630510911,topography (T),1.0,0.7873649235123584,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,398,WI-F-018,0.29139095061435555,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,399,WI-F-073,0.29137373530432253,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,400,WI-F-188,0.2913451725353551,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,401,WI-F-100,0.2913188369299562,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,402,WI-F-323,0.29130636256064185,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,403,WI-F-143,0.29130360293036706,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,404,WI-F-313,0.2911957709408203,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,405,WI-F-072,0.29116235236553195,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,406,WI-F-017,0.29115417394953413,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,407,WI-F-302,0.2911038386965575,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,408,WI-F-055,0.2910655524685876,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,409,WI-F-134,0.29104698953808,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,410,WI-F-087,0.2910288354534959,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,411,WI-F-261,0.291017959230056,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,412,WI-F-047,0.2909912804236896,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,413,WI-F-108,0.2909719348363868,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,414,WI-F-372,0.2909270886082952,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,415,WI-F-154,0.2909097902091984,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,416,WI-F-096,0.290907270948112,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,417,WI-F-267,0.29085806973868,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,418,WI-F-103,0.2908375734791103,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,419,WI-F-199,0.290807592522573,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,420,WI-F-128,0.290744593393347,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,421,WI-F-272,0.2906994254872421,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,422,WI-F-080,0.2906962285022863,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,423,WI-F-070,0.2906849066258128,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,424,WI-F-224,0.29063920024084,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,425,WI-F-257,0.29061403439180583,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,426,WI-F-124,0.290607549544028,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,427,WI-F-278,0.2905566184615719,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,428,WI-F-014,0.2904629853917503,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,429,WI-F-308,0.2904207523555654,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,430,WI-F-316,0.29032008188779046,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,431,WI-F-341,0.29025246647333225,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,432,WI-F-081,0.2902306114536984,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,433,WI-F-268,0.290191077090486,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,434,WI-F-279,0.29009133972438406,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,435,WI-F-339,0.2900802346272136,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,436,WI-F-297,0.2900542327287847,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,437,WI-F-106,0.29002015799908365,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,438,WI-F-300,0.2900011607498902,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,439,WI-F-024,0.28998745082747734,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,440,WI-F-239,0.28995406960190456,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,441,WI-F-078,0.28992760831228176,0.2696527630510911,topography (T),1.0,0.7874774575613278,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,442,WI-F-084,0.28991106502018343,0.2696527630510911,topography (T),1.0,0.7865976161044365,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,443,WI-F-348,0.2898864562050644,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,444,WI-F-317,0.28982626894469055,0.2696527630510911,topography (T),1.0,0.7829245837377501,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,445,WO-Al-131,0.2898187208849179,0.3683465787666299,topography (T),,1.090229379257101,,se,reference,0.0,,unknown
+superconducting_wire,446,WI-F-318,0.28974308751388755,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,447,WI-F-290,0.28973604403891406,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,448,WI-F-220,0.28970254531795137,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,449,WI-F-101,0.2896622653996066,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,450,WI-F-298,0.2896431448899483,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,451,WI-F-195,0.2895737149153408,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,452,WI-F-271,0.2895432252510255,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,453,WI-F-345,0.28954116363286253,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,454,WI-F-359,0.28946101876232855,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,455,WI-F-236,0.289459312890934,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,456,WI-F-026,0.2894100611395869,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,457,WI-F-122,0.28938999472085736,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,458,WI-F-326,0.2893476495034115,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,459,WI-F-164,0.28930277130173326,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,460,WI-F-266,0.2893008072192373,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,461,WI-F-129,0.289268379065295,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,462,WI-F-291,0.2891853267135008,0.272867353038183,topography (T),1.0,0.7899201242097865,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,463,WI-F-225,0.2891578457136676,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,464,WI-F-222,0.289157421273684,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,465,WI-F-083,0.28901267250603646,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,466,WI-F-038,0.2890028673842899,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,467,WI-F-157,0.2889968702164134,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,468,WI-F-296,0.28893470109076097,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,469,WI-F-142,0.28890506515066605,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,470,WI-F-350,0.28888762359195963,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,471,WI-F-344,0.2888324840494778,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,472,WO-Al-002,0.28878525224656354,0.3656574237937762,topography (T),,1.2409809305307857,,se,reference,0.0,,unknown
+superconducting_wire,473,WI-F-162,0.2887528519328771,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,474,WI-F-036,0.2887408190003773,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,475,WI-F-258,0.2887042173584562,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,476,WI-F-293,0.288681512505426,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,477,WI-F-123,0.28862012277300175,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,478,WI-F-281,0.28858134603443814,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,479,WI-F-155,0.2885811506422023,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,480,WI-F-156,0.2885655470842918,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,481,WI-F-270,0.28855913466891425,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,482,WI-F-255,0.28843814265202655,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,483,WI-F-066,0.2884339096085243,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,484,WI-F-352,0.28834506063856075,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,485,WI-F-262,0.2882982160823566,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,486,WI-F-102,0.2882802886834606,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,487,WI-F-196,0.28826477584250126,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,488,WI-F-312,0.2882568679260812,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,489,WI-F-248,0.2882516567021726,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,490,WI-F-370,0.2882384722663798,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,491,WI-F-202,0.28813980794642247,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,492,WI-F-161,0.28812397018835856,0.2696527630510911,topography (T),1.0,0.7825671478698799,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,493,WI-F-111,0.2881088698885146,0.027060366306232733,segmentation,1.0,0.051724513747054356,0.01078592177815244,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,494,WO-Al-013,0.28795135282773987,0.3683007277098984,topography (T),,1.072595638066007,,se,reference,0.0,,unknown
+superconducting_wire,495,WI-F-256,0.2879166755736036,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,496,WI-F-116,0.28788030376084683,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,497,WI-F-121,0.28786221636278925,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,498,WI-F-285,0.2878601773373767,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,499,WI-F-289,0.2877954612969216,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,500,WI-F-145,0.2877716910820578,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,501,WI-F-336,0.28769822338563267,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,502,WI-F-141,0.287694959464696,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,503,WI-F-310,0.28768769157761565,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,504,WI-F-152,0.28763997404668107,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,505,WI-F-253,0.28759675419941066,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,506,WI-F-356,0.2875015687776431,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,507,WI-F-246,0.28748652062396024,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,508,WI-F-201,0.28744846284553954,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,509,WI-F-358,0.2874153079477823,0.2696527630510911,topography (T),1.0,0.7943699703542009,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,510,WI-F-165,0.287373286992341,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,511,WI-F-343,0.2872144212051049,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,512,WI-F-104,0.28716736068065274,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,513,WI-F-127,0.2870303592084516,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,514,WI-F-110,0.286886095655687,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,515,WI-F-342,0.286850849436986,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,516,WI-F-159,0.28630561475001837,0.3407061811934885,material/composition (C),0.5,1.5183599510481325,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,517,WI-F-274,0.2860421734223825,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,518,WI-F-209,0.285664345198806,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,519,WI-F-241,0.2854964676058901,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,520,WI-F-113,0.2853547137712034,0.04046225175075983,topography (T),1.0,0.45343772215297196,0.0049190048459099075,afm_topography,reliable,0.2941124180562638,,unknown
+superconducting_wire,521,WI-F-276,0.285290814768382,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,522,WI-F-198,0.28507815440703493,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,523,WO-Al-130,0.2849902222521927,0.3487305209249678,topography (T),,1.0919590052908568,,se,reference,0.0,,unknown
+superconducting_wire,524,WI-F-242,0.284449911039994,0.2696527630510911,topography (T),1.0,0.782354304715969,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,525,WO-Al-015,0.28230953200857256,0.3496489931756468,topography (T),,1.0984920627986317,,se,reference,0.0,,unknown
+superconducting_wire,526,WO-Si-009,0.2801485046244653,0.34019560953017847,topography (T),,1.0988825325881815,,se,reference,0.0,,unknown
+superconducting_wire,527,WI-F-367,0.2788692414315221,0.34019560953017847,topography (T),0.75,1.585874478048592,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,528,WO-Si-019,0.27734727441285245,0.3598300061045987,topography (T),,1.169653861928806,,se,reference,0.0,,unknown
+superconducting_wire,529,WO-Al-111,0.2770814454653653,0.34019560953017847,topography (T),,0.977359590320519,,se,reference,0.0,,unknown
+superconducting_wire,530,WI-F-177,0.27667462286490385,0.011221082043808677,segmentation,1.0,0.05015943033066857,0.015600252169607507,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,531,WO-Al-068,0.27445848396137074,0.3534201996531283,topography (T),,1.0099521563336824,,se,reference,0.0,,unknown
+superconducting_wire,532,WI-F-172,0.27393122412632254,0.013354914998484837,segmentation,1.0,0.05154848388514346,0.007297298310418129,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,533,WI-F-107,0.27367962989080014,0.007823091003614991,segmentation,1.0,0.09608883492063375,0.004994694452668878,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,534,WO-Al-028,0.27327430327650276,0.34019560953017847,topography (T),,1.0227091828650816,,se,reference,0.0,,unknown
+superconducting_wire,535,WO-Si-017,0.27292528151441997,0.36335129568383073,topography (T),,1.1146398895168326,,se,reference,0.0,,unknown
+superconducting_wire,536,WO-Al-134,0.2720922294315179,0.3585212475716002,topography (T),,1.0391194783527835,,se,reference,0.0,,unknown
+superconducting_wire,537,WO-Al-019,0.2720460678820565,0.36065180278054443,topography (T),,1.125047493683237,,se,reference,0.0,,unknown
+superconducting_wire,538,WO-Al-119,0.27022002445432347,0.36884161810628613,topography (T),,1.0592430046000008,,se,reference,0.0,,unknown
+superconducting_wire,539,WO-Si-005,0.2696544542705632,0.367628416144665,topography (T),,1.0831625629980917,,se,reference,0.0,,unknown
+superconducting_wire,540,WO-O-024,0.26830884570580177,0.34019560953017847,topography (T),,1.3595453385730014,,se,reference,0.0,,unknown
+superconducting_wire,541,WO-Al-043,0.26798526723301397,0.34019560953017847,topography (T),,1.0278799683251205,,se,reference,0.0,,unknown
+superconducting_wire,542,WO-Al-050,0.26744685913066446,0.3656325390573948,topography (T),,1.0228480412867054,,se,reference,0.0,,unknown
+superconducting_wire,543,WO-Al-077,0.2668503858029054,0.36808599745293913,topography (T),,1.0853270525391199,,se,reference,0.0,,unknown
+superconducting_wire,544,WO-Al-003,0.2663721574239342,0.3686117676831927,topography (T),,1.0502481322339678,,se,reference,0.0,,unknown
+superconducting_wire,545,WO-Si-035,0.2656435531321082,0.3636564643772888,topography (T),,1.1369456094192185,,se,reference,0.0,,unknown
+superconducting_wire,546,WI-F-232,0.2643782374134968,0.36655415279278414,topography (T),0.5,1.2134775311558121,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,547,WO-Si-010,0.2631645058040951,0.36014146348170195,topography (T),,1.0695266245166444,,se,reference,0.0,,unknown
+superconducting_wire,548,WI-F-233,0.2621521690859351,0.36405858518680667,topography (T),0.75,1.186479790991621,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,549,WI-F-021,0.26201875578157086,0.34550423086742166,topography (T),0.75,1.1048532775189202,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,550,WO-Si-029,0.2616608501807731,0.34019560953017847,topography (T),,1.03215341275428,,se,reference,0.0,,unknown
+superconducting_wire,551,WO-Al-124,0.26109595909729555,0.3672327209095383,topography (T),,1.0530045405366395,,se,reference,0.0,,unknown
+superconducting_wire,552,WO-O-021,0.2593372271468703,0.34800834607354614,topography (T),,1.0446278495877488,,se,reference,0.0,,unknown
+superconducting_wire,553,WO-Al-001,0.25826931626115623,0.3527021315540937,topography (T),,0.9924929629428159,,se,reference,0.0,,unknown
+superconducting_wire,554,WI-F-093,0.2579490142881177,0.033689572548073136,segmentation,1.0,0.05214399209252205,0.04263329199030442,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,555,WO-Al-115,0.25733674894780356,0.34477172225077957,topography (T),,1.013807788077521,,se,reference,0.0,,unknown
+superconducting_wire,556,WI-F-182,0.2558700245055375,0.011674155470010703,segmentation,1.0,0.10496741666517513,0.0051123569998902845,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,557,WO-Si-014,0.2541915363504203,0.28340978120401283,topography (T),,0.9695108941655317,,se,reference,0.0,,unknown
+superconducting_wire,558,WO-Al-109,0.25411122829101057,0.36514605340423567,topography (T),,1.0331858966366005,,se,reference,0.0,,unknown
+superconducting_wire,559,WI-F-174,0.2525478280046381,0.008304728325837021,segmentation,1.0,0.04989098505836829,0.014332711655920406,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,560,WO-Al-052,0.25226669114366257,0.3681393717162821,topography (T),,1.0267184830836158,,se,reference,0.0,,unknown
+superconducting_wire,561,WO-Si-026,0.252014473793872,0.3609455924893945,topography (T),,1.014870741094747,,se,reference,0.0,,unknown
+superconducting_wire,562,WO-Al-108,0.2519203004404439,0.34019560953017847,topography (T),,0.9796650406194898,,se,reference,0.0,,unknown
+superconducting_wire,563,WO-Al-102,0.2514819269826746,0.3448190401990877,topography (T),,0.9700483622335914,,se,reference,0.0,,unknown
+superconducting_wire,564,WO-Al-057,0.2510926652339312,0.34028783214276626,topography (T),,0.9797910996802657,,se,reference,0.0,,unknown
+superconducting_wire,565,WO-Al-031,0.2501762711011789,0.34019560953017847,topography (T),,1.007749876538475,,se,reference,0.0,,unknown
+superconducting_wire,566,WO-Al-018,0.2495729302545355,0.3687706155599204,topography (T),,1.0369139533810472,,se,reference,0.0,,unknown
+superconducting_wire,567,WO-Al-067,0.24913067932375044,0.3549968330102815,topography (T),,1.0106733765464766,,se,reference,0.0,,unknown
+superconducting_wire,568,WO-Al-054,0.24877391916761116,0.3639439273700129,topography (T),,1.0069977215926202,,se,reference,0.0,,unknown
+superconducting_wire,569,WI-F-179,0.24753495719873098,0.012675144382849338,segmentation,1.0,0.05107612965419369,0.028806467664568326,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,570,WO-Si-030,0.24751722747725527,0.3459937548666864,topography (T),,0.9972678083799724,,se,reference,0.0,,unknown
+superconducting_wire,571,WI-F-173,0.24631882550750483,0.02818720274432942,segmentation,1.0,0.05115892782691491,0.01802313506837284,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,572,WI-F-283,0.24543332596218437,0.02094829079746263,segmentation,1.0,0.04969572399516643,0.031998912917907366,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,573,WO-Al-009,0.24467908490871115,0.3500857268978341,topography (T),,0.9985910239648589,,se,reference,0.0,,unknown
+superconducting_wire,574,WI-F-230,0.24328721369740694,0.020305637096303796,segmentation,1.0,0.04969572399516643,0.02997081846902002,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,575,WI-F-212,0.24202955401095516,0.016158786342588577,segmentation,1.0,0.05111436568545869,0.02395994085009617,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,576,WO-Al-039,0.24134169741595707,0.3579802373733395,topography (T),,1.004075040827385,,se,reference,0.0,,unknown
+superconducting_wire,577,WO-Al-017,0.24116377807103825,0.35880172592437054,topography (T),,0.9993209129170287,,se,reference,0.0,,unknown
+superconducting_wire,578,WO-Al-072,0.2405349935318239,0.33333900745155964,topography (T),,0.9814959246875536,,se,reference,0.0,,unknown
+superconducting_wire,579,WI-F-364,0.23991781264153128,0.36449522081390595,topography (T),1.0,1.03203069096603,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,580,WI-F-176,0.2389616948900024,0.010595947357743832,segmentation,1.0,0.05048610137953431,0.04016795822760341,afm_topography,reliable,0.2941124180562638,,unknown (SEM dwell time not recorded)
+superconducting_wire,581,WI-F-148,0.23750820115926194,0.34019560953017847,topography (T),1.0,1.355341846954544,,eds_Cu,reliable (shared EDS acquisition; transform from Nb map),0.23944438477609406,,unknown
+superconducting_wire,582,WO-O-006,0.23628845531135667,0.35389693784019416,topography (T),,0.9836752448523889,,se,reference,0.0,,unknown
+superconducting_wire,583,WO-Al-092,0.2358480802230197,0.3683760758964021,topography (T),,1.0160097661212095,,se,reference,0.0,,unknown
+superconducting_wire,584,WO-Al-004,0.23110938990907776,0.34019560953017847,topography (T),,0.9637875221362326,,se,reference,0.0,,unknown
+superconducting_wire,585,WO-Al-075,0.2296200400330348,0.2892491773376543,topography (T),,0.8668700793528341,,se,reference,0.0,,unknown
+superconducting_wire,586,WO-Al-021,0.2193113773399094,0.34019560953017847,topography (T),,0.9531216774229618,,se,reference,0.0,,unknown
+superconducting_wire,587,WO-Al-083,0.21280671522958788,0.27498466078293027,topography (T),,0.8171976799521959,,se,reference,0.0,,unknown

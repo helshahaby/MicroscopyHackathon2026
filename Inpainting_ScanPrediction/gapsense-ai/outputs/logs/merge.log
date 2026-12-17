@@ -1,0 +1,16 @@
+[warn] temporal: 490 cases vs 2135 (temporal models only have frames with a predecessor)
+[warn] temporal_m0: 490 cases vs 2135 (temporal models only have frames with a predecessor)
+                  PSNR    SSIM  Pearson           MSE  gradient_Pearson  spectrum_error  distribution_distance  coverage_90  miscalibration  uncertainty_vs_error_Pearson  grad_mag_ratio  hf_roughness_ratio
+method                                                                                                                                                                                                       
+temporal       39.1167  0.9822   0.9838  8.400777e+05            0.8264          0.1773                 0.0013       0.9533          0.1529                        0.6678          0.8388              0.6264
+temporal_m0    38.7584  0.9810   0.9825  9.100849e+05            0.8184          0.1839                 0.0014       0.9517          0.1531                        0.6565          0.8479              0.6156
+ensemble       33.0840  0.9514   0.9614  4.114785e+06            0.7223          0.2075                 0.0053       0.9127          0.1255                        0.6227          0.7903              0.4309
+ensemble_raw   33.0840  0.9514   0.9614  4.114785e+06            0.7223          0.2075                 0.0053       0.9600          0.1636                        0.6227          0.7903              0.4309
+unet           33.0087  0.9505   0.9603  4.359061e+06            0.7189          0.1966                 0.0053       0.9168          0.1245                        0.6120          0.8028              0.4758
+unet_pngonly   32.9228  0.9503   0.9603  4.426359e+06            0.7161          0.1875                 0.0055       0.9018          0.1248                        0.6148          0.7990              0.4684
+unet_nograd    32.7974  0.9475   0.9585  4.631931e+06            0.7160          0.2073                 0.0057       0.9161          0.1275                        0.6015          0.8164              0.4471
+linear         32.6261  0.9443   0.9559  4.691115e+06            0.7227          0.1550                 0.0055          NaN             NaN                           NaN          0.8766              0.6104
+laplace        32.4531  0.9429   0.9573  4.817466e+06            0.7034          0.2130                 0.0077          NaN             NaN                           NaN          0.7732              0.3362
+navier_stokes  31.6476  0.9356   0.9472  5.780847e+06            0.6525          0.1489                 0.0052          NaN             NaN                           NaN          0.8927              0.6090
+telea          31.2192  0.9348   0.9450  6.035298e+06            0.6396          0.1550                 0.0053          NaN             NaN                           NaN          0.8651              0.5296
+nearest        30.1356  0.9253   0.9380  6.799001e+06            0.6117          0.1103                 0.0045          NaN             NaN                           NaN          1.0322              1.1934

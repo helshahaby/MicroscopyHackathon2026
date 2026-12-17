@@ -1,0 +1,4992 @@
+{
+ "framework": "Measurable information-gain framework: leakage-controlled retrospective validation and calibration.\n\nScientific targets\n------------------\nT  \"surface geometry\": the height difference Δh of a feature relative to its surround (µm), revealed by AFM.\nC  \"composition\"     : the Cu Lα line-fraction difference of a feature (brass only), revealed by EDS.\n\nPredicted information gain (defined before the hidden modality is revealed)\n---------------------------------------------------------------------------\nFor a Gaussian predictive distribution Δ ~ N(μ_pred, σ_pred²) and a measurement with noise σ_meas, the expected\ninformation gained about Δ by measuring it is the mutual information\n        G_pred = ½·log2(1 + σ_pred² / σ_meas²)            [bits]\nσ_pred comes from a heteroscedastic predictive model fitted on *training* features only (nested inner CV residuals);\nσ_meas is the median measurement uncertainty of the *training* features (an instrument prior).\n\nRealised information (after reveal)\n-----------------------------------\ne = Δ_measured − μ_pred;  per feature  G_real = ½·log2(1 + e² / σ_meas²).\nFor a calibrated model E[e²] = σ_pred², so per bin the empirical gain ½·log2(1 + mean(e²)/σ_meas²) should equal the\nmean predicted gain.  Calibration is assessed by (i) binned predicted-vs-empirical gain with bootstrap CIs and mean\nabsolute calibration error (MACE, bits), (ii) predictive-interval coverage of z = e / √(σ_pred² + σ_i²) at 68/95 %.\nRanking is assessed by Spearman/Pearson of G_pred vs G_real with bootstrap CIs and top-quintile capture.\n\nLeakage controls\n----------------\n* Features were detected from non-hidden modalities (BSD/SE/EDS for AFM experiments); features derived from the\n  hidden modality are excluded (e.g. EDS phase features when EDS is hidden).\n* Predictors never include the hidden modality.  The BSD-height-estimate channel is calibrated against AFM; because\n  the regression re-scales it on training folds its magnitude cancels, but the κx/κy ratio was set from all AFM data —\n  a *strict* variant excluding it is always reported as well.\n* Spatial cross-validation: contiguous strips in x; training features within ``BUFFER_UM`` of a test strip are dropped.\n* σ_meas, model coefficients and the variance model are fitted on training folds only.\n\nStatistical support gate: calibration is only called \"evaluable\" with ≥ 30 held-out predictions from ≥ 3 independent\nspatial folds; otherwise the result is reported as *not statistically supported*.\n",
+ "experiments": [
+  {
+   "material": "brass",
+   "field": "main",
+   "target": "surface geometry Δh (µm)",
+   "hidden_modality": "AFM",
+   "predictor_set": "full",
+   "n_heldout": 97,
+   "n_folds_used": 5,
+   "k": 5,
+   "buffer_um": 1.0,
+   "predictors": [
+    "se",
+    "bsd_sum",
+    "bsd_composition",
+    "bsd_height_estimate",
+    "log_area"
+   ],
+   "excluded": {
+    "target_unavailable": 50,
+    "predictor_missing": 0,
+    "derived_from_hidden_modality": 0,
+    "below_resolution": 0
+   },
+   "ranking": {
+    "spearman": 0.24134756995581735,
+    "spearman_ci95": [
+     0.04735103579957958,
+     0.42455705058877186
+    ],
+    "pearson": 0.37306245564789775,
+    "pearson_ci95": [
+     0.006422800799915068,
+     0.6080908269623082
+    ],
+    "top_quintile_mean_realised_bits": 0.8155541798340492,
+    "overall_mean_realised_bits": 0.7216343037519285,
+    "top_quintile_capture_ratio": 1.1301488518406229
+   },
+   "calibration": {
+    "bins": [
+     {
+      "n": 20,
+      "mean_predicted_bits": 0.8690141817337314,
+      "empirical_bits": 0.5515184407067578,
+      "empirical_ci95": [
+       0.2223773958660359,
+       0.8907114044959875
+      ],
+      "mean_predicted_sigma": 0.006086433187758193,
+      "rms_error": 0.004480272588201651
+     },
+     {
+      "n": 19,
+      "mean_predicted_bits": 1.0472859993624786,
+      "empirical_bits": 1.7989522109547018,
+      "empirical_ci95": [
+       0.7134076013170579,
+       2.343708000170443
+      ],
+      "mean_predicted_sigma": 0.006950380442000703,
+      "rms_error": 0.012727917603762191
+     },
+     {
+      "n": 19,
+      "mean_predicted_bits": 1.2005438249604794,
+      "empirical_bits": 1.2490960342134176,
+      "empirical_ci95": [
+       0.6513517983186256,
+       1.671568517112306
+      ],
+      "mean_predicted_sigma": 0.007710171730311209,
+      "rms_error": 0.008234790581666544
+     },
+     {
+      "n": 19,
+      "mean_predicted_bits": 1.413484865863006,
+      "empirical_bits": 1.1276696287843262,
+      "empirical_ci95": [
+       0.7447793970276088,
+       1.4238710636917529
+      ],
+      "mean_predicted_sigma": 0.008466029120538399,
+      "rms_error": 0.00662968316724988
+     },
+     {
+      "n": 20,
+      "mean_predicted_bits": 1.685716041378934,
+      "empirical_bits": 1.6121356484917275,
+      "empirical_ci95": [
+       0.6567758523486855,
+       2.225793382612409
+      ],
+      "mean_predicted_sigma": 0.016720805215119157,
+      "rms_error": 0.010001982852772989
+     }
+    ],
+    "MACE_bits": 0.29336249668903697,
+    "coverage_68": 0.8350515463917526,
+    "coverage_95": 0.979381443298969,
+    "expected_coverage": [
+     0.683,
+     0.954
+    ],
+    "variance_ratio_mean_e2_over_mean_sigma2": 0.23818601543747905,
+    "prediction_interval_note": "95 % interval for Δ = μ_pred ± 1.96·√(σ_pred² + σ_meas²)"
+   },
+   "predictive_skill": {
+    "rmse_model": 0.008853779514863692,
+    "rmse_predict_zero": 0.016346968799119357,
+    "r2_vs_zero": 0.7066521309574846
+   },
+   "status": "evaluable",
+   "calibration_verdict": "miscalibrated (see coverage/MACE)",
+   "per_feature": [
+    {
+     "feature_id": "BR-D-021",
+     "field": "main",
+     "predicted_bits": 0.85712864167859,
+     "realised_bits": 1.7506665900293557,
+     "mu_pred": -0.0014941291664528713,
+     "sigma_pred": 0.0063155387466170484,
+     "measured": -0.014929478154432924,
+     "measured_sigma": 0.009218696215279284,
+     "z": -1.2023176388331036
+    },
+    {
+     "feature_id": "BR-D-022",
+     "field": "main",
+     "predicted_bits": 5.486553866939326,
+     "realised_bits": 3.36338879879764,
+     "mu_pred": -0.1688335362698574,
+     "sigma_pred": 0.1618187575557239,
+     "measured": -0.13185577452984934,
+     "measured_sigma": 0.007956473753106869,
+     "z": 0.22823771827720268
+    },
+    {
+     "feature_id": "BR-D-024",
+     "field": "main",
+     "predicted_bits": 1.4043124025402811,
+     "realised_bits": 0.8700334410043113,
+     "mu_pred": 0.0010030774090338578,
+     "sigma_pred": 0.008363029727733328,
+     "measured": -0.004217517174078181,
+     "measured_sigma": 0.0030482318088217095,
+     "z": -0.5865022798074833
+    },
+    {
+     "feature_id": "BR-D-026",
+     "field": "main",
+     "predicted_bits": 0.8599885035119463,
+     "realised_bits": 0.010310469253924193,
+     "mu_pred": -0.0017428639626503178,
+     "sigma_pred": 0.0063335559734692655,
+     "measured": -0.0012411662873465755,
+     "measured_sigma": 0.005219770665846862,
+     "z": 0.0611281499852623
+    },
+    {
+     "feature_id": "BR-D-027",
+     "field": "main",
+     "predicted_bits": 1.4604577820341025,
+     "realised_bits": 1.9051233297962078,
+     "mu_pred": 0.0003437825536117692,
+     "sigma_pred": 0.008876681053117634,
+     "measured": 0.01284062772668301,
+     "measured_sigma": 0.01386472183599084,
+     "z": 0.7590928994323273
+    },
+    {
+     "feature_id": "BR-D-029",
+     "field": "main",
+     "predicted_bits": 1.4781068930768935,
+     "realised_bits": 0.6862679961910403,
+     "mu_pred": -0.007951028433721764,
+     "sigma_pred": 0.009002445813376345,
+     "measured": -0.0035863067982707456,
+     "measured_sigma": 0.009698660376098239,
+     "z": 0.3298401378276768
+    },
+    {
+     "feature_id": "BR-D-030",
+     "field": "main",
+     "predicted_bits": 1.1355255233803472,
+     "realised_bits": 0.01366736299294355,
+     "mu_pred": -0.0007324302581066975,
+     "sigma_pred": 0.007470534585868738,
+     "measured": -0.0012605924631926974,
+     "measured_sigma": 0.008164211148001766,
+     "z": -0.04772703599007082
+    },
+    {
+     "feature_id": "BR-D-031",
+     "field": "main",
+     "predicted_bits": 1.4042856946783706,
+     "realised_bits": 0.13997647089500292,
+     "mu_pred": 0.0002961467230814239,
+     "sigma_pred": 0.008362849131793072,
+     "measured": 0.0018753187140334235,
+     "measured_sigma": 0.0034797335039779757,
+     "z": 0.1743417012966629
+    },
+    {
+     "feature_id": "BR-D-032",
+     "field": "main",
+     "predicted_bits": 1.1428601741857503,
+     "realised_bits": 0.6363143448169639,
+     "mu_pred": -0.0067749894017508795,
+     "sigma_pred": 0.007518529846284732,
+     "measured": -0.011319326896023635,
+     "measured_sigma": 0.005615590498709524,
+     "z": -0.4842542883204652
+    },
+    {
+     "feature_id": "BR-D-033",
+     "field": "main",
+     "predicted_bits": 0.9900122765872563,
+     "realised_bits": 1.232054308435662,
+     "mu_pred": -0.0031735584496096403,
+     "sigma_pred": 0.006195296916369452,
+     "measured": -0.010846925402026086,
+     "measured_sigma": 0.004464797209624282,
+     "z": -1.0048278517132296
+    },
+    {
+     "feature_id": "BR-D-035",
+     "field": "main",
+     "predicted_bits": 1.4045898664330208,
+     "realised_bits": 0.9303204779168474,
+     "mu_pred": 0.003248065792307934,
+     "sigma_pred": 0.008364906076203606,
+     "measured": -0.002287759591067362,
+     "measured_sigma": 0.003459020945920129,
+     "z": -0.6115665628423792
+    },
+    {
+     "feature_id": "BR-D-038",
+     "field": "main",
+     "predicted_bits": 1.1354421744345644,
+     "realised_bits": 0.1642508900579546,
+     "mu_pred": 0.00015360929495070912,
+     "sigma_pred": 0.007469990217623146,
+     "measured": -0.0017775120068998437,
+     "measured_sigma": 0.00418139712055545,
+     "z": -0.22558098836069812
+    },
+    {
+     "feature_id": "BR-D-039",
+     "field": "main",
+     "predicted_bits": 1.520024394441855,
+     "realised_bits": 0.2029986701083871,
+     "mu_pred": -0.014812879488072639,
+     "sigma_pred": 0.009306462197849603,
+     "measured": -0.012839072167810803,
+     "measured_sigma": 0.001607716677364596,
+     "z": 0.20899433820850086
+    },
+    {
+     "feature_id": "BR-D-040",
+     "field": "main",
+     "predicted_bits": 1.4056520668725692,
+     "realised_bits": 0.34570712357649097,
+     "mu_pred": 0.006864384820553912,
+     "sigma_pred": 0.008372091983370722,
+     "measured": 0.004188575292718037,
+     "measured_sigma": 0.0046918962682825985,
+     "z": -0.2788121346313544
+    },
+    {
+     "feature_id": "BR-D-041",
+     "field": "main",
+     "predicted_bits": 0.8470921150974704,
+     "realised_bits": 0.7614011590673567,
+     "mu_pred": 2.5424278157058116e-05,
+     "sigma_pred": 0.005398207350888451,
+     "measured": -0.004915917810972098,
+     "measured_sigma": 0.006562450594674147,
+     "z": -0.5815098472787925
+    },
+    {
+     "feature_id": "BR-D-042",
+     "field": "main",
+     "predicted_bits": 1.4671914387179155,
+     "realised_bits": 0.02356340209375591,
+     "mu_pred": -0.004900100094475231,
+     "sigma_pred": 0.008924509823515442,
+     "measured": -0.0055310037502042005,
+     "measured_sigma": 0.0026179980300443423,
+     "z": -0.06783487183647002
+    },
+    {
+     "feature_id": "BR-D-043",
+     "field": "main",
+     "predicted_bits": 0.857037292401832,
+     "realised_bits": 0.36107552288121214,
+     "mu_pred": 0.0007991786842833396,
+     "sigma_pred": 0.00545216587598686,
+     "measured": 0.0037089304368754517,
+     "measured_sigma": 0.008127033943325267,
+     "z": 0.2973242461377815
+    },
+    {
+     "feature_id": "BR-D-044",
+     "field": "main",
+     "predicted_bits": 1.138263549122601,
+     "realised_bits": 1.0380452449975934,
+     "mu_pred": 0.004173358016268506,
+     "sigma_pred": 0.007488430096474687,
+     "measured": 0.011022519429109576,
+     "measured_sigma": 0.010870983759192042,
+     "z": 0.5188537202917777
+    },
+    {
+     "feature_id": "BR-D-046",
+     "field": "main",
+     "predicted_bits": 1.4679393720207494,
+     "realised_bits": 1.8940246633278615,
+     "mu_pred": -0.005165136472409659,
+     "sigma_pred": 0.00892983405469879,
+     "measured": -0.01755883056629888,
+     "measured_sigma": 0.005244845634555482,
+     "z": -1.1967444709857387
+    },
+    {
+     "feature_id": "BR-D-048",
+     "field": "main",
+     "predicted_bits": 1.1355007871325964,
+     "realised_bits": 1.6053133499990162,
+     "mu_pred": 0.0006198726844369234,
+     "sigma_pred": 0.00747037302617874,
+     "measured": 0.011593793235714578,
+     "measured_sigma": 0.0031501205343057066,
+     "z": 1.353570495209726
+    },
+    {
+     "feature_id": "BR-D-049",
+     "field": "main",
+     "predicted_bits": 1.4644849168335592,
+     "realised_bits": 0.023479364808255146,
+     "mu_pred": -0.0037921907145517437,
+     "sigma_pred": 0.00890526278089854,
+     "measured": -0.004421949885961468,
+     "measured_sigma": 0.007620615699473155,
+     "z": -0.05372998437161401
+    },
+    {
+     "feature_id": "BR-D-050",
+     "field": "main",
+     "predicted_bits": 1.13581024335021,
+     "realised_bits": 0.3592435590692877,
+     "mu_pred": 0.001512886240042735,
+     "sigma_pred": 0.007472394322847271,
+     "measured": -0.0015552174313872846,
+     "measured_sigma": 0.0030647920446817867,
+     "z": -0.37988100838801403
+    },
+    {
+     "feature_id": "BR-D-051",
+     "field": "main",
+     "predicted_bits": 1.4065910865527318,
+     "realised_bits": 2.1577918592700973,
+     "mu_pred": -0.008915917616633823,
+     "sigma_pred": 0.00837844823360893,
+     "measured": 0.005924172568850854,
+     "measured_sigma": 0.005920148740581755,
+     "z": 1.4465471493150357
+    },
+    {
+     "feature_id": "BR-D-053",
+     "field": "main",
+     "predicted_bits": 1.4043939529462894,
+     "realised_bits": 0.5089684721482818,
+     "mu_pred": -0.0019521337396302605,
+     "sigma_pred": 0.008363581180817998,
+     "measured": -0.005407001613116746,
+     "measured_sigma": 0.0029309212694655635,
+     "z": -0.3898401595748361
+    },
+    {
+     "feature_id": "BR-D-054",
+     "field": "main",
+     "predicted_bits": 1.135460715833627,
+     "realised_bits": 0.24096972181495935,
+     "mu_pred": -0.0003710507160512755,
+     "sigma_pred": 0.00747011131311306,
+     "measured": -0.0027761006148656724,
+     "measured_sigma": 0.0045066034943681025,
+     "z": -0.27567502056185983
+    },
+    {
+     "feature_id": "BR-D-055",
+     "field": "main",
+     "predicted_bits": 1.1415162790847269,
+     "realised_bits": 2.675391315531747,
+     "mu_pred": 0.0061281386088422925,
+     "sigma_pred": 0.007509722361095671,
+     "measured": 0.03022288757412303,
+     "measured_sigma": 0.018880407678458323,
+     "z": 1.1858178711447005
+    },
+    {
+     "feature_id": "BR-D-056",
+     "field": "main",
+     "predicted_bits": 1.4043238450877273,
+     "realised_bits": 0.7393325850580569,
+     "mu_pred": -0.001183078395861164,
+     "sigma_pred": 0.00836310710196851,
+     "measured": 0.0033785099147691598,
+     "measured_sigma": 0.008139060165202886,
+     "z": 0.39088596489284977
+    },
+    {
+     "feature_id": "BR-D-057",
+     "field": "main",
+     "predicted_bits": 1.460442991642362,
+     "realised_bits": 0.1411037710249556,
+     "mu_pred": 0.00025680989984094697,
+     "sigma_pred": 0.00887657620615066,
+     "measured": 0.001866126103172749,
+     "measured_sigma": 0.0013861985898147105,
+     "z": 0.1791281540276791
+    },
+    {
+     "feature_id": "BR-D-058",
+     "field": "main",
+     "predicted_bits": 1.4694135846154321,
+     "realised_bits": 0.3811584444255265,
+     "mu_pred": -0.00565197442460166,
+     "sigma_pred": 0.00894033524110221,
+     "measured": -0.008540863822887131,
+     "measured_sigma": 0.0027302406802511146,
+     "z": -0.3090405235779981
+    },
+    {
+     "feature_id": "BR-D-060",
+     "field": "main",
+     "predicted_bits": 0.9076922528923237,
+     "realised_bits": 0.4323717539621734,
+     "mu_pred": 0.004116971465492587,
+     "sigma_pred": 0.006637148656089275,
+     "measured": 0.00032821058975597735,
+     "measured_sigma": 0.002496099131662896,
+     "z": -0.5343057290477417
+    },
+    {
+     "feature_id": "BR-D-061",
+     "field": "main",
+     "predicted_bits": 1.460832749521661,
+     "realised_bits": 8.040236159411291e-05,
+     "mu_pred": -0.0012011720254620313,
+     "sigma_pred": 0.008879339448352778,
+     "measured": -0.0011646180806873518,
+     "measured_sigma": 0.008118646757523386,
+     "z": 0.003038206742521921
+    },
+    {
+     "feature_id": "BR-D-062",
+     "field": "main",
+     "predicted_bits": 0.9168027754717982,
+     "realised_bits": 0.2776850012195833,
+     "mu_pred": 0.0021596124279311527,
+     "sigma_pred": 0.005780977469229409,
+     "measured": -0.00031415265669903006,
+     "measured_sigma": 0.002030669416750248,
+     "z": -0.40373102555558743
+    },
+    {
+     "feature_id": "BR-D-064",
+     "field": "main",
+     "predicted_bits": 0.8624111376090995,
+     "realised_bits": 0.17517898058961728,
+     "mu_pred": -0.0009935431182005172,
+     "sigma_pred": 0.005481409031568357,
+     "measured": -0.00288627351378911,
+     "measured_sigma": 0.0013820861885406098,
+     "z": -0.33482085522589056
+    },
+    {
+     "feature_id": "BR-D-065",
+     "field": "main",
+     "predicted_bits": 0.8491104809959183,
+     "realised_bits": 0.19651219789450272,
+     "mu_pred": -0.0003597577564924785,
+     "sigma_pred": 0.005409141460979541,
+     "measured": 0.0016604275561684766,
+     "measured_sigma": 0.004662887066968709,
+     "z": 0.28287884536224517
+    },
+    {
+     "feature_id": "BR-D-066",
+     "field": "main",
+     "predicted_bits": 1.1354475078192645,
+     "realised_bits": 0.12159013630223943,
+     "mu_pred": 0.0002375102900546563,
+     "sigma_pred": 0.007470025050304717,
+     "measured": -0.001398823448716448,
+     "measured_sigma": 0.0014989843391825213,
+     "z": -0.2147718709461172
+    },
+    {
+     "feature_id": "BR-D-067",
+     "field": "main",
+     "predicted_bits": 1.404350070679164,
+     "realised_bits": 0.2869223201557845,
+     "mu_pred": 0.0015171019776625033,
+     "sigma_pred": 0.008363284440727162,
+     "measured": -0.0008679103915449644,
+     "measured_sigma": 0.0019393758993066377,
+     "z": -0.2778050152902128
+    },
+    {
+     "feature_id": "BR-D-068",
+     "field": "main",
+     "predicted_bits": 0.8525488902315215,
+     "realised_bits": 0.008536746414379619,
+     "mu_pred": -0.0009745201538446075,
+     "sigma_pred": 0.006286727869311993,
+     "measured": -0.001430747706864082,
+     "measured_sigma": 0.0038194130852298295,
+     "z": -0.062021073276442615
+    },
+    {
+     "feature_id": "BR-D-069",
+     "field": "main",
+     "predicted_bits": 1.1362352005837841,
+     "realised_bits": 0.11354965840788735,
+     "mu_pred": 0.0022148595874557564,
+     "sigma_pred": 0.007475170567557743,
+     "measured": 0.0006380743120033795,
+     "measured_sigma": 0.0021776809603940035,
+     "z": -0.20251766357210813
+    },
+    {
+     "feature_id": "BR-D-070",
+     "field": "main",
+     "predicted_bits": 1.101203733209161,
+     "realised_bits": 0.38367170163096287,
+     "mu_pred": 0.004405628517511724,
+     "sigma_pred": 0.006852036204885554,
+     "measured": 0.001380602005772925,
+     "measured_sigma": 0.005248607827993308,
+     "z": -0.3504741973037554
+    },
+    {
+     "feature_id": "BR-D-071",
+     "field": "main",
+     "predicted_bits": 1.1496579545713825,
+     "realised_bits": 1.2108630037094834,
+     "mu_pred": -0.009399886876506773,
+     "sigma_pred": 0.007563173957457668,
+     "measured": -0.0014275385678750316,
+     "measured_sigma": 0.004437932983838058,
+     "z": 0.9091425645494154
+    },
+    {
+     "feature_id": "BR-D-072",
+     "field": "main",
+     "predicted_bits": 1.4563992022470331,
+     "realised_bits": 0.5396353101261497,
+     "mu_pred": -0.00781028525949922,
+     "sigma_pred": 0.009225756714874446,
+     "measured": -0.004001724574566705,
+     "measured_sigma": 0.005127377576091222,
+     "z": 0.3608355697149731
+    },
+    {
+     "feature_id": "BR-D-073",
+     "field": "main",
+     "predicted_bits": 1.467175202898579,
+     "realised_bits": 0.43795705787909534,
+     "mu_pred": -0.004894190771070088,
+     "sigma_pred": 0.008924394273362325,
+     "measured": -0.0017301097567913905,
+     "measured_sigma": 0.007750580816404077,
+     "z": 0.2676849975145174
+    },
+    {
+     "feature_id": "BR-D-074",
+     "field": "main",
+     "predicted_bits": 1.135573500017184,
+     "realised_bits": 2.2861086726103412,
+     "mu_pred": -0.0009119694224571046,
+     "sigma_pred": 0.007470847941190114,
+     "measured": 0.017318532485341195,
+     "measured_sigma": 0.008589035919747837,
+     "z": 1.6014783785383313
+    },
+    {
+     "feature_id": "BR-D-075",
+     "field": "main",
+     "predicted_bits": 0.8765323904389973,
+     "realised_bits": 0.09788093312422755,
+     "mu_pred": -0.0027853967924287627,
+     "sigma_pred": 0.006438182120660363,
+     "measured": -0.004379429792501134,
+     "measured_sigma": 0.0031157200807537546,
+     "z": -0.22286452852796543
+    },
+    {
+     "feature_id": "BR-D-076",
+     "field": "main",
+     "predicted_bits": 0.9705358797690175,
+     "realised_bits": 0.002404486558105273,
+     "mu_pred": -0.002928971267267811,
+     "sigma_pred": 0.006083755678789022,
+     "measured": -0.0027203682704490546,
+     "measured_sigma": 0.0038188872484465593,
+     "z": 0.02904106894649956
+    },
+    {
+     "feature_id": "BR-D-077",
+     "field": "main",
+     "predicted_bits": 0.9042361328845459,
+     "realised_bits": 0.5558548628582015,
+     "mu_pred": 0.003988776746945401,
+     "sigma_pred": 0.006614954046035575,
+     "measured": -0.0005166974868213983,
+     "measured_sigma": 0.0034655044795906895,
+     "z": -0.6033239307714634
+    },
+    {
+     "feature_id": "BR-D-078",
+     "field": "main",
+     "predicted_bits": 0.8600695210000717,
+     "realised_bits": 0.002821111919597752,
+     "mu_pred": -0.0017494086501530946,
+     "sigma_pred": 0.006334066679521297,
+     "measured": -0.002011157064948664,
+     "measured_sigma": 0.004221653471542018,
+     "z": -0.034386223039753444
+    },
+    {
+     "feature_id": "BR-D-080",
+     "field": "main",
+     "predicted_bits": 1.404283959646139,
+     "realised_bits": 2.1133996410909868,
+     "mu_pred": -0.00016744469635040019,
+     "sigma_pred": 0.008362837399771847,
+     "measured": 0.014198795719483952,
+     "measured_sigma": 0.013164810409859713,
+     "z": 0.9211224049632436
+    },
+    {
+     "feature_id": "BR-D-081",
+     "field": "main",
+     "predicted_bits": 0.8515324900445199,
+     "realised_bits": 0.0945673201498568,
+     "mu_pred": 0.0008161561333886712,
+     "sigma_pred": 0.0062803406962075444,
+     "measured": -0.0007488244910928765,
+     "measured_sigma": 0.0025288729524744983,
+     "z": -0.2311514991500649
+    },
+    {
+     "feature_id": "BR-D-082",
+     "field": "main",
+     "predicted_bits": 0.8550325697469848,
+     "realised_bits": 0.04472397898050509,
+     "mu_pred": -0.0012823131580280986,
+     "sigma_pred": 0.006302346160314186,
+     "measured": -0.00022480002268178726,
+     "measured_sigma": 0.0033888279249911645,
+     "z": 0.1477865822559394
+    },
+    {
+     "feature_id": "BR-D-083",
+     "field": "main",
+     "predicted_bits": 1.4607483817460725,
+     "realised_bits": 7.218314693775599e-05,
+     "mu_pred": 0.0010699124374952632,
+     "sigma_pred": 0.008878741257699656,
+     "measured": 0.0010352773317746245,
+     "measured_sigma": 0.0023958238785323476,
+     "z": -0.0037661981861517083
+    },
+    {
+     "feature_id": "BR-D-084",
+     "field": "main",
+     "predicted_bits": 0.8718091372078387,
+     "realised_bits": 0.0421766478179655,
+     "mu_pred": 0.0025297383393074104,
+     "sigma_pred": 0.006408241465516059,
+     "measured": 0.003555778410823207,
+     "measured_sigma": 0.0030005745666620495,
+     "z": 0.1450039509468195
+    },
+    {
+     "feature_id": "BR-D-085",
+     "field": "main",
+     "predicted_bits": 1.092518919479924,
+     "realised_bits": 0.02152881840528985,
+     "mu_pred": -0.004315930401645936,
+     "sigma_pred": 0.00679945213958866,
+     "measured": -0.003687574177717328,
+     "measured_sigma": 0.0014065158261849554,
+     "z": 0.09049687637629487
+    },
+    {
+     "feature_id": "BR-D-086",
+     "field": "main",
+     "predicted_bits": 1.1413651096704442,
+     "realised_bits": 0.5526258285682294,
+     "mu_pred": 0.006051132306872379,
+     "sigma_pred": 0.0075087320227505095,
+     "measured": 0.0019534039662629744,
+     "measured_sigma": 0.0032147778670569777,
+     "z": -0.501682140568863
+    },
+    {
+     "feature_id": "BR-D-087",
+     "field": "main",
+     "predicted_bits": 1.135579832080505,
+     "realised_bits": 0.002465531379085179,
+     "mu_pred": 0.0009330891457361465,
+     "sigma_pred": 0.00747088929909795,
+     "measured": 0.000709633651827012,
+     "measured_sigma": 0.002219011662112087,
+     "z": -0.028672138066509145
+    },
+    {
+     "feature_id": "BR-D-088",
+     "field": "main",
+     "predicted_bits": 1.405661470571768,
+     "realised_bits": 0.9432728284730217,
+     "mu_pred": -0.006887944083387004,
+     "sigma_pred": 0.008372155620170055,
+     "measured": -0.0012833412830863481,
+     "measured_sigma": 0.0053847798004496425,
+     "z": 0.5630311981509144
+    },
+    {
+     "feature_id": "BR-D-089",
+     "field": "main",
+     "predicted_bits": 1.138576704816659,
+     "realised_bits": 0.20830031123230178,
+     "mu_pred": 0.004399053247591611,
+     "sigma_pred": 0.007490478457423406,
+     "measured": 0.002189442482517257,
+     "measured_sigma": 0.013855049526980837,
+     "z": -0.14029072095911055
+    },
+    {
+     "feature_id": "BR-D-090",
+     "field": "main",
+     "predicted_bits": 1.4822711917494076,
+     "realised_bits": 1.8032893496324187,
+     "mu_pred": 0.008850643546093889,
+     "sigma_pred": 0.009032311346428732,
+     "measured": 0.02042783721694316,
+     "measured_sigma": 0.0061558178111795385,
+     "z": 1.0591601057993334
+    },
+    {
+     "feature_id": "BR-D-093",
+     "field": "main",
+     "predicted_bits": 0.8671542878888197,
+     "realised_bits": 0.6226180101832627,
+     "mu_pred": 0.0011387883899183426,
+     "sigma_pred": 0.005507271376901145,
+     "measured": -0.003087613232411123,
+     "measured_sigma": 0.00195859158506151,
+     "z": -0.7230576738829776
+    },
+    {
+     "feature_id": "BR-D-094",
+     "field": "main",
+     "predicted_bits": 0.8803497987068788,
+     "realised_bits": 0.25525589481701805,
+     "mu_pred": -0.001472837577370954,
+     "sigma_pred": 0.00557947748039965,
+     "measured": 0.0008794306467836098,
+     "measured_sigma": 0.0017121113386715857,
+     "z": 0.4030439849894223
+    },
+    {
+     "feature_id": "BR-D-097",
+     "field": "main",
+     "predicted_bits": 1.1361133091526832,
+     "realised_bits": 0.0047387926893158,
+     "mu_pred": 0.0020383495726587464,
+     "sigma_pred": 0.007474374189290505,
+     "measured": 0.002348385532772699,
+     "measured_sigma": 0.002445277263777331,
+     "z": 0.03942370973664622
+    },
+    {
+     "feature_id": "BR-D-098",
+     "field": "main",
+     "predicted_bits": 1.4647944149530727,
+     "realised_bits": 1.07156312301522,
+     "mu_pred": 0.0039344795264931905,
+     "sigma_pred": 0.008907462180257748,
+     "measured": -0.0024657281690492394,
+     "measured_sigma": 0.0061982814110042505,
+     "z": -0.5897830201005897
+    },
+    {
+     "feature_id": "BR-D-099",
+     "field": "main",
+     "predicted_bits": 0.987006350242314,
+     "realised_bits": 0.2196472838778579,
+     "mu_pred": 0.0031366338366245056,
+     "sigma_pred": 0.006178017494084466,
+     "measured": 0.0009828171973965652,
+     "measured_sigma": 0.0022513549934258152,
+     "z": -0.32755442079171143
+    },
+    {
+     "feature_id": "BR-D-100",
+     "field": "main",
+     "predicted_bits": 1.4605970545143827,
+     "realised_bits": 0.23705279080556219,
+     "mu_pred": -0.0007810931983203092,
+     "sigma_pred": 0.008877668380464124,
+     "measured": 0.0013784729799040838,
+     "measured_sigma": 0.003436052313356948,
+     "z": 0.22685889007242374
+    },
+    {
+     "feature_id": "BR-D-101",
+     "field": "main",
+     "predicted_bits": 1.4654348595475568,
+     "realised_bits": 0.23564431854964896,
+     "mu_pred": 0.004213864656719793,
+     "sigma_pred": 0.008912014670552762,
+     "measured": 0.0020618317131141975,
+     "measured_sigma": 0.0028622843377943954,
+     "z": -0.2299087636833335
+    },
+    {
+     "feature_id": "BR-D-102",
+     "field": "main",
+     "predicted_bits": 1.4043440363597,
+     "realised_bits": 0.16029932921823611,
+     "mu_pred": -0.0014470899475968646,
+     "sigma_pred": 0.008363243636119672,
+     "measured": -0.003149376600093037,
+     "measured_sigma": 0.003966219752616455,
+     "z": -0.1839103996315896
+    },
+    {
+     "feature_id": "BR-D-103",
+     "field": "main",
+     "predicted_bits": 1.405723263977501,
+     "realised_bits": 1.6598310867367427,
+     "mu_pred": -0.007040802983938375,
+     "sigma_pred": 0.008372573797675482,
+     "measured": 0.0031875877627242175,
+     "measured_sigma": 0.006561714649968953,
+     "z": 0.9615421845463292
+    },
+    {
+     "feature_id": "BR-D-104",
+     "field": "main",
+     "predicted_bits": 1.404284767006196,
+     "realised_bits": 0.43192776385468645,
+     "mu_pred": 0.00023622364298677779,
+     "sigma_pred": 0.008362842859014974,
+     "measured": -0.0028536752050071683,
+     "measured_sigma": 0.007069028319611425,
+     "z": -0.2821757160533244
+    },
+    {
+     "feature_id": "BR-D-105",
+     "field": "main",
+     "predicted_bits": 1.4043318025557328,
+     "realised_bits": 0.4414033338465878,
+     "mu_pred": -0.0012935749640947845,
+     "sigma_pred": 0.008363160910480496,
+     "measured": -0.00442848977072065,
+     "measured_sigma": 0.0023336683378876676,
+     "z": -0.36105493313554515
+    },
+    {
+     "feature_id": "BR-D-107",
+     "field": "main",
+     "predicted_bits": 1.404360148226796,
+     "realised_bits": 1.5177681154955638,
+     "mu_pred": -0.0016273241596332635,
+     "sigma_pred": 0.008363352586322028,
+     "measured": 0.007528896649728542,
+     "measured_sigma": 0.00280887818692908,
+     "z": 1.0378330588691675
+    },
+    {
+     "feature_id": "BR-D-108",
+     "field": "main",
+     "predicted_bits": 0.8737535547663992,
+     "realised_bits": 0.10737947367110376,
+     "mu_pred": 0.0026377830061614232,
+     "sigma_pred": 0.006420560270790614,
+     "measured": 0.0009625606672711623,
+     "measured_sigma": 0.0020174855849825497,
+     "z": -0.24891603468712517
+    },
+    {
+     "feature_id": "BR-D-109",
+     "field": "main",
+     "predicted_bits": 1.4609582205709146,
+     "realised_bits": 0.5399814102362817,
+     "mu_pred": -0.001373394677914515,
+     "sigma_pred": 0.00888022912734504,
+     "measured": -0.005027651173280063,
+     "measured_sigma": 0.001731363635708921,
+     "z": -0.4038997005743782
+    },
+    {
+     "feature_id": "BR-D-110",
+     "field": "main",
+     "predicted_bits": 1.4615551382110825,
+     "realised_bits": 0.38245406657639913,
+     "mu_pred": 0.001999174932554829,
+     "sigma_pred": 0.008884462596773772,
+     "measured": -0.000896034050101217,
+     "measured_sigma": 0.0030369968146869344,
+     "z": -0.3083553258987905
+    },
+    {
+     "feature_id": "BR-D-111",
+     "field": "main",
+     "predicted_bits": 1.4049138286289615,
+     "realised_bits": 1.1527945492614677,
+     "mu_pred": -0.0046580811920973585,
+     "sigma_pred": 0.008367097249950082,
+     "measured": 0.002118592563336319,
+     "measured_sigma": 0.005072301553380158,
+     "z": 0.6925923181640162
+    },
+    {
+     "feature_id": "BR-D-112",
+     "field": "main",
+     "predicted_bits": 0.8920905286375651,
+     "realised_bits": 0.3705546593106903,
+     "mu_pred": -0.003506834939394385,
+     "sigma_pred": 0.006537208848318426,
+     "measured": -8.048534877807493e-05,
+     "measured_sigma": 0.0008326981996187498,
+     "z": 0.5199293430587004
+    },
+    {
+     "feature_id": "BR-D-114",
+     "field": "main",
+     "predicted_bits": 1.1356387023345098,
+     "realised_bits": 0.3106178663864641,
+     "mu_pred": 0.0011103853533950664,
+     "sigma_pred": 0.007471273816917786,
+     "measured": -0.0016912106847729149,
+     "measured_sigma": 0.0017940547202783545,
+     "z": -0.364617592279532
+    },
+    {
+     "feature_id": "BR-D-115",
+     "field": "main",
+     "predicted_bits": 1.4051050370685572,
+     "realised_bits": 0.05443181373317893,
+     "mu_pred": -0.005317866128013375,
+     "sigma_pred": 0.008368390713458861,
+     "measured": -0.0043625139668347105,
+     "measured_sigma": 0.004551672324164954,
+     "z": 0.10028724828574404
+    },
+    {
+     "feature_id": "BR-D-117",
+     "field": "main",
+     "predicted_bits": 1.1357103703230913,
+     "realised_bits": 0.07283501093592412,
+     "mu_pred": 0.001293853101941845,
+     "sigma_pred": 0.007471741940254633,
+     "measured": 4.908154459809522e-05,
+     "measured_sigma": 0.002134183901395378,
+     "z": -0.16019062702902193
+    },
+    {
+     "feature_id": "BR-D-119",
+     "field": "main",
+     "predicted_bits": 0.9094193491497851,
+     "realised_bits": 0.6846020234499011,
+     "mu_pred": -0.002036763584657252,
+     "sigma_pred": 0.005739917751251481,
+     "measured": 0.002505773637519807,
+     "measured_sigma": 0.001635488792616853,
+     "z": 0.7611013962389799
+    },
+    {
+     "feature_id": "BR-B-003",
+     "field": "main",
+     "predicted_bits": 1.1383849776091086,
+     "realised_bits": 1.0296770688942398,
+     "mu_pred": 0.004781977711629872,
+     "sigma_pred": 0.007079777830673526,
+     "measured": 0.0112075525632299,
+     "measured_sigma": 0.0015249124670942253,
+     "z": 0.8872479133150162
+    },
+    {
+     "feature_id": "BR-B-010",
+     "field": "main",
+     "predicted_bits": 0.8599682994450357,
+     "realised_bits": 1.2193384031343537,
+     "mu_pred": 0.0017412281371312144,
+     "sigma_pred": 0.006333428616582787,
+     "measured": 0.010533546682805461,
+     "measured_sigma": 0.0007862814984992376,
+     "z": 1.377663783025299
+    },
+    {
+     "feature_id": "BR-B-011",
+     "field": "main",
+     "predicted_bits": 1.4758025175164513,
+     "realised_bits": 1.5003822339637178,
+     "mu_pred": 0.007408923843760477,
+     "sigma_pred": 0.00898595083232621,
+     "measured": 0.016571983946210525,
+     "measured_sigma": 0.011895028123557257,
+     "z": 0.6146535465163995
+    },
+    {
+     "feature_id": "BR-B-012",
+     "field": "main",
+     "predicted_bits": 1.127111058851812,
+     "realised_bits": 3.248187988582725,
+     "mu_pred": -0.009707605391683957,
+     "sigma_pred": 0.008119633637772261,
+     "measured": -0.049217404134042575,
+     "measured_sigma": 0.016585123502990008,
+     "z": -2.1395919593342048
+    },
+    {
+     "feature_id": "BR-B-013",
+     "field": "main",
+     "predicted_bits": 1.5927560369109375,
+     "realised_bits": 0.5382262486321159,
+     "mu_pred": 0.00912450693651101,
+     "sigma_pred": 0.01027311606429374,
+     "measured": 0.005323007887454212,
+     "measured_sigma": 0.010909223252827676,
+     "z": -0.25368817667181176
+    },
+    {
+     "feature_id": "BR-B-014",
+     "field": "main",
+     "predicted_bits": 0.8947456094882664,
+     "realised_bits": 0.7297836022738889,
+     "mu_pred": 0.0017718349776274617,
+     "sigma_pred": 0.005658691029005412,
+     "measured": -0.0030042354149270346,
+     "measured_sigma": 0.004159708791697261,
+     "z": -0.6800514085530358
+    },
+    {
+     "feature_id": "BR-B-015",
+     "field": "main",
+     "predicted_bits": 1.4047788795244214,
+     "realised_bits": 0.5433342744883211,
+     "mu_pred": 0.004129577367652,
+     "sigma_pred": 0.008366184448745944,
+     "measured": 0.007747134702459375,
+     "measured_sigma": 0.005419462805661415,
+     "z": 0.36291232845361454
+    },
+    {
+     "feature_id": "BR-B-016",
+     "field": "main",
+     "predicted_bits": 1.4052381175742497,
+     "realised_bits": 1.3298195724441155,
+     "mu_pred": 0.00573251849920706,
+     "sigma_pred": 0.008369291044574508,
+     "measured": 0.013602429488101905,
+     "measured_sigma": 0.009481868419521505,
+     "z": 0.6222666542981868
+    },
+    {
+     "feature_id": "BR-B-017",
+     "field": "main",
+     "predicted_bits": 1.1770103057381247,
+     "realised_bits": 1.6165537396532217,
+     "mu_pred": 0.005162671689887037,
+     "sigma_pred": 0.007321010399470901,
+     "measured": -0.005302214533954255,
+     "measured_sigma": 0.004131224912702303,
+     "z": -1.244900808826295
+    },
+    {
+     "feature_id": "BR-B-018",
+     "field": "main",
+     "predicted_bits": 1.4045550024144264,
+     "realised_bits": 0.47711256968372934,
+     "mu_pred": -0.0030578639579362217,
+     "sigma_pred": 0.008364670291892773,
+     "measured": -0.006362013121150579,
+     "measured_sigma": 0.006146192070311126,
+     "z": -0.31832029965202885
+    },
+    {
+     "feature_id": "BR-PH-001",
+     "field": "main",
+     "predicted_bits": 0.9564859428242366,
+     "realised_bits": 0.04015572225865656,
+     "mu_pred": 0.005671301244001341,
+     "sigma_pred": 0.0069540046924534,
+     "measured": 0.004670852275244696,
+     "measured_sigma": 0.0010928243513126077,
+     "z": -0.14212235361584358
+    },
+    {
+     "feature_id": "BR-PH-002",
+     "field": "main",
+     "predicted_bits": 0.9477425412093267,
+     "realised_bits": 1.3455193216995938,
+     "mu_pred": 0.005418595749518184,
+     "sigma_pred": 0.006896733219176507,
+     "measured": -0.004349940468107409,
+     "measured_sigma": 0.0002974480712769968,
+     "z": -1.4150849906294745
+    },
+    {
+     "feature_id": "BR-PH-003",
+     "field": "main",
+     "predicted_bits": 1.6457854496957804,
+     "realised_bits": 1.689257439239768,
+     "mu_pred": 0.027320565556921243,
+     "sigma_pred": 0.010265932007995448,
+     "measured": 0.016705455837277804,
+     "measured_sigma": 0.0018616759261010354,
+     "z": -1.0174191387699074
+    },
+    {
+     "feature_id": "BR-PH-004",
+     "field": "main",
+     "predicted_bits": 1.210443137754539,
+     "realised_bits": 1.5723355959239624,
+     "mu_pred": 0.011416002165626087,
+     "sigma_pred": 0.008726004650002752,
+     "measured": -0.00029476873545450973,
+     "measured_sigma": 0.00025451630967808617,
+     "z": -1.34148365672732
+    },
+    {
+     "feature_id": "BR-PB-001",
+     "field": "main",
+     "predicted_bits": 0.9324786073114941,
+     "realised_bits": 2.7791771180242812,
+     "mu_pred": -0.004954733981336056,
+     "sigma_pred": 0.006797273946083727,
+     "measured": -0.033352186539343895,
+     "measured_sigma": 0.003740473050568628,
+     "z": -3.6601806597707025
+    },
+    {
+     "feature_id": "BR-PB-002",
+     "field": "main",
+     "predicted_bits": 1.0186768591028534,
+     "realised_bits": 0.9629312861485054,
+     "mu_pred": 0.00728754739311272,
+     "sigma_pred": 0.007367947897807896,
+     "measured": 0.00029118208896214393,
+     "measured_sigma": 0.00028506979601699764,
+     "z": -0.9488577612291063
+    },
+    {
+     "feature_id": "BR-PB-003",
+     "field": "main",
+     "predicted_bits": 1.4618951430970526,
+     "realised_bits": 0.7217402438612721,
+     "mu_pred": 0.0022802668957998986,
+     "sigma_pred": 0.008886874649365939,
+     "measured": -0.0022601341110690286,
+     "measured_sigma": 0.0011320972911727577,
+     "z": -0.5068150972748515
+    },
+    {
+     "feature_id": "BR-PB-004",
+     "field": "main",
+     "predicted_bits": 1.1354894860605242,
+     "realised_bits": 0.003604832388259945,
+     "mu_pred": 0.000560984764174184,
+     "sigma_pred": 0.007470299216243021,
+     "measured": 0.0008312871692755597,
+     "measured_sigma": 0.00024966779672311795,
+     "z": 0.0361634201210566
+    }
+   ],
+   "heuristic_eig_baseline": {
+    "n": 97,
+    "spearman": 0.1885125184094256,
+    "spearman_ci95": [
+     -0.02446054758603975,
+     0.38141637880148965
+    ],
+    "note": "heuristic binary EIG (engine.py) vs realised Δh information; heuristic, not calibrated"
+   }
+  },
+  {
+   "material": "brass",
+   "field": "main",
+   "target": "surface geometry Δh (µm)",
+   "hidden_modality": "AFM",
+   "predictor_set": "strict (no AFM-calibrated channel)",
+   "n_heldout": 97,
+   "n_folds_used": 5,
+   "k": 5,
+   "buffer_um": 1.0,
+   "predictors": [
+    "se",
+    "bsd_sum",
+    "bsd_composition",
+    "log_area"
+   ],
+   "excluded": {
+    "target_unavailable": 50,
+    "predictor_missing": 0,
+    "derived_from_hidden_modality": 0,
+    "below_resolution": 0
+   },
+   "ranking": {
+    "spearman": 0.27711445402903423,
+    "spearman_ci95": [
+     0.06083967725412908,
+     0.46973829146257595
+    ],
+    "pearson": 0.17085324484117537,
+    "pearson_ci95": [
+     -0.04036177601306119,
+     0.39677694623679416
+    ],
+    "top_quintile_mean_realised_bits": 1.6229765845814532,
+    "overall_mean_realised_bits": 0.9200871418363659,
+    "top_quintile_capture_ratio": 1.7639379041231007
+   },
+   "calibration": {
+    "bins": [
+     {
+      "n": 20,
+      "mean_predicted_bits": 1.0109582620232913,
+      "empirical_bits": 2.0080924064667713,
+      "empirical_ci95": [
+       0.7606436061843571,
+       2.593622845295339
+      ],
+      "mean_predicted_sigma": 0.007262409675902598,
+      "rms_error": 0.016291630015810535
+     },
+     {
+      "n": 19,
+      "mean_predicted_bits": 1.4562341879317848,
+      "empirical_bits": 3.0157300111082064,
+      "empirical_ci95": [
+       0.4692904905877156,
+       3.7911817153882406
+      ],
+      "mean_predicted_sigma": 0.009279575145011529,
+      "rms_error": 0.028973398643671246
+     },
+     {
+      "n": 19,
+      "mean_predicted_bits": 2.3220786317534508,
+      "empirical_bits": 1.602485956664059,
+      "empirical_ci95": [
+       0.5090504185547965,
+       2.1594204935605785
+      ],
+      "mean_predicted_sigma": 0.017600229044389383,
+      "rms_error": 0.009784431213896463
+     },
+     {
+      "n": 19,
+      "mean_predicted_bits": 2.4170767659384227,
+      "empirical_bits": 1.068759861542028,
+      "empirical_ci95": [
+       0.5378609523230301,
+       1.4304283647982918
+      ],
+      "mean_predicted_sigma": 0.019218818112138096,
+      "rms_error": 0.007041731314420682
+     },
+     {
+      "n": 20,
+      "mean_predicted_bits": 2.672734798022299,
+      "empirical_bits": 2.113290018179481,
+      "empirical_ci95": [
+       1.663596761827177,
+       2.4443654557081573
+      ],
+      "mean_predicted_sigma": 0.022049458757527556,
+      "rms_error": 0.01457482159870135
+     }
+    ],
+    "MACE_bits": 1.0314668158382259,
+    "coverage_68": 0.8969072164948454,
+    "coverage_95": 0.9587628865979382,
+    "expected_coverage": [
+     0.683,
+     0.954
+    ],
+    "variance_ratio_mean_e2_over_mean_sigma2": 1.0937040361369594,
+    "prediction_interval_note": "95 % interval for Δ = μ_pred ± 1.96·√(σ_pred² + σ_meas²)"
+   },
+   "predictive_skill": {
+    "rmse_model": 0.01707100146297798,
+    "rmse_predict_zero": 0.016346968799119357,
+    "r2_vs_zero": -0.09054485135997647
+   },
+   "status": "evaluable",
+   "calibration_verdict": "miscalibrated (see coverage/MACE)",
+   "per_feature": [
+    {
+     "feature_id": "BR-D-021",
+     "field": "main",
+     "predicted_bits": 0.9634098131263017,
+     "realised_bits": 1.8109467357686344,
+     "mu_pred": -0.0008665819532475466,
+     "sigma_pred": 0.006999515161974468,
+     "measured": -0.014929478154432924,
+     "measured_sigma": 0.009218696215279284,
+     "z": -1.2149508774968507
+    },
+    {
+     "feature_id": "BR-D-022",
+     "field": "main",
+     "predicted_bits": 1.5005473649682985,
+     "realised_bits": 5.112030538971066,
+     "mu_pred": -0.0070563658504720905,
+     "sigma_pred": 0.009555577703830358,
+     "measured": -0.13185577452984934,
+     "measured_sigma": 0.007956473753106869,
+     "z": -10.036617226489373
+    },
+    {
+     "feature_id": "BR-D-024",
+     "field": "main",
+     "predicted_bits": 2.2661810189331715,
+     "realised_bits": 0.6576793655199619,
+     "mu_pred": -5.400174097981497e-05,
+     "sigma_pred": 0.01605687176288646,
+     "measured": -0.004217517174078181,
+     "measured_sigma": 0.0030482318088217095,
+     "z": -0.254748223446966
+    },
+    {
+     "feature_id": "BR-D-026",
+     "field": "main",
+     "predicted_bits": 0.9716290869287548,
+     "realised_bits": 0.1875568974886758,
+     "mu_pred": -0.0035197087167604677,
+     "sigma_pred": 0.007053723042828413,
+     "measured": -0.0012411662873465755,
+     "measured_sigma": 0.005219770665846862,
+     "z": 0.2596622980655633
+    },
+    {
+     "feature_id": "BR-D-027",
+     "field": "main",
+     "predicted_bits": 2.4791171853696996,
+     "realised_bits": 2.341034414673761,
+     "mu_pred": -0.004356407826549932,
+     "sigma_pred": 0.01899103634565967,
+     "measured": 0.01284062772668301,
+     "measured_sigma": 0.01386472183599084,
+     "z": 0.7313650996422587
+    },
+    {
+     "feature_id": "BR-D-029",
+     "field": "main",
+     "predicted_bits": 2.5991817933129444,
+     "realised_bits": 1.3571862014430167,
+     "mu_pred": -0.011752460726271514,
+     "sigma_pred": 0.020691669891794773,
+     "measured": -0.0035863067982707456,
+     "measured_sigma": 0.009698660376098239,
+     "z": 0.35735124202193685
+    },
+    {
+     "feature_id": "BR-D-030",
+     "field": "main",
+     "predicted_bits": 2.3955677851441424,
+     "realised_bits": 0.7931116050786727,
+     "mu_pred": -0.0066648545848638305,
+     "sigma_pred": 0.01972815704496526,
+     "measured": -0.0012605924631926974,
+     "measured_sigma": 0.008164211148001766,
+     "z": 0.25311814013922523
+    },
+    {
+     "feature_id": "BR-D-031",
+     "field": "main",
+     "predicted_bits": 2.266397664032872,
+     "realised_bits": 0.23990036305441767,
+     "mu_pred": -0.00026814743596044943,
+     "sigma_pred": 0.016059392058777544,
+     "measured": 0.0018753187140334235,
+     "measured_sigma": 0.0034797335039779757,
+     "z": 0.1304441475897099
+    },
+    {
+     "feature_id": "BR-D-032",
+     "field": "main",
+     "predicted_bits": 2.4234766631447653,
+     "realised_bits": 0.048158355275036854,
+     "mu_pred": -0.010315891843385395,
+     "sigma_pred": 0.020127809219334162,
+     "measured": -0.011319326896023635,
+     "measured_sigma": 0.005615590498709524,
+     "z": -0.048019296382601155
+    },
+    {
+     "feature_id": "BR-D-033",
+     "field": "main",
+     "predicted_bits": 1.4192588361688392,
+     "realised_bits": 1.116624653071163,
+     "mu_pred": -0.0039009536996947093,
+     "sigma_pred": 0.008954837307501868,
+     "measured": -0.010846925402026086,
+     "measured_sigma": 0.004464797209624282,
+     "z": -0.6941685655562142
+    },
+    {
+     "feature_id": "BR-D-035",
+     "field": "main",
+     "predicted_bits": 2.2881733630378505,
+     "realised_bits": 0.8180391547539158,
+     "mu_pred": 0.002666978647323315,
+     "sigma_pred": 0.01631456862653958,
+     "measured": -0.002287759591067362,
+     "measured_sigma": 0.003459020945920129,
+     "z": -0.29709600826690413
+    },
+    {
+     "feature_id": "BR-D-038",
+     "field": "main",
+     "predicted_bits": 2.3806327293280196,
+     "realised_bits": 0.1328844394011996,
+     "mu_pred": -0.003495063191373322,
+     "sigma_pred": 0.019517326431447105,
+     "measured": -0.0017775120068998437,
+     "measured_sigma": 0.00418139712055545,
+     "z": 0.08604873921540063
+    },
+    {
+     "feature_id": "BR-D-039",
+     "field": "main",
+     "predicted_bits": 2.594151127515146,
+     "realised_bits": 0.09770929609788441,
+     "mu_pred": -0.011520425671673037,
+     "sigma_pred": 0.020617623643393278,
+     "measured": -0.012839072167810803,
+     "measured_sigma": 0.001607716677364596,
+     "z": -0.06376368446851886
+    },
+    {
+     "feature_id": "BR-D-040",
+     "field": "main",
+     "predicted_bits": 2.2828766679920545,
+     "realised_bits": 0.18923866409666593,
+     "mu_pred": 0.002319601131061378,
+     "sigma_pred": 0.01625216059160181,
+     "measured": 0.004188575292718037,
+     "measured_sigma": 0.0046918962682825985,
+     "z": 0.11048644280729968
+    },
+    {
+     "feature_id": "BR-D-041",
+     "field": "main",
+     "predicted_bits": 1.3904551557832607,
+     "realised_bits": 0.3686092882229403,
+     "mu_pred": -0.0019676347426886465,
+     "sigma_pred": 0.00874871772702621,
+     "measured": -0.004915917810972098,
+     "measured_sigma": 0.006562450594674147,
+     "z": -0.2695833231137858
+    },
+    {
+     "feature_id": "BR-D-042",
+     "field": "main",
+     "predicted_bits": 2.4635068486846308,
+     "realised_bits": 0.4701001485186497,
+     "mu_pred": -0.002212294242389952,
+     "sigma_pred": 0.018779824903405427,
+     "measured": -0.0055310037502042005,
+     "measured_sigma": 0.0026179980300443423,
+     "z": -0.17502424267364705
+    },
+    {
+     "feature_id": "BR-D-043",
+     "field": "main",
+     "predicted_bits": 1.4022057818352105,
+     "realised_bits": 0.03481808377470445,
+     "mu_pred": 0.002906122771308833,
+     "sigma_pred": 0.008832391423724826,
+     "measured": 0.0037089304368754517,
+     "measured_sigma": 0.008127033943325267,
+     "z": 0.06688674754224455
+    },
+    {
+     "feature_id": "BR-D-044",
+     "field": "main",
+     "predicted_bits": 2.3749418530012467,
+     "realised_bits": 1.5702798722559685,
+     "mu_pred": 0.0003441965261022969,
+     "sigma_pred": 0.019437541981145372,
+     "measured": 0.011022519429109576,
+     "measured_sigma": 0.010870983759192042,
+     "z": 0.47947262824753306
+    },
+    {
+     "feature_id": "BR-D-046",
+     "field": "main",
+     "predicted_bits": 2.488093959279727,
+     "realised_bits": 1.888420916980675,
+     "mu_pred": -0.005216940372593902,
+     "sigma_pred": 0.019113498379998376,
+     "measured": -0.01755883056629888,
+     "measured_sigma": 0.005244845634555482,
+     "z": -0.6226973515953891
+    },
+    {
+     "feature_id": "BR-D-048",
+     "field": "main",
+     "predicted_bits": 2.3778069069011476,
+     "realised_bits": 1.9339250910571923,
+     "mu_pred": -0.002489324563524101,
+     "sigma_pred": 0.019477671387372376,
+     "measured": 0.011593793235714578,
+     "measured_sigma": 0.0031501205343057066,
+     "z": 0.7137645412999009
+    },
+    {
+     "feature_id": "BR-D-049",
+     "field": "main",
+     "predicted_bits": 2.4784671371635207,
+     "realised_bits": 0.0010812492846913894,
+     "mu_pred": -0.004287854625527741,
+     "sigma_pred": 0.018982196898928185,
+     "measured": -0.004421949885961468,
+     "measured_sigma": 0.007620615699473155,
+     "z": -0.006555696579457889
+    },
+    {
+     "feature_id": "BR-D-050",
+     "field": "main",
+     "predicted_bits": 2.377593684988518,
+     "realised_bits": 0.034189658160575516,
+     "mu_pred": -0.002396570581954599,
+     "sigma_pred": 0.01947468225271203,
+     "measured": -0.0015552174313872846,
+     "measured_sigma": 0.0030647920446817867,
+     "z": 0.04267716144191107
+    },
+    {
+     "feature_id": "BR-D-051",
+     "field": "main",
+     "predicted_bits": 2.680862100835192,
+     "realised_bits": 2.5206221356169647,
+     "mu_pred": -0.013357783838825877,
+     "sigma_pred": 0.02161417628794688,
+     "measured": 0.005924172568850854,
+     "measured_sigma": 0.005920148740581755,
+     "z": 0.8604066504192608
+    },
+    {
+     "feature_id": "BR-D-053",
+     "field": "main",
+     "predicted_bits": 2.2933069943742073,
+     "realised_bits": 0.2978548258220975,
+     "mu_pred": -0.0029671289793494647,
+     "sigma_pred": 0.016375264816908736,
+     "measured": -0.005407001613116746,
+     "measured_sigma": 0.0029309212694655635,
+     "z": -0.14666669429015225
+    },
+    {
+     "feature_id": "BR-D-054",
+     "field": "main",
+     "predicted_bits": 2.376219549817716,
+     "realised_bits": 0.05699260082667522,
+     "mu_pred": -0.0016811147312112242,
+     "sigma_pred": 0.01945542858876651,
+     "measured": -0.0027761006148656724,
+     "measured_sigma": 0.0045066034943681025,
+     "z": -0.054830010140992105
+    },
+    {
+     "feature_id": "BR-D-055",
+     "field": "main",
+     "predicted_bits": 2.375713324239427,
+     "realised_bits": 3.0567642681783433,
+     "mu_pred": -0.0013239288352394044,
+     "sigma_pred": 0.01944834006366525,
+     "measured": 0.03022288757412303,
+     "measured_sigma": 0.018880407678458323,
+     "z": 1.1638532807889945
+    },
+    {
+     "feature_id": "BR-D-056",
+     "field": "main",
+     "predicted_bits": 2.2667541969741025,
+     "realised_bits": 0.5836934336248184,
+     "mu_pred": -0.0004306737389471187,
+     "sigma_pred": 0.01606354049770259,
+     "measured": 0.0033785099147691598,
+     "measured_sigma": 0.008139060165202886,
+     "z": 0.21152939917906904
+    },
+    {
+     "feature_id": "BR-D-057",
+     "field": "main",
+     "predicted_bits": 2.5703716125439557,
+     "realised_bits": 1.8777643977008427,
+     "mu_pred": -0.010377759674072368,
+     "sigma_pred": 0.020270988944701217,
+     "measured": 0.001866126103172749,
+     "measured_sigma": 0.0013861985898147105,
+     "z": 0.6026029549717946
+    },
+    {
+     "feature_id": "BR-D-058",
+     "field": "main",
+     "predicted_bits": 2.506021040596754,
+     "realised_bits": 0.19151989884160342,
+     "mu_pred": -0.006631631678348501,
+     "sigma_pred": 0.019360278320630402,
+     "measured": -0.008540863822887131,
+     "measured_sigma": 0.0027302406802511146,
+     "z": -0.09764972434018047
+    },
+    {
+     "feature_id": "BR-D-060",
+     "field": "main",
+     "predicted_bits": 0.978467933973366,
+     "realised_bits": 0.5343511280089119,
+     "mu_pred": 0.00470880178306779,
+     "sigma_pred": 0.007098979559349439,
+     "measured": 0.00032821058975597735,
+     "measured_sigma": 0.002496099131662896,
+     "z": -0.5821363256480381
+    },
+    {
+     "feature_id": "BR-D-061",
+     "field": "main",
+     "predicted_bits": 2.5154809661489104,
+     "realised_bits": 1.0212219525031665,
+     "mu_pred": -0.007279632386240877,
+     "sigma_pred": 0.019491702684683816,
+     "measured": -0.0011646180806873518,
+     "measured_sigma": 0.008118646757523386,
+     "z": 0.2896066291525255
+    },
+    {
+     "feature_id": "BR-D-062",
+     "field": "main",
+     "predicted_bits": 1.391771826192174,
+     "realised_bits": 0.2653235545781464,
+     "mu_pred": 0.0020929417486964847,
+     "sigma_pred": 0.008758065308769873,
+     "measured": -0.00031415265669903006,
+     "measured_sigma": 0.002030669416750248,
+     "z": -0.26774046739182755
+    },
+    {
+     "feature_id": "BR-D-064",
+     "field": "main",
+     "predicted_bits": 1.3804089189871378,
+     "realised_bits": 0.3839948010627533,
+     "mu_pred": 0.00014039526771818787,
+     "sigma_pred": 0.008677627727547562,
+     "measured": -0.00288627351378911,
+     "measured_sigma": 0.0013820861885406098,
+     "z": -0.34444844244727024
+    },
+    {
+     "feature_id": "BR-D-065",
+     "field": "main",
+     "predicted_bits": 1.3907676332832841,
+     "realised_bits": 0.5096682259518587,
+     "mu_pred": -0.0019980633953622456,
+     "sigma_pred": 0.008750935491925836,
+     "measured": 0.0016604275561684766,
+     "measured_sigma": 0.004662887066968709,
+     "z": 0.36895889530102777
+    },
+    {
+     "feature_id": "BR-D-066",
+     "field": "main",
+     "predicted_bits": 2.3845278591988626,
+     "realised_bits": 0.37150660359362425,
+     "mu_pred": -0.004533261804429071,
+     "sigma_pred": 0.019572109766064945,
+     "measured": -0.001398823448716448,
+     "measured_sigma": 0.0014989843391825213,
+     "z": 0.1596805771295271
+    },
+    {
+     "feature_id": "BR-D-067",
+     "field": "main",
+     "predicted_bits": 2.2662380404287314,
+     "realised_bits": 0.03165384535122716,
+     "mu_pred": -0.00014516088103154034,
+     "sigma_pred": 0.016057535075603868,
+     "measured": -0.0008679103915449644,
+     "measured_sigma": 0.0019393758993066377,
+     "z": -0.044685258889011197
+    },
+    {
+     "feature_id": "BR-D-068",
+     "field": "main",
+     "predicted_bits": 0.9657673286123603,
+     "realised_bits": 0.014125232385666665,
+     "mu_pred": -0.0020187465526362866,
+     "sigma_pred": 0.007015043100716653,
+     "measured": -0.001430747706864082,
+     "measured_sigma": 0.0038194130852298295,
+     "z": 0.07361569256974383
+    },
+    {
+     "feature_id": "BR-D-069",
+     "field": "main",
+     "predicted_bits": 2.3796779038676292,
+     "realised_bits": 0.5018254036620022,
+     "mu_pred": -0.0031904768196568006,
+     "sigma_pred": 0.019503918915712907,
+     "measured": 0.0006380743120033795,
+     "measured_sigma": 0.0021776809603940035,
+     "z": 0.1950842626172794
+    },
+    {
+     "feature_id": "BR-D-070",
+     "field": "main",
+     "predicted_bits": 1.4011692745257187,
+     "realised_bits": 0.10853867476891725,
+     "mu_pred": 0.00283532772001356,
+     "sigma_pred": 0.008824987859451336,
+     "measured": 0.001380602005772925,
+     "measured_sigma": 0.005248607827993308,
+     "z": -0.1416780348723222
+    },
+    {
+     "feature_id": "BR-D-071",
+     "field": "main",
+     "predicted_bits": 2.40429751425304,
+     "realised_bits": 0.9885395377652962,
+     "mu_pred": -0.007972170860340534,
+     "sigma_pred": 0.019852366439008253,
+     "measured": -0.0014275385678750316,
+     "measured_sigma": 0.004437932983838058,
+     "z": 0.3217243016410587
+    },
+    {
+     "feature_id": "BR-D-072",
+     "field": "main",
+     "predicted_bits": 1.4013621651171262,
+     "realised_bits": 0.07007625584246706,
+     "mu_pred": -0.00284862793098335,
+     "sigma_pred": 0.008826365302901094,
+     "measured": -0.004001724574566705,
+     "measured_sigma": 0.005127377576091222,
+     "z": -0.11296472282598362
+    },
+    {
+     "feature_id": "BR-D-073",
+     "field": "main",
+     "predicted_bits": 2.5006855193872526,
+     "realised_bits": 0.7157423618593654,
+     "mu_pred": -0.006240684100966643,
+     "sigma_pred": 0.019286520400235933,
+     "measured": -0.0017301097567913905,
+     "measured_sigma": 0.007750580816404077,
+     "z": 0.21700471842078278
+    },
+    {
+     "feature_id": "BR-D-074",
+     "field": "main",
+     "predicted_bits": 2.377279483242905,
+     "realised_bits": 2.384486469878832,
+     "mu_pred": -0.0022529944095039116,
+     "sigma_pred": 0.019470278266939697,
+     "measured": 0.017318532485341195,
+     "measured_sigma": 0.008589035919747837,
+     "z": 0.9196893513986413
+    },
+    {
+     "feature_id": "BR-D-075",
+     "field": "main",
+     "predicted_bits": 0.9640569237946065,
+     "realised_bits": 0.3143335988590849,
+     "mu_pred": -0.0012893349702356568,
+     "sigma_pred": 0.00700377577464081,
+     "measured": -0.004379429792501134,
+     "measured_sigma": 0.0031157200807537546,
+     "z": -0.4031148012770985
+    },
+    {
+     "feature_id": "BR-D-076",
+     "field": "main",
+     "predicted_bits": 1.3810172997577383,
+     "realised_bits": 0.23117511783216177,
+     "mu_pred": -0.0005014480667737231,
+     "sigma_pred": 0.008681921152623192,
+     "measured": -0.0027203682704490546,
+     "measured_sigma": 0.0038188872484465593,
+     "z": -0.23394716923066539
+    },
+    {
+     "feature_id": "BR-D-077",
+     "field": "main",
+     "predicted_bits": 0.9732061090181626,
+     "realised_bits": 0.5277775676600692,
+     "mu_pred": 0.0038257550850741917,
+     "sigma_pred": 0.007064146714202853,
+     "measured": -0.0005166974868213983,
+     "measured_sigma": 0.0034655044795906895,
+     "z": -0.5518843165223964
+    },
+    {
+     "feature_id": "BR-D-078",
+     "field": "main",
+     "predicted_bits": 0.9664264668881428,
+     "realised_bits": 0.0021119817982568775,
+     "mu_pred": -0.0022375757126295555,
+     "sigma_pred": 0.007019387485942511,
+     "measured": -0.002011157064948664,
+     "measured_sigma": 0.004221653471542018,
+     "z": 0.02764202378545686
+    },
+    {
+     "feature_id": "BR-D-080",
+     "field": "main",
+     "predicted_bits": 2.2708036260840667,
+     "realised_bits": 2.209979657723439,
+     "mu_pred": -0.0012163098925944168,
+     "sigma_pred": 0.016110726399289132,
+     "measured": 0.014198795719483952,
+     "measured_sigma": 0.013164810409859713,
+     "z": 0.7409158662932099
+    },
+    {
+     "feature_id": "BR-D-081",
+     "field": "main",
+     "predicted_bits": 0.9638538191835699,
+     "realised_bits": 0.007389809868917126,
+     "mu_pred": -0.0011731303252305303,
+     "sigma_pred": 0.0070024383901796956,
+     "measured": -0.0007488244910928765,
+     "measured_sigma": 0.0025288729524744983,
+     "z": 0.05699137596445628
+    },
+    {
+     "feature_id": "BR-D-082",
+     "field": "main",
+     "predicted_bits": 0.9692469261310264,
+     "realised_bits": 0.2633343698594285,
+     "mu_pred": -0.003000312191808679,
+     "sigma_pred": 0.007037991634071627,
+     "measured": -0.00022480002268178726,
+     "measured_sigma": 0.0033888279249911645,
+     "z": 0.35531700988608084
+    },
+    {
+     "feature_id": "BR-D-083",
+     "field": "main",
+     "predicted_bits": 2.484390964372504,
+     "realised_bits": 0.9850764091400795,
+     "mu_pred": -0.004879110786741374,
+     "sigma_pred": 0.01906289245910082,
+     "measured": 0.0010352773317746245,
+     "measured_sigma": 0.0023958238785323476,
+     "z": 0.30783492449833144
+    },
+    {
+     "feature_id": "BR-D-084",
+     "field": "main",
+     "predicted_bits": 0.9640395570119016,
+     "realised_bits": 0.18718385478573737,
+     "mu_pred": 0.0012798100689704866,
+     "sigma_pred": 0.007003661414718856,
+     "measured": 0.003555778410823207,
+     "measured_sigma": 0.0030005745666620495,
+     "z": 0.29870840709879687
+    },
+    {
+     "feature_id": "BR-D-085",
+     "field": "main",
+     "predicted_bits": 1.3829772883823808,
+     "realised_bits": 0.3181560123947467,
+     "mu_pred": -0.000999681547237445,
+     "sigma_pred": 0.008695763245758409,
+     "measured": -0.003687574177717328,
+     "measured_sigma": 0.0014065158261849554,
+     "z": -0.30513793908184556
+    },
+    {
+     "feature_id": "BR-D-086",
+     "field": "main",
+     "predicted_bits": 2.375685042035248,
+     "realised_bits": 0.020745339298922416,
+     "mu_pred": 0.0013010928138389509,
+     "sigma_pred": 0.019447944106963974,
+     "measured": 0.0019534039662629744,
+     "measured_sigma": 0.0032147778670569777,
+     "z": 0.03309232282660714
+    },
+    {
+     "feature_id": "BR-D-087",
+     "field": "main",
+     "predicted_bits": 2.374956056394793,
+     "realised_bits": 0.05699885584498043,
+     "mu_pred": -0.00038541472342870815,
+     "sigma_pred": 0.01943774073219747,
+     "measured": 0.000709633651827012,
+     "measured_sigma": 0.002219011662112087,
+     "z": 0.05597264520697807
+    },
+    {
+     "feature_id": "BR-D-088",
+     "field": "main",
+     "predicted_bits": 2.6451898380498475,
+     "realised_bits": 1.7922576191349953,
+     "mu_pred": -0.012599211062997438,
+     "sigma_pred": 0.021072967624548564,
+     "measured": -0.0012833412830863481,
+     "measured_sigma": 0.0053847798004496425,
+     "z": 0.5202680503922564
+    },
+    {
+     "feature_id": "BR-D-089",
+     "field": "main",
+     "predicted_bits": 2.381873189020536,
+     "realised_bits": 0.12568238133938306,
+     "mu_pred": 0.00385551324637493,
+     "sigma_pred": 0.0195347575301056,
+     "measured": 0.002189442482517257,
+     "measured_sigma": 0.013855049526980837,
+     "z": -0.06956656371457923
+    },
+    {
+     "feature_id": "BR-D-090",
+     "field": "main",
+     "predicted_bits": 2.4667153216975666,
+     "realised_bits": 2.376441191684734,
+     "mu_pred": 0.002786427923474308,
+     "sigma_pred": 0.018823056162072787,
+     "measured": 0.02042783721694316,
+     "measured_sigma": 0.0061558178111795385,
+     "z": 0.8907967642489676
+    },
+    {
+     "feature_id": "BR-D-093",
+     "field": "main",
+     "predicted_bits": 1.3897415752811861,
+     "realised_bits": 0.7695073723981575,
+     "mu_pred": 0.0018963691026362972,
+     "sigma_pred": 0.008743654684246796,
+     "measured": -0.003087613232411123,
+     "measured_sigma": 0.00195859158506151,
+     "z": -0.5562273188915404
+    },
+    {
+     "feature_id": "BR-D-094",
+     "field": "main",
+     "predicted_bits": 1.3828095547300485,
+     "realised_bits": 0.00042525626231252033,
+     "mu_pred": 0.0009670977636712455,
+     "sigma_pred": 0.008694578045847669,
+     "measured": 0.0008794306467836098,
+     "measured_sigma": 0.0017121113386715857,
+     "z": -0.00989298125259499
+    },
+    {
+     "feature_id": "BR-D-097",
+     "field": "main",
+     "predicted_bits": 2.3795496984449884,
+     "realised_bits": 0.8093551457745058,
+     "mu_pred": -0.003147368442291202,
+     "sigma_pred": 0.01950211932415748,
+     "measured": 0.002348385532772699,
+     "measured_sigma": 0.002445277263777331,
+     "z": 0.2796135164972946
+    },
+    {
+     "feature_id": "BR-D-098",
+     "field": "main",
+     "predicted_bits": 2.4790526092846994,
+     "realised_bits": 1.1426843697428695,
+     "mu_pred": 0.004349643308703537,
+     "sigma_pred": 0.01899015805873019,
+     "measured": -0.0024657281690492394,
+     "measured_sigma": 0.0061982814110042505,
+     "z": -0.34117618364020086
+    },
+    {
+     "feature_id": "BR-D-099",
+     "field": "main",
+     "predicted_bits": 1.3825280652932188,
+     "realised_bits": 0.00029490458209789275,
+     "mu_pred": 0.0009098155763542507,
+     "sigma_pred": 0.00869258930794112,
+     "measured": 0.0009828171973965652,
+     "measured_sigma": 0.0022513549934258152,
+     "z": 0.008129895437993771
+    },
+    {
+     "feature_id": "BR-D-100",
+     "field": "main",
+     "predicted_bits": 2.461157664034376,
+     "realised_bits": 0.005223189049033489,
+     "mu_pred": 0.0016736226228226928,
+     "sigma_pred": 0.018748230619622996,
+     "measured": 0.0013784729799040838,
+     "measured_sigma": 0.003436052313356948,
+     "z": -0.01548488573768254
+    },
+    {
+     "feature_id": "BR-D-101",
+     "field": "main",
+     "predicted_bits": 2.461307837591303,
+     "realised_bits": 0.007282484324072143,
+     "mu_pred": 0.001713073397535092,
+     "sigma_pred": 0.01875024882367182,
+     "measured": 0.0020618317131141975,
+     "measured_sigma": 0.0028622843377943954,
+     "z": 0.018387192231331246
+    },
+    {
+     "feature_id": "BR-D-102",
+     "field": "main",
+     "predicted_bits": 2.2800383357359753,
+     "realised_bits": 0.06384468790665815,
+     "mu_pred": -0.002111285167363117,
+     "sigma_pred": 0.016218808115114006,
+     "measured": -0.003149376600093037,
+     "measured_sigma": 0.003966219752616455,
+     "z": -0.06217335519218773
+    },
+    {
+     "feature_id": "BR-D-103",
+     "field": "main",
+     "predicted_bits": 2.779564906076685,
+     "realised_bits": 2.4720784142867713,
+     "mu_pred": -0.015436028851568164,
+     "sigma_pred": 0.023181539382998603,
+     "measured": 0.0031875877627242175,
+     "measured_sigma": 0.006561714649968953,
+     "z": 0.773010522260594
+    },
+    {
+     "feature_id": "BR-D-104",
+     "field": "main",
+     "predicted_bits": 2.2753814840990545,
+     "realised_bits": 0.7413444387125419,
+     "mu_pred": 0.0017178372257385553,
+     "sigma_pred": 0.01616422237400572,
+     "measured": -0.0028536752050071683,
+     "measured_sigma": 0.007069028319611425,
+     "z": -0.2591212082936112
+    },
+    {
+     "feature_id": "BR-D-105",
+     "field": "main",
+     "predicted_bits": 2.2776728541257647,
+     "realised_bits": 0.31139665433506036,
+     "mu_pred": -0.0019212083122961045,
+     "sigma_pred": 0.01619105985073201,
+     "measured": -0.00442848977072065,
+     "measured_sigma": 0.0023336683378876676,
+     "z": -0.1532720386251089
+    },
+    {
+     "feature_id": "BR-D-107",
+     "field": "main",
+     "predicted_bits": 2.3967196100489394,
+     "realised_bits": 2.1050741382939235,
+     "mu_pred": -0.006749999446947796,
+     "sigma_pred": 0.017643081293747146,
+     "measured": 0.007528896649728542,
+     "measured_sigma": 0.00280887818692908,
+     "z": 0.7992541216918271
+    },
+    {
+     "feature_id": "BR-D-108",
+     "field": "main",
+     "predicted_bits": 0.9632372251498097,
+     "realised_bits": 0.0025699692737235695,
+     "mu_pred": 0.0007127562904102505,
+     "sigma_pred": 0.006998379040760649,
+     "measured": 0.0009625606672711623,
+     "measured_sigma": 0.0020174855849825497,
+     "z": 0.03429788566225277
+    },
+    {
+     "feature_id": "BR-D-109",
+     "field": "main",
+     "predicted_bits": 2.4580088593512217,
+     "realised_bits": 0.833125817289398,
+     "mu_pred": 7.714836635507559e-05,
+     "sigma_pred": 0.018705960077161004,
+     "measured": -0.005027651173280063,
+     "measured_sigma": 0.001731363635708921,
+     "z": -0.2717354905788199
+    },
+    {
+     "feature_id": "BR-D-110",
+     "field": "main",
+     "predicted_bits": 2.4580279523823227,
+     "realised_bits": 0.06314927413671816,
+     "mu_pred": 0.00015120584364865285,
+     "sigma_pred": 0.0187062161195926,
+     "measured": -0.000896034050101217,
+     "measured_sigma": 0.0030369968146869344,
+     "z": -0.05525998197682769
+    },
+    {
+     "feature_id": "BR-D-111",
+     "field": "main",
+     "predicted_bits": 2.5778640307391076,
+     "realised_bits": 2.0044561977748763,
+     "mu_pred": -0.011141338123802804,
+     "sigma_pred": 0.020086341679783484,
+     "measured": 0.002118592563336319,
+     "measured_sigma": 0.005072301553380158,
+     "z": 0.6400542385326081
+    },
+    {
+     "feature_id": "BR-D-112",
+     "field": "main",
+     "predicted_bits": 0.9641488196324011,
+     "realised_bits": 0.0625165449726334,
+     "mu_pred": -0.0013386117046727097,
+     "sigma_pred": 0.007004380921670017,
+     "measured": -8.048534877807493e-05,
+     "measured_sigma": 0.0008326981996187498,
+     "z": 0.1783639316016414
+    },
+    {
+     "feature_id": "BR-D-114",
+     "field": "main",
+     "predicted_bits": 2.3749005800111815,
+     "realised_bits": 0.15467155604880223,
+     "mu_pred": 0.00017631250726472163,
+     "sigma_pred": 0.019436964450251466,
+     "measured": -0.0016912106847729149,
+     "measured_sigma": 0.0017940547202783545,
+     "z": -0.09567432612139178
+    },
+    {
+     "feature_id": "BR-D-115",
+     "field": "main",
+     "predicted_bits": 2.3471905235263875,
+     "realised_bits": 0.04465446537852978,
+     "mu_pred": -0.005224858972955861,
+     "sigma_pred": 0.017024978261802822,
+     "measured": -0.0043625139668347105,
+     "measured_sigma": 0.004551672324164954,
+     "z": 0.04893312768652016
+    },
+    {
+     "feature_id": "BR-D-117",
+     "field": "main",
+     "predicted_bits": 2.3749643641619858,
+     "realised_bits": 0.006329641028270535,
+     "mu_pred": 0.0004075966902470163,
+     "sigma_pred": 0.019437856985390748,
+     "measured": 4.908154459809522e-05,
+     "measured_sigma": 0.002134183901395378,
+     "z": -0.018333993341442104
+    },
+    {
+     "feature_id": "BR-D-119",
+     "field": "main",
+     "predicted_bits": 1.380377094559771,
+     "realised_bits": 0.26745339629892034,
+     "mu_pred": 8.71430667536843e-05,
+     "sigma_pred": 0.008677403179482266,
+     "measured": 0.002505773637519807,
+     "measured_sigma": 0.001635488792616853,
+     "z": 0.2739048891726782
+    },
+    {
+     "feature_id": "BR-B-003",
+     "field": "main",
+     "predicted_bits": 1.3876926028806356,
+     "realised_bits": 1.4974470062298813,
+     "mu_pred": 0.0016754192729631298,
+     "sigma_pred": 0.008729128221271205,
+     "measured": 0.0112075525632299,
+     "measured_sigma": 0.0015249124670942253,
+     "z": 1.0757009717577477
+    },
+    {
+     "feature_id": "BR-B-010",
+     "field": "main",
+     "predicted_bits": 1.0344629247638284,
+     "realised_bits": 0.0024540014851321757,
+     "mu_pred": 0.010289453290235576,
+     "sigma_pred": 0.0074749320244449895,
+     "measured": 0.010533546682805461,
+     "measured_sigma": 0.0007862814984992376,
+     "z": 0.03247575760265155
+    },
+    {
+     "feature_id": "BR-B-011",
+     "field": "main",
+     "predicted_bits": 2.7201179228696466,
+     "realised_bits": 0.001532561009202125,
+     "mu_pred": 0.016731655424926384,
+     "sigma_pred": 0.022549522155410694,
+     "measured": 0.016571983946210525,
+     "measured_sigma": 0.011895028123557257,
+     "z": -0.0062629624553185645
+    },
+    {
+     "feature_id": "BR-B-012",
+     "field": "main",
+     "predicted_bits": 0.9709720766605668,
+     "realised_bits": 3.657595324000194,
+     "mu_pred": 0.003384261736379948,
+     "sigma_pred": 0.0070493825711972135,
+     "measured": -0.049217404134042575,
+     "measured_sigma": 0.016585123502990008,
+     "z": -2.918892859906512
+    },
+    {
+     "feature_id": "BR-B-013",
+     "field": "main",
+     "predicted_bits": 1.596082009727397,
+     "realised_bits": 0.668772469583189,
+     "mu_pred": 0.009784384163307375,
+     "sigma_pred": 0.010299751197234515,
+     "measured": 0.005323007887454212,
+     "measured_sigma": 0.010909223252827676,
+     "z": -0.2973616370298533
+    },
+    {
+     "feature_id": "BR-B-014",
+     "field": "main",
+     "predicted_bits": 1.3939158228025599,
+     "realised_bits": 0.8264722304034738,
+     "mu_pred": 0.0022827458634523666,
+     "sigma_pred": 0.008773301581077432,
+     "measured": -0.0030042354149270346,
+     "measured_sigma": 0.004159708791697261,
+     "z": -0.5445174603288347
+    },
+    {
+     "feature_id": "BR-B-015",
+     "field": "main",
+     "predicted_bits": 3.088007736772206,
+     "realised_bits": 2.111120723648543,
+     "mu_pred": 0.022089419312969732,
+     "sigma_pred": 0.02881534374380881,
+     "measured": 0.007747134702459375,
+     "measured_sigma": 0.005419462805661415,
+     "z": -0.4891547036200594
+    },
+    {
+     "feature_id": "BR-B-016",
+     "field": "main",
+     "predicted_bits": 3.494878044835932,
+     "realised_bits": 2.4641361226773726,
+     "mu_pred": 0.03212035894425962,
+     "sigma_pred": 0.03831888410205897,
+     "measured": 0.013602429488101905,
+     "measured_sigma": 0.009481868419521505,
+     "z": -0.469110197547904
+    },
+    {
+     "feature_id": "BR-B-017",
+     "field": "main",
+     "predicted_bits": 1.4275573760545268,
+     "realised_bits": 1.5079390695795551,
+     "mu_pred": 0.004309432663283864,
+     "sigma_pred": 0.009014862703653275,
+     "measured": -0.005302214533954255,
+     "measured_sigma": 0.004131224912702303,
+     "z": -0.9692688833351876
+    },
+    {
+     "feature_id": "BR-B-018",
+     "field": "main",
+     "predicted_bits": 3.023306536310394,
+     "realised_bits": 2.9960916528829857,
+     "mu_pred": 0.020648949234142025,
+     "sigma_pred": 0.02753346297589202,
+     "measured": -0.006362013121150579,
+     "measured_sigma": 0.006146192070311126,
+     "z": -0.9574580124963269
+    },
+    {
+     "feature_id": "BR-PH-001",
+     "field": "main",
+     "predicted_bits": 1.0573040433446288,
+     "realised_bits": 0.9999994945707701,
+     "mu_pred": 0.011913241151633523,
+     "sigma_pred": 0.007631162659794777,
+     "measured": 0.004670852275244696,
+     "measured_sigma": 0.0010928243513126077,
+     "z": -0.9394701008936283
+    },
+    {
+     "feature_id": "BR-PH-002",
+     "field": "main",
+     "predicted_bits": 1.0670483212376465,
+     "realised_bits": 2.0583144500691666,
+     "mu_pred": 0.012556134189877728,
+     "sigma_pred": 0.007698339101342837,
+     "measured": -0.004349940468107409,
+     "measured_sigma": 0.0002974480712769968,
+     "z": -2.194430393392899
+    },
+    {
+     "feature_id": "BR-PH-003",
+     "field": "main",
+     "predicted_bits": 2.7201240381146987,
+     "realised_bits": 3.279365931657308,
+     "mu_pred": -0.016731888205356756,
+     "sigma_pred": 0.022549619991050998,
+     "measured": 0.016705455837277804,
+     "measured_sigma": 0.0018616759261010354,
+     "z": 1.4778062246705048
+    },
+    {
+     "feature_id": "BR-PH-004",
+     "field": "main",
+     "predicted_bits": 1.0677324726001394,
+     "realised_bits": 1.696887222451333,
+     "mu_pred": 0.012600357378443847,
+     "sigma_pred": 0.0077030675988528155,
+     "measured": -0.00029476873545450973,
+     "measured_sigma": 0.00025451630967808617,
+     "z": -1.6731117692627966
+    },
+    {
+     "feature_id": "BR-PB-001",
+     "field": "main",
+     "predicted_bits": 1.0018160097028186,
+     "realised_bits": 3.295955716371116,
+     "mu_pred": 0.007502334170794953,
+     "sigma_pred": 0.007254552628170526,
+     "measured": -0.033352186539343895,
+     "measured_sigma": 0.003740473050568628,
+     "z": -5.0054009680204645
+    },
+    {
+     "feature_id": "BR-PB-002",
+     "field": "main",
+     "predicted_bits": 1.0319622881460246,
+     "realised_bits": 1.350445941748067,
+     "mu_pred": 0.010099243808405161,
+     "sigma_pred": 0.0074579315137105456,
+     "measured": 0.00029118208896214393,
+     "measured_sigma": 0.00028506979601699764,
+     "z": -1.3141585572218342
+    },
+    {
+     "feature_id": "BR-PB-003",
+     "field": "main",
+     "predicted_bits": 2.5082340280306856,
+     "realised_bits": 0.7192178991181953,
+     "mu_pred": -0.006787985567166531,
+     "sigma_pred": 0.019390948078123634,
+     "measured": -0.0022601341110690286,
+     "measured_sigma": 0.0011320972911727577,
+     "z": 0.23310641694976605
+    },
+    {
+     "feature_id": "BR-PB-004",
+     "field": "main",
+     "predicted_bits": 2.395543387584496,
+     "realised_bits": 1.1388326547741532,
+     "mu_pred": -0.006660865709021354,
+     "sigma_pred": 0.019727810921541755,
+     "measured": 0.0008312871692755597,
+     "measured_sigma": 0.00024966779672311795,
+     "z": 0.37974578073112597
+    }
+   ],
+   "heuristic_eig_baseline": {
+    "n": 97,
+    "spearman": 0.13813644014306753,
+    "spearman_ci95": [
+     -0.08075926951599934,
+     0.34120729526547844
+    ],
+    "note": "heuristic binary EIG (engine.py) vs realised Δh information; heuristic, not calibrated"
+   }
+  },
+  {
+   "material": "polymer",
+   "field": "fine",
+   "target": "surface geometry Δh (µm)",
+   "hidden_modality": "AFM (+FIRE)",
+   "predictor_set": "full",
+   "n_heldout": 79,
+   "n_folds_used": 5,
+   "k": 5,
+   "buffer_um": 1.0,
+   "predictors": [
+    "se",
+    "bsd_sum",
+    "bsd_composition",
+    "bsd_height_estimate",
+    "log_area"
+   ],
+   "excluded": {
+    "target_unavailable": 195,
+    "predictor_missing": 0,
+    "derived_from_hidden_modality": 0,
+    "below_resolution": 0
+   },
+   "ranking": {
+    "spearman": 0.245715676728335,
+    "spearman_ci95": [
+     0.012476291385863526,
+     0.44991123567470814
+    ],
+    "pearson": 0.36285859439977347,
+    "pearson_ci95": [
+     0.16323484665325294,
+     0.5328811102712534
+    ],
+    "top_quintile_mean_realised_bits": 1.3144662970824084,
+    "overall_mean_realised_bits": 0.830173090439313,
+    "top_quintile_capture_ratio": 1.5833641348056897
+   },
+   "calibration": {
+    "bins": [
+     {
+      "n": 16,
+      "mean_predicted_bits": 0.9987636299138216,
+      "empirical_bits": 0.7535986888146471,
+      "empirical_ci95": [
+       0.4599066311658527,
+       0.9875551561453917
+      ],
+      "mean_predicted_sigma": 0.008143352810131219,
+      "rms_error": 0.006698577771437053
+     },
+     {
+      "n": 16,
+      "mean_predicted_bits": 1.132018053771846,
+      "empirical_bits": 0.5707059519046389,
+      "empirical_ci95": [
+       0.30770231651029123,
+       0.7867128704440162
+      ],
+      "mean_predicted_sigma": 0.00822638979848115,
+      "rms_error": 0.004614235917892815
+     },
+     {
+      "n": 15,
+      "mean_predicted_bits": 1.197341011880615,
+      "empirical_bits": 0.696355634628445,
+      "empirical_ci95": [
+       0.416886026683633,
+       0.9317038980474334
+      ],
+      "mean_predicted_sigma": 0.007665826610488128,
+      "rms_error": 0.004706772946796355
+     },
+     {
+      "n": 16,
+      "mean_predicted_bits": 1.5186471589191815,
+      "empirical_bits": 1.9025510176728455,
+      "empirical_ci95": [
+       1.3139703749677534,
+       2.2496720843447187
+      ],
+      "mean_predicted_sigma": 0.008805880012500066,
+      "rms_error": 0.011099025139079588
+     },
+     {
+      "n": 16,
+      "mean_predicted_bits": 1.9754442400523133,
+      "empirical_bits": 2.014224068626386,
+      "empirical_ci95": [
+       1.4098874560462862,
+       2.394438590886713
+      ],
+      "mean_predicted_sigma": 0.011946493061097598,
+      "rms_error": 0.01205836254836092
+     }
+    ],
+    "MACE_bits": 0.344067751183398,
+    "coverage_68": 0.810126582278481,
+    "coverage_95": 0.9873417721518988,
+    "expected_coverage": [
+     0.683,
+     0.954
+    ],
+    "variance_ratio_mean_e2_over_mean_sigma2": 0.8552819406667078,
+    "prediction_interval_note": "95 % interval for Δ = μ_pred ± 1.96·√(σ_pred² + σ_meas²)"
+   },
+   "predictive_skill": {
+    "rmse_model": 0.008485564072025805,
+    "rmse_predict_zero": 0.01373771592346923,
+    "r2_vs_zero": 0.6184667684412549
+   },
+   "status": "evaluable",
+   "calibration_verdict": "miscalibrated (see coverage/MACE)",
+   "per_feature": [
+    {
+     "feature_id": "POF-D-018",
+     "field": "fine",
+     "predicted_bits": 1.0937833360973563,
+     "realised_bits": 0.0024453346083487446,
+     "mu_pred": 0.010862210102070067,
+     "sigma_pred": 0.009304913864489095,
+     "measured": 0.010574645585213139,
+     "measured_sigma": 0.003412174694219568,
+     "z": -0.0290152085696052
+    },
+    {
+     "feature_id": "POF-D-022",
+     "field": "fine",
+     "predicted_bits": 1.1317026938217183,
+     "realised_bits": 0.19479784261495606,
+     "mu_pred": 0.0007420487833828505,
+     "sigma_pred": 0.008192080679663151,
+     "measured": -0.0015974946027730516,
+     "measured_sigma": 0.0007181845427864125,
+     "z": -0.2844948007989866
+    },
+    {
+     "feature_id": "POF-D-023",
+     "field": "fine",
+     "predicted_bits": 1.1384864887974573,
+     "realised_bits": 0.28607371655721303,
+     "mu_pred": 0.002256096484721192,
+     "sigma_pred": 0.008240819428920305,
+     "measured": 0.0051875171188238344,
+     "measured_sigma": 0.00828475667804551,
+     "z": 0.2508620660714056
+    },
+    {
+     "feature_id": "POF-D-024",
+     "field": "fine",
+     "predicted_bits": 1.2292944726194368,
+     "realised_bits": 1.0222934459307633,
+     "mu_pred": 0.008375492453579199,
+     "sigma_pred": 0.008910111084858613,
+     "measured": 0.015803891101523974,
+     "measured_sigma": 0.008387769084041782,
+     "z": 0.6070429225491789
+    },
+    {
+     "feature_id": "POF-D-025",
+     "field": "fine",
+     "predicted_bits": 1.1343619044395952,
+     "realised_bits": 0.47234818004845625,
+     "mu_pred": 0.0015247771880122357,
+     "sigma_pred": 0.008211165840650477,
+     "measured": 0.005565434177108003,
+     "measured_sigma": 0.0018870063458887216,
+     "z": 0.4795916753445167
+    },
+    {
+     "feature_id": "POF-D-026",
+     "field": "fine",
+     "predicted_bits": 1.2519738729084668,
+     "realised_bits": 2.097120418261105,
+     "mu_pred": 0.007324206484084215,
+     "sigma_pred": 0.0066595710993601585,
+     "measured": 0.020140902852089634,
+     "measured_sigma": 0.004245946611754029,
+     "z": 1.6227833659031785
+    },
+    {
+     "feature_id": "POF-D-027",
+     "field": "fine",
+     "predicted_bits": 1.9516924882631628,
+     "realised_bits": 0.10011435964092086,
+     "mu_pred": 0.017748111690075997,
+     "sigma_pred": 0.011512694741375045,
+     "measured": 0.01893688005093178,
+     "measured_sigma": 0.008740546381078663,
+     "z": 0.08224077214780333
+    },
+    {
+     "feature_id": "POF-D-028",
+     "field": "fine",
+     "predicted_bits": 1.0158047539008663,
+     "realised_bits": 1.6015288816504953,
+     "mu_pred": 0.0030158059840692526,
+     "sigma_pred": 0.005414516805974679,
+     "measured": -0.00581145008059087,
+     "measured_sigma": 0.0027207343873784273,
+     "z": -1.456726459710868
+    },
+    {
+     "feature_id": "POF-D-031",
+     "field": "fine",
+     "predicted_bits": 0.9494729673940524,
+     "realised_bits": 0.1768093623759239,
+     "mu_pred": 0.0011486406594510734,
+     "sigma_pred": 0.008152754091262267,
+     "measured": -0.0014521559185173883,
+     "measured_sigma": 0.0013200839856273103,
+     "z": -0.31490698466607825
+    },
+    {
+     "feature_id": "POF-D-035",
+     "field": "fine",
+     "predicted_bits": 0.9712345994944567,
+     "realised_bits": 0.7040891108999597,
+     "mu_pred": 0.004177750941083026,
+     "sigma_pred": 0.00832159829016415,
+     "measured": -0.0021688382730773313,
+     "measured_sigma": 0.0021863081291310857,
+     "z": -0.7376317807362157
+    },
+    {
+     "feature_id": "POF-D-038",
+     "field": "fine",
+     "predicted_bits": 1.2977676723453053,
+     "realised_bits": 2.36911056412258,
+     "mu_pred": 0.011899564739742527,
+     "sigma_pred": 0.008290754735414367,
+     "measured": 0.030609913621433123,
+     "measured_sigma": 0.006652952179114664,
+     "z": 1.7601341289029042
+    },
+    {
+     "feature_id": "POF-D-039",
+     "field": "fine",
+     "predicted_bits": 1.2013916134610672,
+     "realised_bits": 0.002981109368856551,
+     "mu_pred": 0.004358319179960227,
+     "sigma_pred": 0.00764433189255018,
+     "measured": 0.004595875371186957,
+     "measured_sigma": 0.0014188144688165388,
+     "z": 0.030554300914613766
+    },
+    {
+     "feature_id": "POF-D-040",
+     "field": "fine",
+     "predicted_bits": 1.7072215496577599,
+     "realised_bits": 0.16960326824718244,
+     "mu_pred": 0.013928546797642917,
+     "sigma_pred": 0.009576746826697662,
+     "measured": 0.012342372253428262,
+     "measured_sigma": 0.005857342173905437,
+     "z": -0.14129502364774196
+    },
+    {
+     "feature_id": "POF-D-041",
+     "field": "fine",
+     "predicted_bits": 1.5165915617160102,
+     "realised_bits": 0.12468110307341275,
+     "mu_pred": 0.008404909587716962,
+     "sigma_pred": 0.00825897512306368,
+     "measured": 0.007066641817376425,
+     "measured_sigma": 0.0025447754532473684,
+     "z": -0.15485378081718992
+    },
+    {
+     "feature_id": "POF-D-042",
+     "field": "fine",
+     "predicted_bits": 1.1894270644074867,
+     "realised_bits": 0.6900012418459534,
+     "mu_pred": 0.0022103714866790474,
+     "sigma_pred": 0.00756639978358161,
+     "measured": -0.0024629465011434893,
+     "measured_sigma": 0.0014140710163051341,
+     "z": -0.6071292355057506
+    },
+    {
+     "feature_id": "POF-D-044",
+     "field": "fine",
+     "predicted_bits": 1.6093249996158647,
+     "realised_bits": 2.303660517500653,
+     "mu_pred": 0.009749458379354852,
+     "sigma_pred": 0.0088808953264764,
+     "measured": 0.02464487694843723,
+     "measured_sigma": 0.007448656131075896,
+     "z": 1.2850776874813516
+    },
+    {
+     "feature_id": "POF-D-045",
+     "field": "fine",
+     "predicted_bits": 1.4437452443963243,
+     "realised_bits": 0.10782377669636149,
+     "mu_pred": 0.007317882659860073,
+     "sigma_pred": 0.007794033927816032,
+     "measured": 0.008554953496052235,
+     "measured_sigma": 0.00636823803646559,
+     "z": 0.12290988173833342
+    },
+    {
+     "feature_id": "POF-D-046",
+     "field": "fine",
+     "predicted_bits": 0.9482128080256996,
+     "realised_bits": 1.1798208500168879,
+     "mu_pred": 0.0006323841277434119,
+     "sigma_pred": 0.008143026469574004,
+     "measured": -0.009399279138387156,
+     "measured_sigma": 0.004157585963875514,
+     "z": -1.0971963401896814
+    },
+    {
+     "feature_id": "POF-D-047",
+     "field": "fine",
+     "predicted_bits": 1.2305496398611246,
+     "realised_bits": 0.2763079861588832,
+     "mu_pred": 0.007373993234165993,
+     "sigma_pred": 0.007836349899427282,
+     "measured": 0.004852024736972837,
+     "measured_sigma": 0.0010491938564866693,
+     "z": -0.31898314114698245
+    },
+    {
+     "feature_id": "POF-D-048",
+     "field": "fine",
+     "predicted_bits": 1.148871867169197,
+     "realised_bits": 0.17692280924843476,
+     "mu_pred": 0.003481740202412196,
+     "sigma_pred": 0.008315763637803649,
+     "measured": 0.0012664783101362293,
+     "measured_sigma": 0.0008524946955943194,
+     "z": -0.2650041987305879
+    },
+    {
+     "feature_id": "POF-D-049",
+     "field": "fine",
+     "predicted_bits": 1.0663525779237257,
+     "realised_bits": 1.1209173572853792,
+     "mu_pred": 0.009694241442965396,
+     "sigma_pred": 0.009079765080887765,
+     "measured": 0.0001635671145598385,
+     "measured_sigma": 0.000985088848896554,
+     "z": -1.0435372884794603
+    },
+    {
+     "feature_id": "POF-D-050",
+     "field": "fine",
+     "predicted_bits": 1.9393305051817222,
+     "realised_bits": 1.9029663154873853,
+     "mu_pred": 0.01754547457988722,
+     "sigma_pred": 0.011407400687692967,
+     "measured": 0.028647941351763517,
+     "measured_sigma": 0.006933627851293558,
+     "z": 0.831688651546798
+    },
+    {
+     "feature_id": "POF-D-053",
+     "field": "fine",
+     "predicted_bits": 2.4310963237192786,
+     "realised_bits": 1.1929457864296056,
+     "mu_pred": 0.022910427587971172,
+     "sigma_pred": 0.01632728209684179,
+     "measured": 0.029244418495952624,
+     "measured_sigma": 0.0034704253234504553,
+     "z": 0.3794619026913239
+    },
+    {
+     "feature_id": "POF-D-057",
+     "field": "fine",
+     "predicted_bits": 1.7212536974276138,
+     "realised_bits": 2.245230621410329,
+     "mu_pred": 0.030407389066989685,
+     "sigma_pred": 0.011598373190202517,
+     "measured": 0.013299327654942532,
+     "measured_sigma": 0.004411468418537635,
+     "z": -1.3786815669281633
+    },
+    {
+     "feature_id": "POF-D-058",
+     "field": "fine",
+     "predicted_bits": 1.78041555586875,
+     "realised_bits": 2.578256731145844,
+     "mu_pred": 0.032792178077518726,
+     "sigma_pred": 0.012131983031463026,
+     "measured": 0.011057248035513405,
+     "measured_sigma": 0.003564740103053696,
+     "z": -1.7188752464134658
+    },
+    {
+     "feature_id": "POF-D-059",
+     "field": "fine",
+     "predicted_bits": 1.729256452862124,
+     "realised_bits": 0.2461270256213431,
+     "mu_pred": 0.014258586931005077,
+     "sigma_pred": 0.009739266398480984,
+     "measured": 0.016223230978186363,
+     "measured_sigma": 0.00281783514252887,
+     "z": 0.19377646975712515
+    },
+    {
+     "feature_id": "POF-D-060",
+     "field": "fine",
+     "predicted_bits": 1.1350391138190132,
+     "realised_bits": 0.014993129720159506,
+     "mu_pred": 0.0016666873863014828,
+     "sigma_pred": 0.008216030322162195,
+     "measured": 0.0022756159822799604,
+     "measured_sigma": 0.0020442889535292534,
+     "z": 0.07192179034995308
+    },
+    {
+     "feature_id": "POF-D-061",
+     "field": "fine",
+     "predicted_bits": 0.9691361102306693,
+     "realised_bits": 1.5973158098964535,
+     "mu_pred": 0.003984529720206237,
+     "sigma_pred": 0.00830524508606455,
+     "measured": 0.018077234724705016,
+     "measured_sigma": 0.0037426127413062054,
+     "z": 1.5470221603723016
+    },
+    {
+     "feature_id": "POF-D-062",
+     "field": "fine",
+     "predicted_bits": 1.141759061746453,
+     "realised_bits": 0.38088671168917443,
+     "mu_pred": 0.002700945182140446,
+     "sigma_pred": 0.00826439217410072,
+     "measured": -0.0008033722794049834,
+     "measured_sigma": 0.0013191563662639492,
+     "z": -0.41872537881040495
+    },
+    {
+     "feature_id": "POF-D-063",
+     "field": "fine",
+     "predicted_bits": 1.0249737430746593,
+     "realised_bits": 1.051572744342275,
+     "mu_pred": 0.007710052635661038,
+     "sigma_pred": 0.008745767586370396,
+     "measured": -0.001249649649318096,
+     "measured_sigma": 0.0007509746323752599,
+     "z": -1.0207055014484931
+    },
+    {
+     "feature_id": "POF-D-064",
+     "field": "fine",
+     "predicted_bits": 1.1877629106579903,
+     "realised_bits": 0.4324569922336185,
+     "mu_pred": 0.0017151561900995422,
+     "sigma_pred": 0.007555599207697744,
+     "measured": -0.0016301317335358563,
+     "measured_sigma": 0.0052978451917356905,
+     "z": -0.36251865191287985
+    },
+    {
+     "feature_id": "POF-D-066",
+     "field": "fine",
+     "predicted_bits": 1.2207122447542018,
+     "realised_bits": 1.2653129819840994,
+     "mu_pred": 0.006502208430578594,
+     "sigma_pred": 0.007771230808288388,
+     "measured": 0.014571474508228727,
+     "measured_sigma": 0.0026275466706349904,
+     "z": 0.9836470970959951
+    },
+    {
+     "feature_id": "POF-D-067",
+     "field": "fine",
+     "predicted_bits": 0.9813583906097677,
+     "realised_bits": 0.9286264261225438,
+     "mu_pred": 0.0050126800027881415,
+     "sigma_pred": 0.008400709052578574,
+     "measured": -0.0029798366422367955,
+     "measured_sigma": 0.002389700582308278,
+     "z": -0.9151048533075852
+    },
+    {
+     "feature_id": "POF-D-072",
+     "field": "fine",
+     "predicted_bits": 1.217978075984435,
+     "realised_bits": 1.3377331654013698,
+     "mu_pred": 0.006240648772285937,
+     "sigma_pred": 0.007753192902560218,
+     "measured": -0.002328403909468639,
+     "measured_sigma": 0.0014949466748828,
+     "z": -1.0852392683933838
+    },
+    {
+     "feature_id": "POF-D-073",
+     "field": "fine",
+     "predicted_bits": 0.9859817038470016,
+     "realised_bits": 0.6257221970873033,
+     "mu_pred": 0.005354175553242694,
+     "sigma_pred": 0.008436958091283161,
+     "measured": -0.00044458422635737017,
+     "measured_sigma": 0.0015585187287911822,
+     "z": -0.675869804168295
+    },
+    {
+     "feature_id": "POF-D-074",
+     "field": "fine",
+     "predicted_bits": 1.5858146675823077,
+     "realised_bits": 0.14788381578656612,
+     "mu_pred": 0.009410819566286881,
+     "sigma_pred": 0.00871990842660583,
+     "measured": 0.00794119879194814,
+     "measured_sigma": 0.002738920962363255,
+     "z": -0.16079108633378253
+    },
+    {
+     "feature_id": "POF-D-075",
+     "field": "fine",
+     "predicted_bits": 1.1340504887500813,
+     "realised_bits": 0.5930835111085079,
+     "mu_pred": 0.0014549298310174742,
+     "sigma_pred": 0.008208929467688395,
+     "measured": 0.006200273558897349,
+     "measured_sigma": 0.0051776502360893996,
+     "z": 0.4889390309682407
+    },
+    {
+     "feature_id": "POF-D-076",
+     "field": "fine",
+     "predicted_bits": 1.0448633612429443,
+     "realised_bits": 0.15779884775618142,
+     "mu_pred": 0.008706146577468252,
+     "sigma_pred": 0.008905481876893287,
+     "measured": 0.006265899539788884,
+     "measured_sigma": 0.0014986080808679055,
+     "z": -0.27021700047519803
+    },
+    {
+     "feature_id": "POF-D-077",
+     "field": "fine",
+     "predicted_bits": 1.153259155025274,
+     "realised_bits": 0.5353501827898213,
+     "mu_pred": 0.003888953367940676,
+     "sigma_pred": 0.008347544473098848,
+     "measured": -0.0005188032053050967,
+     "measured_sigma": 0.001764059387510173,
+     "z": -0.5166204421123525
+    },
+    {
+     "feature_id": "POF-D-078",
+     "field": "fine",
+     "predicted_bits": 1.1604429130194767,
+     "realised_bits": 0.520299226765357,
+     "mu_pred": 0.0011451150917928918,
+     "sigma_pred": 0.0061590288693575985,
+     "measured": -0.0020225003242386667,
+     "measured_sigma": 0.005744213324002378,
+     "z": -0.37611323943869984
+    },
+    {
+     "feature_id": "POF-D-080",
+     "field": "fine",
+     "predicted_bits": 1.1319201738128102,
+     "realised_bits": 0.08304634434715848,
+     "mu_pred": 0.0008339666827953311,
+     "sigma_pred": 0.008193640560307606,
+     "measured": 0.0023016741661218794,
+     "measured_sigma": 0.0030809053630721206,
+     "z": 0.16766659582769988
+    },
+    {
+     "feature_id": "POF-D-081",
+     "field": "fine",
+     "predicted_bits": 1.1556837517678458,
+     "realised_bits": 0.4035624406766003,
+     "mu_pred": 0.0007727548239127441,
+     "sigma_pred": 0.0061336588890470445,
+     "measured": 0.003440400780786778,
+     "measured_sigma": 0.0055743975627291584,
+     "z": 0.3218573851176711
+    },
+    {
+     "feature_id": "POF-D-082",
+     "field": "fine",
+     "predicted_bits": 0.9566506064168822,
+     "realised_bits": 0.6288092221048707,
+     "mu_pred": 0.00020056089096081697,
+     "sigma_pred": 0.0051245933584407105,
+     "measured": 0.0038342104427181497,
+     "measured_sigma": 0.0010193379119563637,
+     "z": 0.6954368255160515
+    },
+    {
+     "feature_id": "POF-D-085",
+     "field": "fine",
+     "predicted_bits": 1.1915244036855652,
+     "realised_bits": 0.1276798340941441,
+     "mu_pred": 0.0027096393961164875,
+     "sigma_pred": 0.007580025319625508,
+     "measured": 0.0010852474860023533,
+     "measured_sigma": 0.003800104738640826,
+     "z": -0.1915727272558777
+    },
+    {
+     "feature_id": "POF-D-088",
+     "field": "fine",
+     "predicted_bits": 1.1858683710668112,
+     "realised_bits": 0.1955139182559235,
+     "mu_pred": -0.0008568000675949873,
+     "sigma_pred": 0.007543314936539828,
+     "measured": -0.0029165259573775567,
+     "measured_sigma": 0.0032248096078112357,
+     "z": -0.2510722289667746
+    },
+    {
+     "feature_id": "POF-D-090",
+     "field": "fine",
+     "predicted_bits": 1.1863818059302615,
+     "realised_bits": 0.3779149885523645,
+     "mu_pred": 0.0022994518260972653,
+     "sigma_pred": 0.0062984159969979615,
+     "measured": 0.0048560515498654935,
+     "measured_sigma": 0.002657660980596932,
+     "z": 0.3739813543531145
+    },
+    {
+     "feature_id": "POF-D-092",
+     "field": "fine",
+     "predicted_bits": 1.142773673741756,
+     "realised_bits": 0.035198963094395255,
+     "mu_pred": 0.002825032293083758,
+     "sigma_pred": 0.008271708601014316,
+     "measured": 0.001885429994732159,
+     "measured_sigma": 0.002350663561653304,
+     "z": -0.10926584527289711
+    },
+    {
+     "feature_id": "POF-D-093",
+     "field": "fine",
+     "predicted_bits": 0.9868338742089579,
+     "realised_bits": 0.23514609029803182,
+     "mu_pred": 0.005414998906272173,
+     "sigma_pred": 0.008443647859261902,
+     "measured": 0.0023514805527861697,
+     "measured_sigma": 0.0015559580656300343,
+     "z": -0.35681165543713805
+    },
+    {
+     "feature_id": "POF-D-097",
+     "field": "fine",
+     "predicted_bits": 1.6239272461259575,
+     "realised_bits": 2.500130592104484,
+     "mu_pred": 0.009959400315460557,
+     "sigma_pred": 0.008982051424814546,
+     "measured": 0.02711475831032137,
+     "measured_sigma": 0.013633005987090612,
+     "z": 1.050804117451452
+    },
+    {
+     "feature_id": "POF-D-099",
+     "field": "fine",
+     "predicted_bits": 1.0250486292432188,
+     "realised_bits": 0.03972240098421613,
+     "mu_pred": 0.007713989688864064,
+     "sigma_pred": 0.008746366098589229,
+     "measured": 0.006539844010043187,
+     "measured_sigma": 0.002251525932534863,
+     "z": -0.13000537489186625
+    },
+    {
+     "feature_id": "POF-D-100",
+     "field": "fine",
+     "predicted_bits": 1.185417422286565,
+     "realised_bits": 0.002493705827995701,
+     "mu_pred": 0.0004576920501427745,
+     "sigma_pred": 0.007540392774109083,
+     "measured": 0.0006749254508832078,
+     "measured_sigma": 0.003629065305405417,
+     "z": 0.02595923329591026
+    },
+    {
+     "feature_id": "POF-D-101",
+     "field": "fine",
+     "predicted_bits": 1.134749910195682,
+     "realised_bits": 0.5511745182988955,
+     "mu_pred": 0.0016076014390207219,
+     "sigma_pred": 0.008213952729328825,
+     "measured": 0.006107691076225837,
+     "measured_sigma": 0.002124278330013022,
+     "z": 0.5304085100367975
+    },
+    {
+     "feature_id": "POF-D-104",
+     "field": "fine",
+     "predicted_bits": 1.8078357173534074,
+     "realised_bits": 0.40322745832108986,
+     "mu_pred": 0.012615491061852467,
+     "sigma_pred": 0.010337421241500073,
+     "measured": 0.009949290749698893,
+     "measured_sigma": 0.009303486385509794,
+     "z": -0.19171023513582502
+    },
+    {
+     "feature_id": "POF-D-105",
+     "field": "fine",
+     "predicted_bits": 1.6713091205263415,
+     "realised_bits": 0.6128738553576883,
+     "mu_pred": 0.013395468671828423,
+     "sigma_pred": 0.00931659183156598,
+     "measured": 0.016960232354138342,
+     "measured_sigma": 0.01230887348983193,
+     "z": 0.2309203021737353
+    },
+    {
+     "feature_id": "POF-D-106",
+     "field": "fine",
+     "predicted_bits": 1.0408902506995126,
+     "realised_bits": 1.5802615803442055e-05,
+     "mu_pred": 0.008514363965114536,
+     "sigma_pred": 0.008873456389490457,
+     "measured": 0.008537461458701507,
+     "measured_sigma": 0.003731465825892479,
+     "z": 0.0023994619468900203
+    },
+    {
+     "feature_id": "POF-D-107",
+     "field": "fine",
+     "predicted_bits": 1.8128138559551454,
+     "realised_bits": 1.42554352628312,
+     "mu_pred": 0.015533281280792264,
+     "sigma_pred": 0.010376320881238413,
+     "measured": 0.023214218958835305,
+     "measured_sigma": 0.015509568560271433,
+     "z": 0.4116144934488273
+    },
+    {
+     "feature_id": "POF-D-108",
+     "field": "fine",
+     "predicted_bits": 1.1891033274562286,
+     "realised_bits": 0.30580407121922193,
+     "mu_pred": 0.0021230207993808126,
+     "sigma_pred": 0.007564297944806634,
+     "measured": -0.0005592456640155618,
+     "measured_sigma": 0.0014629464266431675,
+     "z": -0.34814431361516185
+    },
+    {
+     "feature_id": "POF-D-109",
+     "field": "fine",
+     "predicted_bits": 1.135590457285136,
+     "realised_bits": 1.1450440325053273,
+     "mu_pred": 0.0017739465148986357,
+     "sigma_pred": 0.008219991938126867,
+     "measured": 0.01006204064637837,
+     "measured_sigma": 0.006273239486424846,
+     "z": 0.8015332482336057
+    },
+    {
+     "feature_id": "POF-D-113",
+     "field": "fine",
+     "predicted_bits": 1.1878385053412304,
+     "realised_bits": 1.003910411669934,
+     "mu_pred": 0.006279365344207043,
+     "sigma_pred": 0.008600588682860063,
+     "measured": -0.001024632574059131,
+     "measured_sigma": 0.0020608197364562625,
+     "z": -0.8258663585346743
+    },
+    {
+     "feature_id": "POF-D-114",
+     "field": "fine",
+     "predicted_bits": 1.0019840310839843,
+     "realised_bits": 0.17948982638790656,
+     "mu_pred": 0.006410727090275913,
+     "sigma_pred": 0.008563018012079239,
+     "measured": 0.003787754728101218,
+     "measured_sigma": 0.0012509871613029001,
+     "z": -0.3030966141285464
+    },
+    {
+     "feature_id": "POF-D-115",
+     "field": "fine",
+     "predicted_bits": 1.2665413394534202,
+     "realised_bits": 0.050461136329113865,
+     "mu_pred": 0.010003386054300347,
+     "sigma_pred": 0.008077577175105391,
+     "measured": 0.01099706591454444,
+     "measured_sigma": 0.004934807970557037,
+     "z": 0.10497683965822262
+    },
+    {
+     "feature_id": "POF-D-119",
+     "field": "fine",
+     "predicted_bits": 1.0169189200903945,
+     "realised_bits": 0.9646469966383373,
+     "mu_pred": 0.007276669306328181,
+     "sigma_pred": 0.008681514275233624,
+     "measured": -0.000993644394388153,
+     "measured_sigma": 0.001662816681319718,
+     "z": -0.9356273925842126
+    },
+    {
+     "feature_id": "POF-D-120",
+     "field": "fine",
+     "predicted_bits": 1.0608533290580786,
+     "realised_bits": 0.2637520798921129,
+     "mu_pred": 0.009448486054942586,
+     "sigma_pred": 0.009034991618839255,
+     "measured": 0.006169777283741982,
+     "measured_sigma": 0.003651499180278678,
+     "z": -0.33645125624245986
+    },
+    {
+     "feature_id": "POF-D-121",
+     "field": "fine",
+     "predicted_bits": 1.1339042059564364,
+     "realised_bits": 1.075412207982318,
+     "mu_pred": 0.0014209463129729745,
+     "sigma_pred": 0.008207879088409132,
+     "measured": -0.006373092118569069,
+     "measured_sigma": 0.002494447802095209,
+     "z": -0.9085494521817331
+    },
+    {
+     "feature_id": "POF-B-017",
+     "field": "fine",
+     "predicted_bits": 1.5412123907092423,
+     "realised_bits": 1.006789112712682,
+     "mu_pred": -0.02313272844097628,
+     "sigma_pred": 0.010089550883607669,
+     "measured": -0.029566744761687386,
+     "measured_sigma": 0.00642507020868342,
+     "z": -0.5378879760620248
+    },
+    {
+     "feature_id": "POF-B-019",
+     "field": "fine",
+     "predicted_bits": 1.9833187119233253,
+     "realised_bits": 2.9535637994787485,
+     "mu_pred": -0.018271835280133833,
+     "sigma_pred": 0.011785919846487473,
+     "measured": -0.04193869524730062,
+     "measured_sigma": 0.011324225477557142,
+     "z": -1.4479924984021935
+    },
+    {
+     "feature_id": "POF-B-024",
+     "field": "fine",
+     "predicted_bits": 1.8435990335524848,
+     "realised_bits": 1.5528060592677557,
+     "mu_pred": -0.01314127817153828,
+     "sigma_pred": 0.01061962048377479,
+     "measured": -0.004643558947467047,
+     "measured_sigma": 0.01634134525010903,
+     "z": 0.43602943130596084
+    },
+    {
+     "feature_id": "POF-B-026",
+     "field": "fine",
+     "predicted_bits": 2.0262356505965604,
+     "realised_bits": 0.1376318166706418,
+     "mu_pred": -0.018995221944987057,
+     "sigma_pred": 0.012165729214683516,
+     "measured": -0.017582650456181473,
+     "measured_sigma": 0.008338871991952476,
+     "z": 0.09577212504656232
+    },
+    {
+     "feature_id": "POF-B-030",
+     "field": "fine",
+     "predicted_bits": 1.9080837563116555,
+     "realised_bits": 0.22331250985129278,
+     "mu_pred": -0.017038296801445786,
+     "sigma_pred": 0.011144950898200445,
+     "measured": -0.015182455117591627,
+     "measured_sigma": 0.007644645614853668,
+     "z": 0.13731894189223456
+    },
+    {
+     "feature_id": "POF-B-031",
+     "field": "fine",
+     "predicted_bits": 2.1413242676248445,
+     "realised_bits": 0.9902008298832675,
+     "mu_pred": -0.01776930424440128,
+     "sigma_pred": 0.01323815084173064,
+     "measured": -0.023057370493581433,
+     "measured_sigma": 0.014432016146121357,
+     "z": -0.270020190257642
+    },
+    {
+     "feature_id": "POF-B-033",
+     "field": "fine",
+     "predicted_bits": 1.9930272146311385,
+     "realised_bits": 0.19973816834300318,
+     "mu_pred": -0.018434174864664758,
+     "sigma_pred": 0.011870918179358864,
+     "measured": -0.01669399767194223,
+     "measured_sigma": 0.004083643833129982,
+     "z": 0.1386189063600466
+    },
+    {
+     "feature_id": "POF-B-035",
+     "field": "fine",
+     "predicted_bits": 1.348056776571902,
+     "realised_bits": 0.9432383407859175,
+     "mu_pred": -0.014573345217552644,
+     "sigma_pred": 0.008641963045288447,
+     "measured": -0.008510640955956269,
+     "measured_sigma": 0.00675377566209708,
+     "z": 0.5527630005412424
+    },
+    {
+     "feature_id": "POF-B-038",
+     "field": "fine",
+     "predicted_bits": 2.3807260246197886,
+     "realised_bits": 2.0182191313357416,
+     "mu_pred": -0.021960192144033115,
+     "sigma_pred": 0.015746752726111708,
+     "measured": -0.034054172191936835,
+     "measured_sigma": 0.015480351201598616,
+     "z": -0.5476924241207594
+    },
+    {
+     "feature_id": "POF-B-040",
+     "field": "fine",
+     "predicted_bits": 1.3606357864782048,
+     "realised_bits": 2.932661816674332,
+     "mu_pred": -0.008920981412358106,
+     "sigma_pred": 0.007287196308664714,
+     "measured": -0.03224161267826848,
+     "measured_sigma": 0.00707234090942368,
+     "z": -2.2964989294934184
+    },
+    {
+     "feature_id": "POF-B-043",
+     "field": "fine",
+     "predicted_bits": 1.1964224076773433,
+     "realised_bits": 0.44569001227831023,
+     "mu_pred": -0.006756249335502564,
+     "sigma_pred": 0.008664119054061182,
+     "measured": -0.010641348968670142,
+     "measured_sigma": 0.013405687224892025,
+     "z": -0.24339967715354932
+    },
+    {
+     "feature_id": "POF-B-044",
+     "field": "fine",
+     "predicted_bits": 1.6237221643300555,
+     "realised_bits": 0.018509969408765117,
+     "mu_pred": -0.009956453209497958,
+     "sigma_pred": 0.008980624476836683,
+     "measured": -0.0094597454751594,
+     "measured_sigma": 0.007240139907727433,
+     "z": 0.043058492172517795
+    },
+    {
+     "feature_id": "POF-B-057",
+     "field": "fine",
+     "predicted_bits": 1.8910274387257715,
+     "realised_bits": 2.978329051528712,
+     "mu_pred": -0.016764393523152482,
+     "sigma_pred": 0.011003891195668943,
+     "measured": 0.007319121966712568,
+     "measured_sigma": 0.00870085934907629,
+     "z": 1.7167922113225311
+    },
+    {
+     "feature_id": "POF-B-059",
+     "field": "fine",
+     "predicted_bits": 1.8562521642833771,
+     "realised_bits": 1.6030380439912462,
+     "mu_pred": -0.0133284531933716,
+     "sigma_pred": 0.010721005731554687,
+     "measured": -0.004490833582359313,
+     "measured_sigma": 0.011039675646824423,
+     "z": 0.5742899934390417
+    },
+    {
+     "feature_id": "POF-B-060",
+     "field": "fine",
+     "predicted_bits": 1.8603291322266033,
+     "realised_bits": 2.035357599723592,
+     "mu_pred": -0.01627644539507217,
+     "sigma_pred": 0.010753847179879187,
+     "measured": -0.004028618089149441,
+     "measured_sigma": 0.010002865471134895,
+     "z": 0.8339334952091445
+    }
+   ],
+   "heuristic_eig_baseline": {
+    "n": 79,
+    "spearman": 0.14729795520934763,
+    "spearman_ci95": [
+     -0.09616680916099271,
+     0.3691179409782609
+    ],
+    "note": "heuristic binary EIG (engine.py) vs realised Δh information; heuristic, not calibrated"
+   }
+  },
+  {
+   "material": "polymer",
+   "field": "fine",
+   "target": "surface geometry Δh (µm)",
+   "hidden_modality": "AFM (+FIRE)",
+   "predictor_set": "strict (no AFM-calibrated channel)",
+   "n_heldout": 79,
+   "n_folds_used": 5,
+   "k": 5,
+   "buffer_um": 1.0,
+   "predictors": [
+    "se",
+    "bsd_sum",
+    "bsd_composition",
+    "log_area"
+   ],
+   "excluded": {
+    "target_unavailable": 195,
+    "predictor_missing": 0,
+    "derived_from_hidden_modality": 0,
+    "below_resolution": 0
+   },
+   "ranking": {
+    "spearman": 0.29995131450827656,
+    "spearman_ci95": [
+     0.07260755300313569,
+     0.4838997415746323
+    ],
+    "pearson": 0.4441760601728858,
+    "pearson_ci95": [
+     0.25708029356324774,
+     0.6034432829173794
+    ],
+    "top_quintile_mean_realised_bits": 1.7134505289077093,
+    "overall_mean_realised_bits": 0.9381256686001068,
+    "top_quintile_capture_ratio": 1.826461620503957
+   },
+   "calibration": {
+    "bins": [
+     {
+      "n": 16,
+      "mean_predicted_bits": 0.9890776450636367,
+      "empirical_bits": 1.0311164599570743,
+      "empirical_ci95": [
+       0.6982858976320324,
+       1.3163466387331424
+      ],
+      "mean_predicted_sigma": 0.006558637728256874,
+      "rms_error": 0.00657904822271556
+     },
+     {
+      "n": 16,
+      "mean_predicted_bits": 1.1220504342664,
+      "empirical_bits": 0.6277075080434756,
+      "empirical_ci95": [
+       0.38417090132261345,
+       0.8163222594443349
+      ],
+      "mean_predicted_sigma": 0.009063717484093691,
+      "rms_error": 0.005812521237657055
+     },
+     {
+      "n": 15,
+      "mean_predicted_bits": 1.2118377428517968,
+      "empirical_bits": 1.1907371051845879,
+      "empirical_ci95": [
+       0.6413966029126507,
+       1.6137068227970943
+      ],
+      "mean_predicted_sigma": 0.00855172538030963,
+      "rms_error": 0.008622009288195252
+     },
+     {
+      "n": 16,
+      "mean_predicted_bits": 1.5733083898160214,
+      "empirical_bits": 1.6845029348640108,
+      "empirical_ci95": [
+       0.9776142317968503,
+       2.0780241685654217
+      ],
+      "mean_predicted_sigma": 0.008936143018500632,
+      "rms_error": 0.009411498165147695
+     },
+     {
+      "n": 16,
+      "mean_predicted_bits": 2.0491399690908656,
+      "empirical_bits": 2.1349640189913983,
+      "empirical_ci95": [
+       1.6442983563634874,
+       2.500494690411682
+      ],
+      "mean_predicted_sigma": 0.013178046807105732,
+      "rms_error": 0.013176756318805665
+     }
+    ],
+    "MACE_bits": 0.15254322711450988,
+    "coverage_68": 0.810126582278481,
+    "coverage_95": 0.9746835443037974,
+    "expected_coverage": [
+     0.683,
+     0.954
+    ],
+    "variance_ratio_mean_e2_over_mean_sigma2": 0.9013242504414812,
+    "prediction_interval_note": "95 % interval for Δ = μ_pred ± 1.96·√(σ_pred² + σ_meas²)"
+   },
+   "predictive_skill": {
+    "rmse_model": 0.009101012183053236,
+    "rmse_predict_zero": 0.01373771592346923,
+    "r2_vs_zero": 0.5611154139253498
+   },
+   "status": "evaluable",
+   "calibration_verdict": "calibrated within tolerance",
+   "per_feature": [
+    {
+     "feature_id": "POF-D-018",
+     "field": "fine",
+     "predicted_bits": 1.1676578199725738,
+     "realised_bits": 0.00212426453840976,
+     "mu_pred": 0.010306653419954345,
+     "sigma_pred": 0.009926956708720616,
+     "measured": 0.010574645585213139,
+     "measured_sigma": 0.003412174694219568,
+     "z": 0.02553031179515848
+    },
+    {
+     "feature_id": "POF-D-022",
+     "field": "fine",
+     "predicted_bits": 1.1849231156385827,
+     "realised_bits": 0.7868197543261324,
+     "mu_pred": 0.004309756438086632,
+     "sigma_pred": 0.008579077025889063,
+     "measured": -0.0015974946027730516,
+     "measured_sigma": 0.0007181845427864125,
+     "z": -0.6861647616746968
+    },
+    {
+     "feature_id": "POF-D-023",
+     "field": "fine",
+     "predicted_bits": 1.161982085027347,
+     "realised_bits": 0.19797104782640051,
+     "mu_pred": 0.00282628255007301,
+     "sigma_pred": 0.008410946977530833,
+     "measured": 0.0051875171188238344,
+     "measured_sigma": 0.00828475667804551,
+     "z": 0.20000322490148256
+    },
+    {
+     "feature_id": "POF-D-024",
+     "field": "fine",
+     "predicted_bits": 1.292564608479035,
+     "realised_bits": 0.997363595718901,
+     "mu_pred": 0.008543940070385593,
+     "sigma_pred": 0.009396086495801523,
+     "measured": 0.015803891101523974,
+     "measured_sigma": 0.008387769084041782,
+     "z": 0.5764024513692485
+    },
+    {
+     "feature_id": "POF-D-025",
+     "field": "fine",
+     "predicted_bits": 1.1789894566724166,
+     "realised_bits": 0.09654374198487256,
+     "mu_pred": 0.00397536868951088,
+     "sigma_pred": 0.008535396476147481,
+     "measured": 0.005565434177108003,
+     "measured_sigma": 0.0018870063458887216,
+     "z": 0.1818985145829882
+    },
+    {
+     "feature_id": "POF-D-026",
+     "field": "fine",
+     "predicted_bits": 1.2166436849926276,
+     "realised_bits": 2.1744953667083005,
+     "mu_pred": 0.006578370862853967,
+     "sigma_pred": 0.006463463149878887,
+     "measured": 0.020140902852089634,
+     "measured_sigma": 0.004245946611754029,
+     "z": 1.7537760683870516
+    },
+    {
+     "feature_id": "POF-D-027",
+     "field": "fine",
+     "predicted_bits": 1.7077620908607472,
+     "realised_bits": 0.8275438151791774,
+     "mu_pred": 0.01441999202861505,
+     "sigma_pred": 0.009580707013843451,
+     "measured": 0.01893688005093178,
+     "measured_sigma": 0.008740546381078663,
+     "z": 0.3482915882294951
+    },
+    {
+     "feature_id": "POF-D-028",
+     "field": "fine",
+     "predicted_bits": 1.0694046167353748,
+     "realised_bits": 1.6677955189427847,
+     "mu_pred": 0.0034799977057182636,
+     "sigma_pred": 0.005684236177716658,
+     "measured": -0.00581145008059087,
+     "measured_sigma": 0.0027207343873784273,
+     "z": -1.4744070195254875
+    },
+    {
+     "feature_id": "POF-D-031",
+     "field": "fine",
+     "predicted_bits": 1.0453058760445295,
+     "realised_bits": 0.7939727966880104,
+     "mu_pred": 0.005537542019147556,
+     "sigma_pred": 0.008909052573407234,
+     "measured": -0.0014521559185173883,
+     "measured_sigma": 0.0013200839856273103,
+     "z": -0.7760879286933721
+    },
+    {
+     "feature_id": "POF-D-035",
+     "field": "fine",
+     "predicted_bits": 1.0645382842519777,
+     "realised_bits": 1.0100795756307404,
+     "mu_pred": 0.006458308930683046,
+     "sigma_pred": 0.00906498030108696,
+     "measured": -0.0021688382730773313,
+     "measured_sigma": 0.0021863081291310857,
+     "z": -0.9251728886715621
+    },
+    {
+     "feature_id": "POF-D-038",
+     "field": "fine",
+     "predicted_bits": 1.2359066186943166,
+     "realised_bits": 2.6382184744960964,
+     "mu_pred": 0.007926543413884629,
+     "sigma_pred": 0.007871956128119051,
+     "measured": 0.030609913621433123,
+     "measured_sigma": 0.006652952179114664,
+     "z": 2.2008228257683897
+    },
+    {
+     "feature_id": "POF-D-039",
+     "field": "fine",
+     "predicted_bits": 0.8705226798480895,
+     "realised_bits": 0.0901869941778062,
+     "mu_pred": 0.0032487239739672014,
+     "sigma_pred": 0.005650227223387453,
+     "measured": 0.004595875371186957,
+     "measured_sigma": 0.0014188144688165388,
+     "z": 0.2312451481945411
+    },
+    {
+     "feature_id": "POF-D-040",
+     "field": "fine",
+     "predicted_bits": 1.5670112989311735,
+     "realised_bits": 0.0015509258554518394,
+     "mu_pred": 0.012199438405987088,
+     "sigma_pred": 0.008592795294590354,
+     "measured": 0.012342372253428262,
+     "measured_sigma": 0.005857342173905437,
+     "z": 0.013744618445016439
+    },
+    {
+     "feature_id": "POF-D-041",
+     "field": "fine",
+     "predicted_bits": 1.519078630360472,
+     "realised_bits": 0.10618464500300458,
+     "mu_pred": 0.008293559278542903,
+     "sigma_pred": 0.008275206122070469,
+     "measured": 0.007066641817376425,
+     "measured_sigma": 0.0025447754532473684,
+     "z": -0.14171482317129383
+    },
+    {
+     "feature_id": "POF-D-042",
+     "field": "fine",
+     "predicted_bits": 0.8553358925454099,
+     "realised_bits": 0.8338436403204559,
+     "mu_pred": 0.0029837716553357393,
+     "sigma_pred": 0.005565614761197442,
+     "measured": -0.0024629465011434893,
+     "measured_sigma": 0.0014140710163051341,
+     "z": -0.9485017249675852
+    },
+    {
+     "feature_id": "POF-D-044",
+     "field": "fine",
+     "predicted_bits": 1.5866113294560917,
+     "realised_bits": 2.3700507299916067,
+     "mu_pred": 0.009018674128854251,
+     "sigma_pred": 0.00872532599999142,
+     "measured": 0.02464487694843723,
+     "measured_sigma": 0.007448656131075896,
+     "z": 1.362080438829604
+    },
+    {
+     "feature_id": "POF-D-045",
+     "field": "fine",
+     "predicted_bits": 1.3716292809206416,
+     "realised_bits": 0.21933683254153202,
+     "mu_pred": 0.006718367658029974,
+     "sigma_pred": 0.007352856664272266,
+     "measured": 0.008554953496052235,
+     "measured_sigma": 0.00636823803646559,
+     "z": 0.18880876578950156
+    },
+    {
+     "feature_id": "POF-D-046",
+     "field": "fine",
+     "predicted_bits": 1.030876658938606,
+     "realised_bits": 1.602526383802413,
+     "mu_pred": 0.004750656118819158,
+     "sigma_pred": 0.008793010544151788,
+     "measured": -0.009399279138387156,
+     "measured_sigma": 0.004157585963875514,
+     "z": -1.4547990833190194
+    },
+    {
+     "feature_id": "POF-D-047",
+     "field": "fine",
+     "predicted_bits": 1.1204605917867052,
+     "realised_bits": 0.14383126089443318,
+     "mu_pred": 0.0065860824435575996,
+     "sigma_pred": 0.007126557736064313,
+     "measured": 0.004852024736972837,
+     "measured_sigma": 0.0010491938564866693,
+     "z": -0.24072845672237453
+    },
+    {
+     "feature_id": "POF-D-048",
+     "field": "fine",
+     "predicted_bits": 1.2294711769258717,
+     "realised_bits": 0.6477031566781317,
+     "mu_pred": 0.0063338522113949285,
+     "sigma_pred": 0.008911445168205901,
+     "measured": 0.0012664783101362293,
+     "measured_sigma": 0.0008524946955943194,
+     "z": -0.5660524175826653
+    },
+    {
+     "feature_id": "POF-D-049",
+     "field": "fine",
+     "predicted_bits": 1.1203488737451082,
+     "realised_bits": 0.9970972249930776,
+     "mu_pred": 0.00868799037098369,
+     "sigma_pred": 0.009525912682248415,
+     "measured": 0.0001635671145598385,
+     "measured_sigma": 0.000985088848896554,
+     "z": -0.8901200400042114
+    },
+    {
+     "feature_id": "POF-D-050",
+     "field": "fine",
+     "predicted_bits": 1.705260739987025,
+     "realised_bits": 2.2442328016025037,
+     "mu_pred": 0.014379912605564139,
+     "sigma_pred": 0.009562392432339997,
+     "measured": 0.028647941351763517,
+     "measured_sigma": 0.006933627851293558,
+     "z": 1.207964672574439
+    },
+    {
+     "feature_id": "POF-D-053",
+     "field": "fine",
+     "predicted_bits": 2.1054578506147554,
+     "realised_bits": 2.228291753637205,
+     "mu_pred": 0.01514052929700915,
+     "sigma_pred": 0.012895258621555104,
+     "measured": 0.029244418495952624,
+     "measured_sigma": 0.0034704253234504553,
+     "z": 1.0561480441972693
+    },
+    {
+     "feature_id": "POF-D-057",
+     "field": "fine",
+     "predicted_bits": 2.0499164563140186,
+     "realised_bits": 0.7667949354196849,
+     "mu_pred": 0.018381056876655828,
+     "sigma_pred": 0.0148333254721925,
+     "measured": 0.013299327654942532,
+     "measured_sigma": 0.004411468418537635,
+     "z": -0.32837425398540043
+    },
+    {
+     "feature_id": "POF-D-058",
+     "field": "fine",
+     "predicted_bits": 2.1881476873758614,
+     "realised_bits": 1.4688166881303841,
+     "mu_pred": 0.020584945437235515,
+     "sigma_pred": 0.016412811049983544,
+     "measured": 0.011057248035513405,
+     "measured_sigma": 0.003564740103053696,
+     "z": -0.5672778821122665
+    },
+    {
+     "feature_id": "POF-D-059",
+     "field": "fine",
+     "predicted_bits": 1.79752172864522,
+     "realised_bits": 0.008984742703407123,
+     "mu_pred": 0.015878315526052723,
+     "sigma_pred": 0.010257214820273619,
+     "measured": 0.016223230978186363,
+     "measured_sigma": 0.00281783514252887,
+     "z": 0.032425308973910764
+    },
+    {
+     "feature_id": "POF-D-060",
+     "field": "fine",
+     "predicted_bits": 1.157442775763143,
+     "realised_bits": 0.0010467987816544647,
+     "mu_pred": 0.0024357371699812356,
+     "sigma_pred": 0.008377917259309094,
+     "measured": 0.0022756159822799604,
+     "measured_sigma": 0.0020442889535292534,
+     "z": -0.01856752238981517
+    },
+    {
+     "feature_id": "POF-D-061",
+     "field": "fine",
+     "predicted_bits": 1.125158048114147,
+     "realised_bits": 1.0830368617863253,
+     "mu_pred": 0.008860890255242736,
+     "sigma_pred": 0.009566237961764194,
+     "measured": 0.018077234724705016,
+     "measured_sigma": 0.0037426127413062054,
+     "z": 0.8972039689989137
+    },
+    {
+     "feature_id": "POF-D-062",
+     "field": "fine",
+     "predicted_bits": 1.1899078954848872,
+     "realised_bits": 0.6996401687676841,
+     "mu_pred": 0.0045737390731222976,
+     "sigma_pred": 0.008615878092841684,
+     "measured": -0.0008033722794049834,
+     "measured_sigma": 0.0013191563662639492,
+     "z": -0.6169044182872877
+    },
+    {
+     "feature_id": "POF-D-063",
+     "field": "fine",
+     "predicted_bits": 1.1140746902109084,
+     "realised_bits": 1.1420362538830438,
+     "mu_pred": 0.008458898528701922,
+     "sigma_pred": 0.009473450781176491,
+     "measured": -0.001249649649318096,
+     "measured_sigma": 0.0007509746323752599,
+     "z": -1.0216115862714659
+    },
+    {
+     "feature_id": "POF-D-064",
+     "field": "fine",
+     "predicted_bits": 1.0644192533839558,
+     "realised_bits": 1.1862923789811666,
+     "mu_pred": 0.005915931421474669,
+     "sigma_pred": 0.006780332155289848,
+     "measured": -0.0016301317335358563,
+     "measured_sigma": 0.0052978451917356905,
+     "z": -0.8769746337219303
+    },
+    {
+     "feature_id": "POF-D-066",
+     "field": "fine",
+     "predicted_bits": 1.4286700081363553,
+     "realised_bits": 0.6408700514438642,
+     "mu_pred": 0.010155065725466745,
+     "sigma_pred": 0.009226328336495775,
+     "measured": 0.014571474508228727,
+     "measured_sigma": 0.0026275466706349904,
+     "z": 0.4603695518419807
+    },
+    {
+     "feature_id": "POF-D-067",
+     "field": "fine",
+     "predicted_bits": 1.063932720453915,
+     "realised_bits": 1.106557455141262,
+     "mu_pred": 0.006430976859936299,
+     "sigma_pred": 0.009060048440380056,
+     "measured": -0.0029798366422367955,
+     "measured_sigma": 0.002389700582308278,
+     "z": -1.004365792410171
+    },
+    {
+     "feature_id": "POF-D-072",
+     "field": "fine",
+     "predicted_bits": 1.0842160441788278,
+     "realised_bits": 1.3255261857904457,
+     "mu_pred": 0.0061549834791094485,
+     "sigma_pred": 0.006901538042967431,
+     "measured": -0.002328403909468639,
+     "measured_sigma": 0.0014949466748828,
+     "z": -1.2013419103751357
+    },
+    {
+     "feature_id": "POF-D-073",
+     "field": "fine",
+     "predicted_bits": 1.0723048172267413,
+     "realised_bits": 0.8290074786387582,
+     "mu_pred": 0.006801051799016017,
+     "sigma_pred": 0.009128362401804034,
+     "measured": -0.00044458422635737017,
+     "measured_sigma": 0.0015585187287911822,
+     "z": -0.7824278580673018
+    },
+    {
+     "feature_id": "POF-D-074",
+     "field": "fine",
+     "predicted_bits": 1.5247581657090938,
+     "realised_bits": 0.012853137954542534,
+     "mu_pred": 0.008354292075242012,
+     "sigma_pred": 0.008312362173496029,
+     "measured": 0.00794119879194814,
+     "measured_sigma": 0.002738920962363255,
+     "z": -0.047200011378806805
+    },
+    {
+     "feature_id": "POF-D-075",
+     "field": "fine",
+     "predicted_bits": 1.2015183261422073,
+     "realised_bits": 0.04433231394265399,
+     "mu_pred": 0.005142417271547349,
+     "sigma_pred": 0.008701971386461671,
+     "measured": 0.006200273558897349,
+     "measured_sigma": 0.0051776502360893996,
+     "z": 0.10447110249228778
+    },
+    {
+     "feature_id": "POF-D-076",
+     "field": "fine",
+     "predicted_bits": 1.117059890266265,
+     "realised_bits": 0.14208104848497255,
+     "mu_pred": 0.008568413612977402,
+     "sigma_pred": 0.009498390908352356,
+     "measured": 0.006265899539788884,
+     "measured_sigma": 0.0014986080808679055,
+     "z": -0.23944898754316155
+    },
+    {
+     "feature_id": "POF-D-077",
+     "field": "fine",
+     "predicted_bits": 1.2323477336014659,
+     "realised_bits": 0.9530328429306214,
+     "mu_pred": 0.006446321727244311,
+     "sigma_pred": 0.00893318050419249,
+     "measured": -0.0005188032053050967,
+     "measured_sigma": 0.001764059387510173,
+     "z": -0.7649199249772984
+    },
+    {
+     "feature_id": "POF-D-078",
+     "field": "fine",
+     "predicted_bits": 1.0577492340609602,
+     "realised_bits": 0.912312119618164,
+     "mu_pred": 0.0028897299852081,
+     "sigma_pred": 0.005624991738587427,
+     "measured": -0.0020225003242386667,
+     "measured_sigma": 0.005744213324002378,
+     "z": -0.6109979336638052
+    },
+    {
+     "feature_id": "POF-D-080",
+     "field": "fine",
+     "predicted_bits": 1.184129241963484,
+     "realised_bits": 0.1426367783914278,
+     "mu_pred": 0.004266382137451401,
+     "sigma_pred": 0.008573225029237718,
+     "measured": 0.0023016741661218794,
+     "measured_sigma": 0.0030809053630721206,
+     "z": -0.21566489559689142
+    },
+    {
+     "feature_id": "POF-D-081",
+     "field": "fine",
+     "predicted_bits": 1.0282595199245537,
+     "realised_bits": 0.08126795867061454,
+     "mu_pred": 0.002376471806239214,
+     "sigma_pred": 0.005476576029916458,
+     "measured": 0.003440400780786778,
+     "measured_sigma": 0.0055743975627291584,
+     "z": 0.13614762794831753
+    },
+    {
+     "feature_id": "POF-D-082",
+     "field": "fine",
+     "predicted_bits": 1.0094474009151302,
+     "realised_bits": 0.4272339006469203,
+     "mu_pred": 0.0010646639154439483,
+     "sigma_pred": 0.0053829792162471525,
+     "measured": 0.0038342104427181497,
+     "measured_sigma": 0.0010193379119563637,
+     "z": 0.505517000795269
+    },
+    {
+     "feature_id": "POF-D-085",
+     "field": "fine",
+     "predicted_bits": 0.9096671238458661,
+     "realised_bits": 0.32489606746094124,
+     "mu_pred": 0.0038696682223054732,
+     "sigma_pred": 0.0058707142588729725,
+     "measured": 0.0010852474860023533,
+     "measured_sigma": 0.003800104738640826,
+     "z": -0.3981561459070158
+    },
+    {
+     "feature_id": "POF-D-088",
+     "field": "fine",
+     "predicted_bits": 0.8068011252332212,
+     "realised_bits": 0.728960261212965,
+     "mu_pred": 0.001962827976930996,
+     "sigma_pred": 0.005298466691653308,
+     "measured": -0.0029165259573775567,
+     "measured_sigma": 0.0032248096078112357,
+     "z": -0.786653482831964
+    },
+    {
+     "feature_id": "POF-D-090",
+     "field": "fine",
+     "predicted_bits": 1.0598801514505642,
+     "realised_bits": 0.23921863925147774,
+     "mu_pred": 0.0029240666621840193,
+     "sigma_pred": 0.005635798114115381,
+     "measured": 0.0048560515498654935,
+     "measured_sigma": 0.002657660980596932,
+     "z": 0.31006007999571156
+    },
+    {
+     "feature_id": "POF-D-092",
+     "field": "fine",
+     "predicted_bits": 1.1951705306577762,
+     "realised_bits": 0.28959071128212244,
+     "mu_pred": 0.004838650987008039,
+     "sigma_pred": 0.008654835794472479,
+     "measured": 0.001885429994732159,
+     "measured_sigma": 0.002350663561653304,
+     "z": -0.3292926582254911
+    },
+    {
+     "feature_id": "POF-D-093",
+     "field": "fine",
+     "predicted_bits": 1.0804241185957935,
+     "realised_bits": 0.4794200964261153,
+     "mu_pred": 0.007145479897079816,
+     "sigma_pred": 0.009194882139877304,
+     "measured": 0.0023514805527861697,
+     "measured_sigma": 0.0015559580656300343,
+     "z": -0.5140685885464429
+    },
+    {
+     "feature_id": "POF-D-097",
+     "field": "fine",
+     "predicted_bits": 1.5774810231899665,
+     "realised_bits": 2.58247368862736,
+     "mu_pred": 0.008920191111003527,
+     "sigma_pred": 0.008663393369492303,
+     "measured": 0.02711475831032137,
+     "measured_sigma": 0.013633005987090612,
+     "z": 1.126402674458111
+    },
+    {
+     "feature_id": "POF-D-099",
+     "field": "fine",
+     "predicted_bits": 1.11328806932347,
+     "realised_bits": 0.09873750671571094,
+     "mu_pred": 0.008429879817732843,
+     "sigma_pred": 0.009466885145324195,
+     "measured": 0.006539844010043187,
+     "measured_sigma": 0.002251525932534863,
+     "z": -0.19422942783863065
+    },
+    {
+     "feature_id": "POF-D-100",
+     "field": "fine",
+     "predicted_bits": 0.9605092008043059,
+     "realised_bits": 0.5440325701445833,
+     "mu_pred": 0.0045918777349759,
+     "sigma_pred": 0.006162568040403218,
+     "measured": 0.0006749254508832078,
+     "measured_sigma": 0.003629065305405417,
+     "z": -0.5476923445781628
+    },
+    {
+     "feature_id": "POF-D-101",
+     "field": "fine",
+     "predicted_bits": 1.1951599101805483,
+     "realised_bits": 0.0630201624367611,
+     "mu_pred": 0.004838129082131241,
+     "sigma_pred": 0.00865475706495629,
+     "measured": 0.006107691076225837,
+     "measured_sigma": 0.002124278330013022,
+     "z": 0.1424610496108459
+    },
+    {
+     "feature_id": "POF-D-104",
+     "field": "fine",
+     "predicted_bits": 1.6297297950321608,
+     "realised_bits": 0.016113723849438866,
+     "mu_pred": 0.00948623432223087,
+     "sigma_pred": 0.009022499533961517,
+     "measured": 0.009949290749698893,
+     "measured_sigma": 0.009303486385509794,
+     "z": 0.03572979484763114
+    },
+    {
+     "feature_id": "POF-D-105",
+     "field": "fine",
+     "predicted_bits": 1.4978998523736682,
+     "realised_bits": 1.0988466900542706,
+     "mu_pred": 0.011124821098200907,
+     "sigma_pred": 0.0081377567686071,
+     "measured": 0.016960232354138342,
+     "measured_sigma": 0.01230887348983193,
+     "z": 0.39546757840174934
+    },
+    {
+     "feature_id": "POF-D-106",
+     "field": "fine",
+     "predicted_bits": 1.14054583787637,
+     "realised_bits": 0.021709786148209648,
+     "mu_pred": 0.009400045864031585,
+     "sigma_pred": 0.009695932017126345,
+     "measured": 0.008537461458701507,
+     "measured_sigma": 0.003731465825892479,
+     "z": -0.0830272369459552
+    },
+    {
+     "feature_id": "POF-D-107",
+     "field": "fine",
+     "predicted_bits": 1.6738523002427028,
+     "realised_bits": 1.673922382299817,
+     "mu_pred": 0.01387889069899466,
+     "sigma_pred": 0.009334825394480363,
+     "measured": 0.023214218958835305,
+     "measured_sigma": 0.015509568560271433,
+     "z": 0.5157044285595297
+    },
+    {
+     "feature_id": "POF-D-108",
+     "field": "fine",
+     "predicted_bits": 0.9285925825817267,
+     "realised_bits": 0.6962857043291478,
+     "mu_pred": 0.004147158803524073,
+     "sigma_pred": 0.005978607385696627,
+     "measured": -0.0005592456640155618,
+     "measured_sigma": 0.0014629464266431675,
+     "z": -0.7646480255146076
+    },
+    {
+     "feature_id": "POF-D-109",
+     "field": "fine",
+     "predicted_bits": 1.1974984382361806,
+     "realised_bits": 0.6549122957976242,
+     "mu_pred": 0.004951901681837085,
+     "sigma_pred": 0.008672103253949673,
+     "measured": 0.01006204064637837,
+     "measured_sigma": 0.006273239486424846,
+     "z": 0.47743942333379097
+    },
+    {
+     "feature_id": "POF-D-113",
+     "field": "fine",
+     "predicted_bits": 1.2639045650012837,
+     "realised_bits": 1.1906093974303151,
+     "mu_pred": 0.007596432265069224,
+     "sigma_pred": 0.009173864109638729,
+     "measured": -0.001024632574059131,
+     "measured_sigma": 0.0020608197364562625,
+     "z": -0.9168919768365708
+    },
+    {
+     "feature_id": "POF-D-114",
+     "field": "fine",
+     "predicted_bits": 1.0919415559816095,
+     "realised_bits": 0.3394965420107925,
+     "mu_pred": 0.007613494473265174,
+     "sigma_pred": 0.009289700844340075,
+     "measured": 0.003787754728101218,
+     "measured_sigma": 0.0012509871613029001,
+     "z": -0.4081418670923324
+    },
+    {
+     "feature_id": "POF-D-115",
+     "field": "fine",
+     "predicted_bits": 1.825148603078749,
+     "realised_bits": 0.5867053664604336,
+     "mu_pred": 0.01513324456654294,
+     "sigma_pred": 0.012548831896237374,
+     "measured": 0.01099706591454444,
+     "measured_sigma": 0.004934807970557037,
+     "z": -0.3067410356710943
+    },
+    {
+     "feature_id": "POF-D-119",
+     "field": "fine",
+     "predicted_bits": 1.1157754028235505,
+     "realised_bits": 1.1190516600095686,
+     "mu_pred": 0.008521407899700602,
+     "sigma_pred": 0.009487654926575523,
+     "measured": -0.000993644394388153,
+     "measured_sigma": 0.001662816681319718,
+     "z": -0.9878311016099155
+    },
+    {
+     "feature_id": "POF-D-120",
+     "field": "fine",
+     "predicted_bits": 1.1701263273698417,
+     "realised_bits": 0.39550253280540193,
+     "mu_pred": 0.010386886021181915,
+     "sigma_pred": 0.009948153212317836,
+     "measured": 0.006169777283741982,
+     "measured_sigma": 0.003651499180278678,
+     "z": -0.39794813239466253
+    },
+    {
+     "feature_id": "POF-D-121",
+     "field": "fine",
+     "predicted_bits": 1.179430840106269,
+     "realised_bits": 1.413503578927004,
+     "mu_pred": 0.004001106836802423,
+     "sigma_pred": 0.008538641024851829,
+     "measured": -0.006373092118569069,
+     "measured_sigma": 0.002494447802095209,
+     "z": -1.166224544812178
+    },
+    {
+     "feature_id": "POF-B-017",
+     "field": "fine",
+     "predicted_bits": 1.8781431294170299,
+     "realised_bits": 1.942593618084213,
+     "mu_pred": -0.015865408488831653,
+     "sigma_pred": 0.013058196167958912,
+     "measured": -0.029566744761687386,
+     "measured_sigma": 0.00642507020868342,
+     "z": -0.9414602395345273
+    },
+    {
+     "feature_id": "POF-B-019",
+     "field": "fine",
+     "predicted_bits": 1.9380124943231731,
+     "realised_bits": 2.9544477387540677,
+     "mu_pred": -0.01825708441943495,
+     "sigma_pred": 0.011396223722749179,
+     "measured": -0.04193869524730062,
+     "measured_sigma": 0.011324225477557142,
+     "z": -1.4740327871157357
+    },
+    {
+     "feature_id": "POF-B-024",
+     "field": "fine",
+     "predicted_bits": 2.1709401460445665,
+     "realised_bits": 1.9356658274780998,
+     "mu_pred": -0.01601990593230652,
+     "sigma_pred": 0.013527426318832468,
+     "measured": -0.004643558947467047,
+     "measured_sigma": 0.01634134525010903,
+     "z": 0.5362677715905831
+    },
+    {
+     "feature_id": "POF-B-026",
+     "field": "fine",
+     "predicted_bits": 1.7998937451383015,
+     "realised_bits": 0.18487859245035584,
+     "mu_pred": -0.01591743510858178,
+     "sigma_pred": 0.010275614541357446,
+     "measured": -0.017582650456181473,
+     "measured_sigma": 0.008338871991952476,
+     "z": -0.12583350126262757
+    },
+    {
+     "feature_id": "POF-B-030",
+     "field": "fine",
+     "predicted_bits": 1.9135034053938322,
+     "realised_bits": 0.3994538253697715,
+     "mu_pred": -0.017832362104417573,
+     "sigma_pred": 0.011190095919406748,
+     "measured": -0.015182455117591627,
+     "measured_sigma": 0.007644645614853668,
+     "z": 0.19553508571074701
+    },
+    {
+     "feature_id": "POF-B-031",
+     "field": "fine",
+     "predicted_bits": 2.1701630956070033,
+     "realised_bits": 1.320010831586706,
+     "mu_pred": -0.016009291743116747,
+     "sigma_pred": 0.013519764329708557,
+     "measured": -0.023057370493581433,
+     "measured_sigma": 0.014432016146121357,
+     "z": -0.35640607477577974
+    },
+    {
+     "feature_id": "POF-B-033",
+     "field": "fine",
+     "predicted_bits": 2.170064452380146,
+     "realised_bits": 1.098236458649612,
+     "mu_pred": -0.022526253119272473,
+     "sigma_pred": 0.013518791952826277,
+     "measured": -0.01669399767194223,
+     "measured_sigma": 0.004083643833129982,
+     "z": 0.41298765035701646
+    },
+    {
+     "feature_id": "POF-B-035",
+     "field": "fine",
+     "predicted_bits": 1.878742856642822,
+     "realised_bits": 1.1578661771514007,
+     "mu_pred": -0.015873805284062088,
+     "sigma_pred": 0.013064059379466897,
+     "measured": -0.008510640955956269,
+     "measured_sigma": 0.00675377566209708,
+     "z": 0.5006718416066749
+    },
+    {
+     "feature_id": "POF-B-038",
+     "field": "fine",
+     "predicted_bits": 2.392573981356221,
+     "realised_bits": 2.296013283633603,
+     "mu_pred": -0.01924087846260432,
+     "sigma_pred": 0.01588155309018981,
+     "measured": -0.034054172191936835,
+     "measured_sigma": 0.015480351201598616,
+     "z": -0.6679264985245231
+    },
+    {
+     "feature_id": "POF-B-040",
+     "field": "fine",
+     "predicted_bits": 1.4692429466440409,
+     "realised_bits": 2.821648105600441,
+     "mu_pred": -0.010679545609133194,
+     "sigma_pred": 0.00795450340059143,
+     "measured": -0.03224161267826848,
+     "measured_sigma": 0.00707234090942368,
+     "z": -2.0257717992021442
+    },
+    {
+     "feature_id": "POF-B-043",
+     "field": "fine",
+     "predicted_bits": 1.460637454826568,
+     "realised_bits": 0.23779004981303317,
+     "mu_pred": -0.013266956070272295,
+     "sigma_pred": 0.010774194300266689,
+     "measured": -0.010641348968670142,
+     "measured_sigma": 0.013405687224892025,
+     "z": 0.1526630029177923
+    },
+    {
+     "feature_id": "POF-B-044",
+     "field": "fine",
+     "predicted_bits": 1.6557875917404135,
+     "realised_bits": 0.007328116251577849,
+     "mu_pred": -0.009771064876647669,
+     "sigma_pred": 0.009205926671237315,
+     "measured": -0.0094597454751594,
+     "measured_sigma": 0.007240139907727433,
+     "z": 0.026581449336989176
+    },
+    {
+     "feature_id": "POF-B-057",
+     "field": "fine",
+     "predicted_bits": 2.126691889481304,
+     "realised_bits": 3.2432166630924524,
+     "mu_pred": -0.021690924309754167,
+     "sigma_pred": 0.013097288516822599,
+     "measured": 0.007319121966712568,
+     "measured_sigma": 0.00870085934907629,
+     "z": 1.8449542928474516
+    },
+    {
+     "feature_id": "POF-B-059",
+     "field": "fine",
+     "predicted_bits": 2.241079244830337,
+     "realised_bits": 2.063664157753309,
+     "mu_pred": -0.016996541311674298,
+     "sigma_pred": 0.014235420366238814,
+     "measured": -0.004490833582359313,
+     "measured_sigma": 0.011039675646824423,
+     "z": 0.6942029411152704
+    },
+    {
+     "feature_id": "POF-B-060",
+     "field": "fine",
+     "predicted_bits": 1.937760467455728,
+     "realised_bits": 2.2399806084146974,
+     "mu_pred": -0.018252694293384292,
+     "sigma_pred": 0.011394087568165493,
+     "measured": -0.004028618089149441,
+     "measured_sigma": 0.010002865471134895,
+     "z": 0.9381473759473851
+    }
+   ],
+   "heuristic_eig_baseline": {
+    "n": 79,
+    "spearman": 0.14087147030185004,
+    "spearman_ci95": [
+     -0.09839552039421662,
+     0.36793668188736656
+    ],
+    "note": "heuristic binary EIG (engine.py) vs realised Δh information; heuristic, not calibrated"
+   }
+  },
+  {
+   "material": "polymer",
+   "field": "broad",
+   "target": "surface geometry Δh (µm)",
+   "hidden_modality": "AFM (+FIRE)",
+   "predictor_set": "strict (no AFM-calibrated channel)",
+   "status": "not statistically supported",
+   "reason": "only 5 usable features (need ≥12 to fit, ≥30 held-out for calibration)",
+   "n": 5
+  },
+  {
+   "material": "superconducting_wire",
+   "field": "field60",
+   "target": "surface geometry Δh (µm)",
+   "hidden_modality": "AFM",
+   "predictor_set": "strict",
+   "n_heldout": 40,
+   "n_folds_used": 5,
+   "k": 5,
+   "buffer_um": 1.0,
+   "predictors": [
+    "se",
+    "eds_Nb",
+    "eds_Cu",
+    "eds_Sn",
+    "log_area"
+   ],
+   "excluded": {
+    "target_unavailable": 342,
+    "predictor_missing": 0,
+    "derived_from_hidden_modality": 0,
+    "below_resolution": 0
+   },
+   "ranking": {
+    "spearman": 0.23469763567388105,
+    "spearman_ci95": [
+     -0.10297949122287808,
+     0.5368686185630288
+    ],
+    "pearson": 0.20458491300427623,
+    "pearson_ci95": [
+     -0.09546992137546442,
+     0.47653119225383034
+    ],
+    "top_quintile_mean_realised_bits": 1.1792427642082997,
+    "overall_mean_realised_bits": 0.9158208719375711,
+    "top_quintile_capture_ratio": 1.2876347333222662
+   },
+   "calibration": {
+    "bins": [
+     {
+      "n": 5,
+      "mean_predicted_bits": 1.2807365526791528,
+      "empirical_bits": 1.0956270913265238,
+      "empirical_ci95": [
+       0.3434232279782658,
+       1.5420376868294479
+      ],
+      "mean_predicted_sigma": 0.02093979555335988,
+      "rms_error": 0.017887982890245433
+     },
+     {
+      "n": 11,
+      "mean_predicted_bits": 1.3776245938321816,
+      "empirical_bits": 1.2004578732845492,
+      "empirical_ci95": [
+       0.38044094103667264,
+       1.748823960391153
+      ],
+      "mean_predicted_sigma": 0.02701572011056399,
+      "rms_error": 0.02477209643149926
+     },
+     {
+      "n": 8,
+      "mean_predicted_bits": 1.5498151520628078,
+      "empirical_bits": 1.388734280468249,
+      "empirical_ci95": [
+       0.4914164056270209,
+       1.982780169886256
+      ],
+      "mean_predicted_sigma": 0.025720352259525937,
+      "rms_error": 0.02254558858086211
+     },
+     {
+      "n": 8,
+      "mean_predicted_bits": 1.6563322855337828,
+      "empirical_bits": 1.316283530244508,
+      "empirical_ci95": [
+       0.617365346279162,
+       1.7260321271188936
+      ],
+      "mean_predicted_sigma": 0.027774141618357586,
+      "rms_error": 0.02112922394048762
+     },
+     {
+      "n": 8,
+      "mean_predicted_bits": 1.7816901100600155,
+      "empirical_bits": 1.6604081764363212,
+      "empirical_ci95": [
+       0.8914494477174973,
+       2.168523416252416
+      ],
+      "mean_predicted_sigma": 0.030652558455299274,
+      "rms_error": 0.027782003698223763
+     }
+    ],
+    "MACE_bits": 0.19634184292118312,
+    "coverage_68": 0.85,
+    "coverage_95": 0.95,
+    "expected_coverage": [
+     0.683,
+     0.954
+    ],
+    "variance_ratio_mean_e2_over_mean_sigma2": 0.7555523096824425,
+    "prediction_interval_note": "95 % interval for Δ = μ_pred ± 1.96·√(σ_pred² + σ_meas²)"
+   },
+   "predictive_skill": {
+    "rmse_model": 0.023538703884941392,
+    "rmse_predict_zero": 0.05255240758320762,
+    "r2_vs_zero": 0.7993773989051539
+   },
+   "status": "evaluable",
+   "calibration_verdict": "miscalibrated (see coverage/MACE)",
+   "per_feature": [
+    {
+     "feature_id": "WI-F-091",
+     "field": "field60",
+     "predicted_bits": 1.5339657364135453,
+     "realised_bits": 2.5984914981314113,
+     "mu_pred": 0.042725200792310875,
+     "sigma_pred": 0.025458957063301844,
+     "measured": 0.09868377441200682,
+     "measured_sigma": 0.007199007029484459,
+     "z": 2.1150591535299568
+    },
+    {
+     "feature_id": "WI-F-092",
+     "field": "field60",
+     "predicted_bits": 1.4033241904201927,
+     "realised_bits": 2.8727948403992993,
+     "mu_pred": 0.058070600751015014,
+     "sigma_pred": 0.02319316097827847,
+     "measured": -0.010655289278623454,
+     "measured_sigma": 0.003347766175145062,
+     "z": -2.9328016156182324
+    },
+    {
+     "feature_id": "WI-F-093",
+     "field": "field60",
+     "predicted_bits": 1.4633396495923017,
+     "realised_bits": 0.33775328897262097,
+     "mu_pred": 0.06619831145571849,
+     "sigma_pred": 0.024338745647210693,
+     "measured": 0.07351732975607587,
+     "measured_sigma": 0.04263329199030442,
+     "z": 0.14908941935636813
+    },
+    {
+     "feature_id": "WI-F-094",
+     "field": "field60",
+     "predicted_bits": 1.778187485497282,
+     "realised_bits": 2.7240389442111024,
+     "mu_pred": 0.05172215308207648,
+     "sigma_pred": 0.03073567779190549,
+     "measured": 0.11290506633347533,
+     "measured_sigma": 0.01854559256395565,
+     "z": 1.7043844688198584
+    },
+    {
+     "feature_id": "WI-F-098",
+     "field": "field60",
+     "predicted_bits": 1.3664595516835825,
+     "realised_bits": 0.5723178029872189,
+     "mu_pred": 0.05265025675321131,
+     "sigma_pred": 0.02845233039744022,
+     "measured": 0.06582449063231834,
+     "measured_sigma": 0.013788161063149356,
+     "z": 0.4166790946140282
+    },
+    {
+     "feature_id": "WI-F-107",
+     "field": "field60",
+     "predicted_bits": 1.6078817089923774,
+     "realised_bits": 0.8929002102117605,
+     "mu_pred": 0.03106959647434719,
+     "sigma_pred": 0.026675945205772943,
+     "measured": 0.01657378379771378,
+     "measured_sigma": 0.004994694452668878,
+     "z": -0.5341221141287923
+    },
+    {
+     "feature_id": "WI-F-111",
+     "field": "field60",
+     "predicted_bits": 1.6173970953094023,
+     "realised_bits": 0.02821114012207762,
+     "mu_pred": 0.03641493508669933,
+     "sigma_pred": 0.026873683471238582,
+     "measured": 0.03826516769275806,
+     "measured_sigma": 0.01078592177815244,
+     "z": 0.06389498550719022
+    },
+    {
+     "feature_id": "WI-F-113",
+     "field": "field60",
+     "predicted_bits": 1.6603381394866814,
+     "realised_bits": 2.1623404938384017,
+     "mu_pred": 0.05490406313606552,
+     "sigma_pred": 0.027780505043554553,
+     "measured": 0.014479886514897476,
+     "measured_sigma": 0.0049190048459099075,
+     "z": -1.4328391912779588
+    },
+    {
+     "feature_id": "WI-F-114",
+     "field": "field60",
+     "predicted_bits": 1.7830418032476036,
+     "realised_bits": 1.6946007765020268,
+     "mu_pred": 0.062366199329363714,
+     "sigma_pred": 0.030508640376381815,
+     "measured": 0.033844747004333764,
+     "measured_sigma": 0.005627548641693812,
+     "z": -0.9193552293220091
+    },
+    {
+     "feature_id": "WI-F-118",
+     "field": "field60",
+     "predicted_bits": 1.6752941056270998,
+     "realised_bits": 0.6713261717771462,
+     "mu_pred": 0.06022053718171104,
+     "sigma_pred": 0.02810200701296054,
+     "measured": 0.07170334524520654,
+     "measured_sigma": 0.013158299724330079,
+     "z": 0.3700545171417723
+    },
+    {
+     "feature_id": "WI-F-146",
+     "field": "field60",
+     "predicted_bits": 2.0419127664394217,
+     "realised_bits": 1.328795794718051,
+     "mu_pred": 0.06309566177188648,
+     "sigma_pred": 0.03742165518957036,
+     "measured": 0.041509106985921085,
+     "measured_sigma": 0.004740655600585075,
+     "z": -0.5722728609944656
+    },
+    {
+     "feature_id": "WI-F-147",
+     "field": "field60",
+     "predicted_bits": 1.7440292374050312,
+     "realised_bits": 1.4842840482834816,
+     "mu_pred": 0.05578225658886436,
+     "sigma_pred": 0.02961851140530416,
+     "measured": 0.07999042572577442,
+     "measured_sigma": 0.015869382998684095,
+     "z": 0.7204386184382804
+    },
+    {
+     "feature_id": "WI-F-150",
+     "field": "field60",
+     "predicted_bits": 1.412966651608883,
+     "realised_bits": 1.7578465568306343,
+     "mu_pred": 0.03872690403780843,
+     "sigma_pred": 0.023119543625719115,
+     "measured": 0.06899198700077859,
+     "measured_sigma": 0.022231988067122628,
+     "z": 0.9435865767530743
+    },
+    {
+     "feature_id": "WI-F-151",
+     "field": "field60",
+     "predicted_bits": 1.322693622016893,
+     "realised_bits": 1.8354215160209475,
+     "mu_pred": 0.0359167141178038,
+     "sigma_pred": 0.02147824039171822,
+     "measured": 0.06800933786084115,
+     "measured_sigma": 0.008148252632555277,
+     "z": 1.3970374340472183
+    },
+    {
+     "feature_id": "WI-F-160",
+     "field": "field60",
+     "predicted_bits": 1.6224929478931014,
+     "realised_bits": 1.8876365457915527,
+     "mu_pred": 0.04583457300717526,
+     "sigma_pred": 0.027280937484914784,
+     "measured": 0.07920883579404159,
+     "measured_sigma": 0.0041919074405217605,
+     "z": 1.2091635008844397
+    },
+    {
+     "feature_id": "WI-F-170",
+     "field": "field60",
+     "predicted_bits": 1.1972132207598947,
+     "realised_bits": 1.173874045843811,
+     "mu_pred": 0.02188148448540269,
+     "sigma_pred": 0.0195431659365707,
+     "measured": 0.0027263375917122024,
+     "measured_sigma": 0.009264633517190722,
+     "z": -0.885665801745659
+    },
+    {
+     "feature_id": "WI-F-171",
+     "field": "field60",
+     "predicted_bits": 1.3664595516835825,
+     "realised_bits": 0.5330704395456581,
+     "mu_pred": 0.032348756638033584,
+     "sigma_pred": 0.02845233039744022,
+     "measured": 0.0448699191272558,
+     "measured_sigma": 0.009170471787673547,
+     "z": 0.41885638063461134
+    },
+    {
+     "feature_id": "WI-F-172",
+     "field": "field60",
+     "predicted_bits": 1.3664595516835825,
+     "realised_bits": 0.33954441971918564,
+     "mu_pred": 0.0316327113407269,
+     "sigma_pred": 0.02845233039744022,
+     "measured": 0.022350439527546853,
+     "measured_sigma": 0.007297298310418129,
+     "z": -0.3160114514798269
+    },
+    {
+     "feature_id": "WI-F-173",
+     "field": "field60",
+     "predicted_bits": 1.6979085268342207,
+     "realised_bits": 1.2232194620560128,
+     "mu_pred": 0.04737826909421462,
+     "sigma_pred": 0.028593819207367567,
+     "measured": 0.027832987710501605,
+     "measured_sigma": 0.01802313506837284,
+     "z": -0.5782627895176519
+    },
+    {
+     "feature_id": "WI-F-174",
+     "field": "field60",
+     "predicted_bits": 1.2999473285183396,
+     "realised_bits": 0.6546201426137266,
+     "mu_pred": 0.042636086052005,
+     "sigma_pred": 0.0213102052047174,
+     "measured": 0.031121143293215185,
+     "measured_sigma": 0.014332711655920406,
+     "z": -0.44837091952879976
+    },
+    {
+     "feature_id": "WI-F-175",
+     "field": "field60",
+     "predicted_bits": 1.3664595516835825,
+     "realised_bits": 0.2488671244306057,
+     "mu_pred": 0.021766340679244246,
+     "sigma_pred": 0.02845233039744022,
+     "measured": 0.014081828179621322,
+     "measured_sigma": 0.007700054313326805,
+     "z": -0.26070534280314545
+    },
+    {
+     "feature_id": "WI-F-176",
+     "field": "field60",
+     "predicted_bits": 1.773527875412742,
+     "realised_bits": 0.039106197418875804,
+     "mu_pred": 0.060794287318335694,
+     "sigma_pred": 0.030289552457065085,
+     "measured": 0.06298099850796668,
+     "measured_sigma": 0.04016795822760341,
+     "z": 0.04346623855027926
+    },
+    {
+     "feature_id": "WI-F-177",
+     "field": "field60",
+     "predicted_bits": 1.5180657628718701,
+     "realised_bits": 0.480499768114881,
+     "mu_pred": 0.04218372876012009,
+     "sigma_pred": 0.025141894239698724,
+     "measured": 0.051298406461196516,
+     "measured_sigma": 0.015600252169607507,
+     "z": 0.3080473866126399
+    },
+    {
+     "feature_id": "WI-F-178",
+     "field": "field60",
+     "predicted_bits": 1.6959903280254534,
+     "realised_bits": 0.35291426286111993,
+     "mu_pred": 0.047008824802334426,
+     "sigma_pred": 0.028551834818034975,
+     "measured": 0.03964894308278524,
+     "measured_sigma": 0.0092474692684815,
+     "z": -0.2452309148780552
+    },
+    {
+     "feature_id": "WI-F-179",
+     "field": "field60",
+     "predicted_bits": 1.733454380065899,
+     "realised_bits": 0.2111451604510129,
+     "mu_pred": 0.05392543280955129,
+     "sigma_pred": 0.029380953681129723,
+     "measured": 0.04852284662383868,
+     "measured_sigma": 0.028806467664568326,
+     "z": -0.13130051350182276
+    },
+    {
+     "feature_id": "WI-F-180",
+     "field": "field60",
+     "predicted_bits": 1.2360096740578705,
+     "realised_bits": 0.376591982322927,
+     "mu_pred": 0.03101936265782721,
+     "sigma_pred": 0.020198917083219598,
+     "measured": 0.023177579365226006,
+     "measured_sigma": 0.007229396826483956,
+     "z": -0.3655215755756461
+    },
+    {
+     "feature_id": "WI-F-181",
+     "field": "field60",
+     "predicted_bits": 1.6127331965112173,
+     "realised_bits": 1.1034674312387625,
+     "mu_pred": 0.02796934112981703,
+     "sigma_pred": 0.026776620016469035,
+     "measured": 0.04558904029947618,
+     "measured_sigma": 0.008440485207157226,
+     "z": 0.6275845417776877
+    },
+    {
+     "feature_id": "WI-F-182",
+     "field": "field60",
+     "predicted_bits": 1.3664595516835825,
+     "realised_bits": 0.18117064520698822,
+     "mu_pred": 0.017656115292551296,
+     "sigma_pred": 0.02845233039744022,
+     "measured": 0.011259036531858724,
+     "measured_sigma": 0.0051123569998902845,
+     "z": -0.22129110347327
+    },
+    {
+     "feature_id": "WI-F-183",
+     "field": "field60",
+     "predicted_bits": 1.347818918042766,
+     "realised_bits": 0.06864599968151396,
+     "mu_pred": 0.050099837160020776,
+     "sigma_pred": 0.022168449150573477,
+     "measured": 0.05309250089509297,
+     "measured_sigma": 0.013700832209853348,
+     "z": 0.11483496121882797
+    },
+    {
+     "feature_id": "WI-F-184",
+     "field": "field60",
+     "predicted_bits": 1.3664595516835825,
+     "realised_bits": 0.4345030901292652,
+     "mu_pred": 0.0510357355216633,
+     "sigma_pred": 0.02845233039744022,
+     "measured": 0.040152274751080436,
+     "measured_sigma": 0.008773680201751365,
+     "z": -0.365531296972885
+    },
+    {
+     "feature_id": "WI-F-203",
+     "field": "field60",
+     "predicted_bits": 1.67033593216754,
+     "realised_bits": 0.21698512444235743,
+     "mu_pred": 0.05849955021835681,
+     "sigma_pred": 0.027995094363642406,
+     "measured": 0.05301111512914738,
+     "measured_sigma": 0.009471273796800555,
+     "z": -0.18570961789467672
+    },
+    {
+     "feature_id": "WI-F-205",
+     "field": "field60",
+     "predicted_bits": 1.6404194730674428,
+     "realised_bits": 0.6740506738049663,
+     "mu_pred": 0.04710375286967483,
+     "sigma_pred": 0.027356894489185372,
+     "measured": 0.03558513159192998,
+     "measured_sigma": 0.0043526379328730925,
+     "z": -0.4158197642220718
+    },
+    {
+     "feature_id": "WI-F-206",
+     "field": "field60",
+     "predicted_bits": 1.5977383280558906,
+     "realised_bits": 0.9016117287456362,
+     "mu_pred": 0.024207206327945246,
+     "sigma_pred": 0.02646641569399905,
+     "measured": 0.03882652601296653,
+     "measured_sigma": 0.003850459954271559,
+     "z": 0.5466179638345728
+    },
+    {
+     "feature_id": "WI-F-211",
+     "field": "field60",
+     "predicted_bits": 1.6665408966490607,
+     "realised_bits": 0.8299630707695096,
+     "mu_pred": 0.057155561097386634,
+     "sigma_pred": 0.027913483144370567,
+     "measured": 0.0707717468895415,
+     "measured_sigma": 0.017256164655210703,
+     "z": 0.41491598471097335
+    },
+    {
+     "feature_id": "WI-F-212",
+     "field": "field60",
+     "predicted_bits": 1.7014588055779238,
+     "realised_bits": 0.7287517300258344,
+     "mu_pred": 0.04805710920808471,
+     "sigma_pred": 0.028671657533669976,
+     "measured": 0.03581401927663203,
+     "measured_sigma": 0.02395994085009617,
+     "z": -0.32766204158885526
+    },
+    {
+     "feature_id": "WI-F-230",
+     "field": "field60",
+     "predicted_bits": 1.4059032766562585,
+     "realised_bits": 1.176841634220124,
+     "mu_pred": 0.05842852876617333,
+     "sigma_pred": 0.023241573432684504,
+     "measured": 0.03922430908690295,
+     "measured_sigma": 0.02997081846902002,
+     "z": -0.506353368947169
+    },
+    {
+     "feature_id": "WI-F-254",
+     "field": "field60",
+     "predicted_bits": 1.4473997387558573,
+     "realised_bits": 0.3727524870776977,
+     "mu_pred": 0.06407581504534833,
+     "sigma_pred": 0.02403055673851662,
+     "measured": 0.05628537713089857,
+     "measured_sigma": 0.008724770647299828,
+     "z": -0.3047259296295745
+    },
+    {
+     "feature_id": "WI-F-269",
+     "field": "field60",
+     "predicted_bits": 1.619246461353882,
+     "realised_bits": 1.0517272326471119,
+     "mu_pred": 0.04571762922087685,
+     "sigma_pred": 0.027212376590197488,
+     "measured": 0.06272858308032012,
+     "measured_sigma": 0.01438870484539213,
+     "z": 0.5526217779956935
+    },
+    {
+     "feature_id": "WI-F-283",
+     "field": "field60",
+     "predicted_bits": 1.3664595516835825,
+     "realised_bits": 0.3930906058721883,
+     "mu_pred": 0.05420613538121101,
+     "sigma_pred": 0.02845233039744022,
+     "measured": 0.04401574022382442,
+     "measured_sigma": 0.031998912917907366,
+     "z": -0.23798777575541633
+    },
+    {
+     "feature_id": "WI-T-003",
+     "field": "field60",
+     "predicted_bits": 1.3664595516835825,
+     "realised_bits": 0.017060789465336516,
+     "mu_pred": 0.04062077415835198,
+     "sigma_pred": 0.02845233039744022,
+     "measured": 0.03876864622463963,
+     "measured_sigma": 0.034021360673073764,
+     "z": -0.04176092570129796
+    }
+   ],
+   "heuristic_eig_baseline": {
+    "n": 40,
+    "spearman": -0.22388834528226317,
+    "spearman_ci95": [
+     -0.5052742272331042,
+     0.09850404699371405
+    ],
+    "note": "heuristic binary EIG (engine.py) vs realised Δh information; heuristic, not calibrated"
+   }
+  },
+  {
+   "material": "brass",
+   "field": "main",
+   "target": "Cu Lα line-fraction difference",
+   "hidden_modality": "EDS",
+   "predictor_set": "strict",
+   "n_heldout": 0,
+   "n_folds_used": 0,
+   "k": 2,
+   "buffer_um": 1.0,
+   "predictors": [
+    "se",
+    "bsd_sum",
+    "bsd_composition",
+    "log_area"
+   ],
+   "excluded": {
+    "target_unavailable": 0,
+    "predictor_missing": 0,
+    "derived_from_hidden_modality": 9,
+    "below_resolution": 126
+   },
+   "status": "not statistically supported",
+   "reason": "only 12 usable features after leakage/resolution exclusions; spatial training folds too small (need ≥10 per training set)"
+  }
+ ],
+ "pooled": {
+  "T_strict": {
+   "n": 216,
+   "materials": [
+    "brass",
+    "polymer",
+    "superconducting_wire"
+   ],
+   "spearman": 0.17260996779509907,
+   "spearman_ci95": [
+    0.034198866081514574,
+    0.3055873951925325
+   ],
+   "coverage_68": 0.8564814814814815,
+   "coverage_95": 0.9629629629629629
+  }
+ }
+}

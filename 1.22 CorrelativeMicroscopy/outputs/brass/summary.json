@@ -1,0 +1,390 @@
+{
+ "material": "brass",
+ "display_name": "Duplex Cu–Zn brass",
+ "fields": {
+  "main": {
+   "reference": "se",
+   "geometry": {
+    "x_start": 516.8656306266785,
+    "x_end": 544.7344584465027,
+    "y_start": -266.4344115257263,
+    "y_end": -238.5655837059021,
+    "nx": 1000,
+    "ny": 1000,
+    "rotation_deg": 0.0,
+    "source": "frame_info.xStart/xEnd/yStart/yEnd",
+    "width_um": 27.86882781982422,
+    "height_um": 27.86882781982422,
+    "pixel_x_um": 0.027896724544368586,
+    "pixel_y_um": 0.027896724544368586
+   },
+   "layers": [
+    {
+     "layer": "se",
+     "units": "Instrument signal; physical units not encoded in the source image layer.",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.027896724544368586,
+     "source": "FusionScope_Hackathon_Brass_Dataset_20261202/data/Brass/SEM_BSD_AFM/sem_secondary_electron.tif"
+    },
+    {
+     "layer": "bsd_NE",
+     "units": "Instrument signal; physical units not encoded in the source image layer.",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.027896724544368586,
+     "source": "FusionScope_Hackathon_Brass_Dataset_20261202/data/Brass/SEM_BSD_AFM/bsd_NE.tif"
+    },
+    {
+     "layer": "bsd_NW",
+     "units": "Instrument signal; physical units not encoded in the source image layer.",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.027896724544368586,
+     "source": "FusionScope_Hackathon_Brass_Dataset_20261202/data/Brass/SEM_BSD_AFM/bsd_NW.tif"
+    },
+    {
+     "layer": "bsd_SE",
+     "units": "Instrument signal; physical units not encoded in the source image layer.",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.027896724544368586,
+     "source": "FusionScope_Hackathon_Brass_Dataset_20261202/data/Brass/SEM_BSD_AFM/bsd_SE.tif"
+    },
+    {
+     "layer": "bsd_SW",
+     "units": "Instrument signal; physical units not encoded in the source image layer.",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.027896724544368586,
+     "source": "FusionScope_Hackathon_Brass_Dataset_20261202/data/Brass/SEM_BSD_AFM/bsd_SW.tif"
+    },
+    {
+     "layer": "bsd_composition",
+     "units": "Instrument signal; physical units not encoded in the source image layer.",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.027896724544368586,
+     "source": "FusionScope_Hackathon_Brass_Dataset_20261202/data/Brass/SEM_BSD_AFM/composition_processed.tif"
+    },
+    {
+     "layer": "bsd_sfs_height",
+     "units": "um",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.027896724544368586,
+     "source": "FusionScope_Hackathon_Brass_Dataset_20261202/data/Brass/SEM_BSD_AFM/height_shape_from_shading_processed.tif"
+    },
+    {
+     "layer": "bsd_sum",
+     "units": "a.u.",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.027896724544368586,
+     "source": "sum of bsd_NE/NW/SE/SW"
+    },
+    {
+     "layer": "afm_trace",
+     "units": "um",
+     "registration_status": "reliable",
+     "registration_sigma_um": 0.20143234640732854,
+     "native_pixel_um": 0.04812190145672204,
+     "source": "FusionScope_Hackathon_Brass_Dataset_20261202/data/Brass/SEM_BSD_AFM/afm_height_trace_processed.tif"
+    },
+    {
+     "layer": "afm_retrace",
+     "units": "um",
+     "registration_status": "reliable",
+     "registration_sigma_um": 0.20722940659669817,
+     "native_pixel_um": 0.04812190145672204,
+     "source": "FusionScope_Hackathon_Brass_Dataset_20261202/data/Brass/SEM_BSD_AFM/afm_height_retrace_processed.tif"
+    },
+    {
+     "layer": "eds_Cu_fraction_K",
+     "units": "intensity fraction",
+     "registration_status": "reliable",
+     "registration_sigma_um": 0.40308778156424213,
+     "native_pixel_um": 0.449438202247191,
+     "source": "FusionScope_Hackathon_Brass_Dataset_20261202/data/Brass/EDS/eds_spectral_cube_counts.npy (linear peak fit: Cu_fraction_K)"
+    },
+    {
+     "layer": "eds_Cu_fraction_K_sigma",
+     "units": "intensity fraction",
+     "registration_status": "reliable",
+     "registration_sigma_um": 0.40308778156424213,
+     "native_pixel_um": 0.449438202247191,
+     "source": "FusionScope_Hackathon_Brass_Dataset_20261202/data/Brass/EDS/eds_spectral_cube_counts.npy (linear peak fit: Cu_fraction_K_sigma)"
+    },
+    {
+     "layer": "eds_Cu_fraction_L",
+     "units": "intensity fraction",
+     "registration_status": "reliable",
+     "registration_sigma_um": 0.40308778156424213,
+     "native_pixel_um": 0.449438202247191,
+     "source": "FusionScope_Hackathon_Brass_Dataset_20261202/data/Brass/EDS/eds_spectral_cube_counts.npy (linear peak fit: Cu_fraction_L)"
+    },
+    {
+     "layer": "eds_Cu_fraction_L_sigma",
+     "units": "intensity fraction",
+     "registration_status": "reliable",
+     "registration_sigma_um": 0.40308778156424213,
+     "native_pixel_um": 0.449438202247191,
+     "source": "FusionScope_Hackathon_Brass_Dataset_20261202/data/Brass/EDS/eds_spectral_cube_counts.npy (linear peak fit: Cu_fraction_L_sigma)"
+    },
+    {
+     "layer": "eds_total_counts",
+     "units": "counts",
+     "registration_status": "reliable",
+     "registration_sigma_um": 0.40308778156424213,
+     "native_pixel_um": 0.449438202247191,
+     "source": "FusionScope_Hackathon_Brass_Dataset_20261202/data/Brass/EDS/eds_spectral_cube_counts.npy (linear peak fit: total_counts)"
+    },
+    {
+     "layer": "eds_Cu_Ka",
+     "units": "counts",
+     "registration_status": "reliable",
+     "registration_sigma_um": 0.40308778156424213,
+     "native_pixel_um": 0.449438202247191,
+     "source": "FusionScope_Hackathon_Brass_Dataset_20261202/data/Brass/EDS/eds_spectral_cube_counts.npy (linear peak fit: Cu_Ka)"
+    },
+    {
+     "layer": "eds_Zn_Ka",
+     "units": "counts",
+     "registration_status": "reliable",
+     "registration_sigma_um": 0.40308778156424213,
+     "native_pixel_um": 0.449438202247191,
+     "source": "FusionScope_Hackathon_Brass_Dataset_20261202/data/Brass/EDS/eds_spectral_cube_counts.npy (linear peak fit: Zn_Ka)"
+    },
+    {
+     "layer": "eds_CuZn_Ka_sum",
+     "units": "counts",
+     "registration_status": "reliable",
+     "registration_sigma_um": 0.40308778156424213,
+     "native_pixel_um": 0.449438202247191,
+     "source": "FusionScope_Hackathon_Brass_Dataset_20261202/data/Brass/EDS/eds_spectral_cube_counts.npy (linear peak fit: CuZn_Ka_sum)"
+    },
+    {
+     "layer": "bsd_height_estimate",
+     "units": "µm (relative, algorithmic)",
+     "registration_status": "algorithmic estimate",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.027896724544368586,
+     "source": "BSD geometry-prior slopes, Frankot–Chellappa"
+    }
+   ],
+   "n_features": 147,
+   "feature_type_counts": {
+    "dark small blob": 112,
+    "bright small blob": 16,
+    "dark linear feature": 7,
+    "compositional phase domain": 5,
+    "compositional phase boundary": 4,
+    "bright extended region": 2,
+    "dark compact region": 1
+   },
+   "detection_summary": {
+    "eds_phase_model": {
+     "features": "[Cu_fraction_L, Cu_fraction_K]",
+     "means": [
+      [
+       0.6917472419662082,
+       0.6208376790848215
+      ],
+      [
+       0.763182219908605,
+       0.6892358942423447
+      ]
+     ],
+     "weights": [
+      0.3668757242951299,
+      0.6331242757048701
+     ],
+     "bic_2_components": -76309.57874952223,
+     "bic_1_component": -69060.96734678412,
+     "bic_supports_two_phases": true,
+     "area_fraction_native_field": {
+      "Zn-richer phase (lower Cu line fraction)": 0.366600790513834,
+      "Cu-richer phase (higher Cu line fraction)": 0.633399209486166
+     },
+     "area_um2_native_field": {
+      "Zn-richer phase (lower Cu line fraction)": 599.5202625931068,
+      "Cu-richer phase (higher Cu line fraction)": 1035.8288094937507
+     },
+     "low_count_pixels_excluded": 4,
+     "note": "Intensity fractions, not concentrations; names describe relative line intensities only."
+    }
+   },
+   "detection_config": {
+    "blob_channel": "bsd_sum",
+    "z_thr": 5.0,
+    "bg_um": 3.0,
+    "smooth_px": 2.0,
+    "min_area_um2": 0.04,
+    "split_min_distance_um": null,
+    "polarities": [
+     "dark",
+     "bright"
+    ],
+    "phase_features": [
+     "eds_Cu_fraction_L",
+     "eds_Cu_fraction_K"
+    ],
+    "phase_components": 2,
+    "anomaly_channels": [
+     "bsd_sum",
+     "se",
+     "bsd_composition",
+     "eds_Cu_fraction_L"
+    ],
+    "anomaly_bin_px": 10,
+    "rationale": "BSD sum has the best SNR for inclusions/pits; phases are invisible in BSD/SE (Z_Cu≈Z_Zn) so they are classified from EDS line-intensity fractions."
+   },
+   "afm_surface_statistics": {
+    "layer": "afm_trace",
+    "source": "FusionScope_Hackathon_Brass_Dataset_20261202/data/Brass/SEM_BSD_AFM/afm_height_trace_processed.tif",
+    "units": "um",
+    "leveling": "as stored (instrument 1st-order detrend where 'processed'); no further filtering",
+    "stats": {
+     "n_pixels": 250000,
+     "min": -0.3947516083717346,
+     "max": 0.12720951437950134,
+     "mean": -3.175620815198954e-12,
+     "std": 0.03781943425953534,
+     "Sq": 0.03781943425953534,
+     "Sa": 0.016184082105753225,
+     "Sz": 0.521961122751236,
+     "Ssk": -5.254170350253411,
+     "Sku": 40.89355278511138,
+     "Sdq": 0.08516033732274556,
+     "area_um2": 580.5679648560961
+    }
+   },
+   "demo1_available": true,
+   "notes": [
+    "SE/BSD share one frame; AFM and EDS image-registered (see registration.json)."
+   ]
+  }
+ },
+ "warnings": [
+  "composition_raw.tif contains no finite values and is excluded.",
+  "height_shape_from_shading_raw.tif contains no finite values and is excluded."
+ ],
+ "n_features_total": 147,
+ "n_recommendations": 147,
+ "top_recommendations": [
+  {
+   "rank": 1,
+   "feature_id": "BR-PB-004",
+   "field": "main",
+   "priority_score": 0.6947375885705861,
+   "recommended_action": "EDS point spectrum / high-dwell EDS map on the feature",
+   "expected_information_gain_bits": 0.5468410764417873,
+   "reason": "channels disagree (bsd_composition vs eds_roi_spectrum; bsd_composition vs eds_CuZn_Ka_sum); high-relevance feature type (compositional phase boundary)"
+  },
+  {
+   "rank": 2,
+   "feature_id": "BR-B-003",
+   "field": "main",
+   "priority_score": 0.672223964610065,
+   "recommended_action": "EDS point spectrum / high-dwell EDS map on the feature",
+   "expected_information_gain_bits": 0.4049918051044474,
+   "reason": "channels disagree (bsd_composition vs eds_roi_spectrum; bsd_composition vs eds_CuZn_Ka_sum)"
+  },
+  {
+   "rank": 3,
+   "feature_id": "BR-B-015",
+   "field": "main",
+   "priority_score": 0.6457336607497072,
+   "recommended_action": "EDS point spectrum / high-dwell EDS map on the feature",
+   "expected_information_gain_bits": 0.780574086303188,
+   "reason": "channels disagree (afm_trace vs bsd_height_estimate; se vs bsd_height_estimate)"
+  },
+  {
+   "rank": 4,
+   "feature_id": "BR-B-014",
+   "field": "main",
+   "priority_score": 0.6385605551101744,
+   "recommended_action": "EDS point spectrum / high-dwell EDS map on the feature",
+   "expected_information_gain_bits": 0.8951468450536848,
+   "reason": "channels disagree (bsd_composition vs eds_CuZn_Ka_sum; se vs bsd_height_estimate); hypotheses remain open (entropy 1.80 bits)"
+  },
+  {
+   "rank": 5,
+   "feature_id": "BR-D-057",
+   "field": "main",
+   "priority_score": 0.6093578332833528,
+   "recommended_action": "EDS point spectrum / high-dwell EDS map on the feature",
+   "expected_information_gain_bits": 0.8932029133344277,
+   "reason": "channels disagree (bsd_composition vs eds_CuZn_Ka_sum); hypotheses remain open (entropy 1.27 bits)"
+  },
+  {
+   "rank": 6,
+   "feature_id": "BR-D-026",
+   "field": "main",
+   "priority_score": 0.6058315141804289,
+   "recommended_action": "EDS point spectrum / high-dwell EDS map on the feature",
+   "expected_information_gain_bits": 0.7740577028923354,
+   "reason": "channels disagree (bsd_height_estimate vs afm_trace; se vs afm_trace); hypotheses remain open (entropy 1.75 bits); segmentation not reproducible under perturbation"
+  },
+  {
+   "rank": 7,
+   "feature_id": "BR-D-039",
+   "field": "main",
+   "priority_score": 0.603498213852121,
+   "recommended_action": "EDS point spectrum / high-dwell EDS map on the feature",
+   "expected_information_gain_bits": 0.780574086303188,
+   "reason": "largest expected information gain among available actions"
+  },
+  {
+   "rank": 8,
+   "feature_id": "BR-D-104",
+   "field": "main",
+   "priority_score": 0.6012889049712179,
+   "recommended_action": "EDS point spectrum / high-dwell EDS map on the feature",
+   "expected_information_gain_bits": 0.7786286186737511,
+   "reason": "channels disagree (bsd_height_estimate vs afm_trace; se vs afm_trace); hypotheses remain open (entropy 1.25 bits)"
+  },
+  {
+   "rank": 9,
+   "feature_id": "BR-D-061",
+   "field": "main",
+   "priority_score": 0.597303280539315,
+   "recommended_action": "EDS point spectrum / high-dwell EDS map on the feature",
+   "expected_information_gain_bits": 0.780574086303188,
+   "reason": "channels disagree (bsd_height_estimate vs afm_trace; se vs afm_trace); hypotheses remain open (entropy 1.38 bits)"
+  },
+  {
+   "rank": 10,
+   "feature_id": "BR-D-082",
+   "field": "main",
+   "priority_score": 0.5929472745614441,
+   "recommended_action": "EDS point spectrum / high-dwell EDS map on the feature",
+   "expected_information_gain_bits": 0.7804360333956977,
+   "reason": "channels disagree (bsd_height_estimate vs afm_trace; se vs afm_trace); hypotheses remain open (entropy 1.56 bits)"
+  }
+ ],
+ "registration_status": {
+  "afm_trace->sem_frame": "reliable",
+  "afm_retrace->sem_frame": "reliable",
+  "eds->sem_frame": "reliable"
+ },
+ "demo1_fields": [
+  "main"
+ ],
+ "retrospective_validation": {
+  "main": {
+   "label": "RETROSPECTIVE validation using AFM data already in the dataset — not a newly acquired measurement",
+   "n_features": 97,
+   "spearman_predicted_vs_realized": 0.14817039164076445,
+   "mean_predicted_eig_bits": 0.01629415785838192,
+   "mean_realized_reduction_bits": 0.034332959694808984,
+   "top_quintile_mean_realized_bits": 0.18002404380476889,
+   "fraction_hypothesis_changed": 0.061855670103092786,
+   "bsd_vs_afm_dh_sign_agreement_significant_features": 1.0,
+   "bsd_vs_afm_dh_spearman": 0.5465232484746476,
+   "n_significant_afm_features": 5
+  }
+ },
+ "runtime_s": 112.20671224594116,
+ "raw_root": "C:\\Users\\hossa\\Downloads\\MicroscopyHackathon2026\\CorrelativeMicroscopy\\data\\raw"
+}

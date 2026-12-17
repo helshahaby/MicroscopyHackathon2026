@@ -1,0 +1,276 @@
+{
+ "material": "brass",
+ "results": {
+  "afm_trace->sem_frame": {
+   "pair": "afm_trace->sem_frame",
+   "reference": "bsd_sfs_height",
+   "moving": "afm_trace",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "reliable",
+   "world_offset_um": [
+    -10.568035495549069,
+    6.158348489737827
+   ],
+   "transform_world": [
+    [
+     0.984251968503937,
+     0.0,
+     -2.259776824835628
+    ],
+    [
+     0.0,
+     0.984251968503937,
+     2.2068857057595164
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.016,
+   "rotation_deg": 0.0,
+   "peak_ncc": 0.7247023314706743,
+   "peak_z": 14.419808508032954,
+   "peak_ratio": 1.4589846128744495,
+   "overlap_px": 177045,
+   "bootstrap_sigma_um": [
+    0.19277082185702177,
+    0.05843287105500109
+   ],
+   "bootstrap_n_agree": 9,
+   "bootstrap_n": 9,
+   "nmi_stage": 1.0607297841503434,
+   "nmi_registered": 1.112699497499941,
+   "pixel_um": 0.0558,
+   "comparison": {
+    "alt_reference_se_offset_um": [
+     -10.252078354147029,
+     6.205697156980566
+    ],
+    "alt_reference_disagreement_um": 0.3194852289114662,
+    "provider_landmark_offset_um": [
+     -8.434343373464003,
+     5.480427437101582
+    ],
+    "difference_to_provider_um": 2.238798567414073
+   },
+   "notes": [
+    "polarity=positive"
+   ],
+   "sigma_um": 0.20143234640732854
+  },
+  "afm_retrace->sem_frame": {
+   "pair": "afm_retrace->sem_frame",
+   "reference": "bsd_sfs_height",
+   "moving": "afm_retrace",
+   "representation": "highpass",
+   "method": "masked_ncc_translation (Padfield FFT), scale fixed from metadata",
+   "status": "reliable",
+   "world_offset_um": [
+    -10.673187250563993,
+    6.15488252760745
+   ],
+   "transform_world": [
+    [
+     0.984251968503937,
+     0.0,
+     -2.363272646700711
+    ],
+    [
+     0.0,
+     0.984251968503937,
+     2.203474325709932
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.016,
+   "rotation_deg": 0.0,
+   "peak_ncc": 0.7318685510568792,
+   "peak_z": 14.752389647288306,
+   "peak_ratio": 1.4341269886602863,
+   "overlap_px": 177915,
+   "bootstrap_sigma_um": [
+    0.19820337618028147,
+    0.060493376737932925
+   ],
+   "bootstrap_n_agree": 9,
+   "bootstrap_n": 9,
+   "nmi_stage": 1.0593603867863852,
+   "nmi_registered": 1.0953590267114606,
+   "pixel_um": 0.0558,
+   "comparison": {
+    "alt_reference_se_offset_um": [
+     -10.388557531457966,
+     6.197096770648024
+    ],
+    "alt_reference_disagreement_um": 0.28774314816145397,
+    "provider_landmark_offset_um": [
+     -8.434343373464003,
+     5.480427437101582
+    ],
+    "difference_to_provider_um": 2.3382282983355993
+   },
+   "notes": [
+    "polarity=positive"
+   ],
+   "sigma_um": 0.20722940659669817
+  },
+  "eds->sem_frame": {
+   "pair": "eds->sem_frame",
+   "reference": "bsd_composition",
+   "moving": "eds (all maps and cube; registered via total counts)",
+   "representation": "highpass",
+   "method": "masked NCC on EDS total counts (2 references) + inclusion-centroid landmark; σ = spread of estimates",
+   "status": "reliable",
+   "world_offset_um": [
+    -3.895011517503462,
+    -1.954361534681932
+   ],
+   "transform_world": [
+    [
+     1.0,
+     0.0,
+     -3.895011517503462
+    ],
+    [
+     0.0,
+     1.0,
+     -1.954361534681932
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "scale": 1.0,
+   "rotation_deg": 0.0,
+   "peak_ncc": 0.32386537585149605,
+   "peak_z": 13.375842762783318,
+   "peak_ratio": 3.6094212665118333,
+   "overlap_px": 14520,
+   "bootstrap_sigma_um": [
+    0.22733780746043142,
+    0.3328622552129724
+   ],
+   "bootstrap_n_agree": 4,
+   "bootstrap_n": 4,
+   "nmi_stage": 1.0086347987428617,
+   "nmi_registered": 1.022009670890117,
+   "pixel_um": 0.2245,
+   "comparison": {
+    "independent_estimates_um": {
+     "ncc_bsd_composition": [
+      -4.056290965631598,
+      -2.0872905608269283
+     ],
+     "ncc_se": [
+      -3.7337320693753258,
+      -1.8214325085369356
+     ],
+     "centroid_bsd_composition": [
+      -4.203462036793667,
+      -2.613205134511702
+     ],
+     "centroid_se": [
+      -3.7680531044882173,
+      -2.275092050835724
+     ]
+    },
+    "stage_coordinate_error_um": 4.35782557357783,
+    "provider_eds_on_sem_product": "stage coordinates only (no displacement) — misaligned by this amount"
+   },
+   "notes": [
+    "polarity=positive"
+   ],
+   "sigma_um": 0.40308778156424213
+  }
+ },
+ "by_construction": {
+  "se<->bsd_NE": "Same SEM frame and stored scan coordinates (direct pixel correspondence).",
+  "se<->bsd_NW": "Same SEM frame and stored scan coordinates (direct pixel correspondence).",
+  "se<->bsd_SE": "Same SEM frame and stored scan coordinates (direct pixel correspondence).",
+  "se<->bsd_SW": "Same SEM frame and stored scan coordinates (direct pixel correspondence).",
+  "se<->bsd_composition": "Same SEM frame and stored scan coordinates (direct pixel correspondence).",
+  "se<->bsd_sfs_height": "Same SEM frame and stored scan coordinates (direct pixel correspondence)."
+ },
+ "scale_scans": {
+  "afm_trace->sem:bsd_sfs_height": [
+   [
+    0.98,
+    0.6649771823557391
+   ],
+   [
+    0.99,
+    0.6869244313097481
+   ],
+   [
+    1.0,
+    0.7082478994371517
+   ],
+   [
+    1.01,
+    0.7214283764820866
+   ],
+   [
+    1.02,
+    0.7238736954624304
+   ],
+   [
+    1.03,
+    0.7153626905407002
+   ],
+   [
+    1.04,
+    0.7035432427391655
+   ],
+   [
+    1.05,
+    0.6932138958535058
+   ]
+  ],
+  "afm_trace->sem:se": [
+   [
+    0.98,
+    0.37216135060308014
+   ],
+   [
+    0.99,
+    0.38999847731776577
+   ],
+   [
+    1.0,
+    0.41531115229305243
+   ],
+   [
+    1.01,
+    0.4336105864160558
+   ],
+   [
+    1.02,
+    0.4331809688738162
+   ],
+   [
+    1.03,
+    0.40213066705140044
+   ],
+   [
+    1.04,
+    0.3908657897284095
+   ],
+   [
+    1.05,
+    0.3869371697539618
+   ]
+  ]
+ },
+ "notes": [
+  "afm_trace->sem: scale 1.0160 adopted (refs bsd_sfs_height=1.0172, se=1.0148; NCC gain 0.016). Interpreted as a ~1.6% lateral calibration mismatch between instruments."
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "val": {
+  "easy": 0.97,
+  "medium": 0.88,
+  "hard": 0.77,
+  "overall": 0.84
+ },
+ "holdout": {
+  "easy": 0.93,
+  "medium": 0.9,
+  "hard": 0.66,
+  "overall": 0.785
+ },
+ "dev": {
+  "easy": 0.95,
+  "medium": 0.75,
+  "hard": 0.85,
+  "overall": 0.8333333333333334
+ }
+}

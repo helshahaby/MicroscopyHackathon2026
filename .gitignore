@@ -1,0 +1,6 @@
+
+.venv/
+*/.venv/
+outputs/polymer/arrays.npz
+outputs/brass/arrays.npz
+*.npz

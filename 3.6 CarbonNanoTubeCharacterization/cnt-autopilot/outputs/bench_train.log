@@ -1,0 +1,7 @@
+24 jobs
+[1/24    299s] ok train/S3 greedy s0
+[2/24    315s] ok train/S3 fixed s0
+[3/24    530s] ok train/S3 autopilot s0
+[4/24    723s] ok train/S21 autopilot s0
+[5/24    725s] ok train/S3 random s0
+[6/24    885s] ok train/S21 fixed s0

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.egg-info/
+# dataset snapshot: downloaded by scripts/download_data.py (xiao2026/yu2022 must not be redistributed)
+data/
+# official repositories, cloned for reference
+ext/
+# regenerable bulk outputs (scripts/run_all.py)
+outputs/features/
+outputs/synth/
+outputs/scores/*.npz
+outputs/solver/runs/
+outputs/real/*_maps.npz
+env.sh

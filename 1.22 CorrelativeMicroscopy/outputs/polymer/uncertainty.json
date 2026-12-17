@@ -1,0 +1,318 @@
+{
+ "material": "polymer",
+ "measurement_uncertainty": {
+  "method": "repeated passes (AFM trace vs retrace), Poisson counting statistics (EDS), calibration residuals",
+  "afm_repeatability": {
+   "fast_axis_shift_px": 8.491967369353924,
+   "fast_axis_shift_um": 0.37420517649047497,
+   "correlation_at_shift": 0.5547501092442231,
+   "height_difference_rms_um": 0.011838209644991715,
+   "height_difference_mad_um": 0.005450847465755167,
+   "single_pass_noise_estimate_um": 0.008370878317081632
+  }
+ },
+ "registration_uncertainty": {
+  "method": "masked-NCC bootstrap over sub-patches, alternative references, independent landmarks",
+  "pairs": {
+   "fine:afm_trace->sem_frame": {
+    "status": "reliable",
+    "sigma_um": 0.2784803837098113,
+    "offset_um": [
+     -2.735164462002423,
+     3.9799973287784134
+    ],
+    "peak_ncc": 0.460028347913645,
+    "comparison": {
+     "alt_reference_bsd_composition_offset_um": [
+      -2.7919627086934646,
+      3.9617961065258447
+     ],
+     "alt_reference_disagreement_um": 0.059643317468630205
+    }
+   },
+   "fine:fire_topography->afm_frame": {
+    "status": "reliable",
+    "sigma_um": 0.15245592319229473,
+    "offset_um": [
+     -0.1635344488246236,
+     0.0546769596862317
+    ],
+    "peak_ncc": 0.6396850376460507,
+    "comparison": {}
+   },
+   "fine:se_15kV->se": {
+    "status": "failed",
+    "sigma_um": null,
+    "offset_um": [
+     2.762093421165032,
+     -1.0095243734309862
+    ],
+    "peak_ncc": -0.0295567739005459,
+    "comparison": {}
+   },
+   "fine:eds->sem_frame[bsd_composition]": {
+    "status": "failed",
+    "sigma_um": null,
+    "offset_um": [
+     -3.4612827897446663,
+     -2.4358764558620205
+    ],
+    "peak_ncc": -0.048954964201435594,
+    "comparison": {}
+   },
+   "fine:eds->sem_frame[se]": {
+    "status": "failed",
+    "sigma_um": null,
+    "offset_um": [
+     -5.478739006559622,
+     -2.5862269415254975
+    ],
+    "peak_ncc": 0.03413083860384021,
+    "comparison": {}
+   },
+   "broad:afm_trace->sem_frame": {
+    "status": "uncertain",
+    "sigma_um": 0.17271134574254024,
+    "offset_um": [
+     -1.9602910780930838,
+     0.6283643862712367
+    ],
+    "peak_ncc": 0.7268940455679503,
+    "comparison": {
+     "alt_reference_bsd_composition_offset_um": [
+      -2.147271927830282,
+      0.7309701513840423
+     ],
+     "alt_reference_disagreement_um": 0.21328333550193013
+    }
+   },
+   "broad:fire_stiffness->afm_frame": {
+    "status": "uncertain",
+    "sigma_um": null,
+    "offset_um": [
+     0.010606103473795331,
+     -0.042430616504500036
+    ],
+    "peak_ncc": -0.3970951910530356,
+    "comparison": {}
+   }
+  },
+  "by_construction": {
+   "fine:se<->bsd_NE": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+   "fine:se<->bsd_NW": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+   "fine:se<->bsd_SE": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+   "fine:se<->bsd_SW": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+   "fine:se<->bsd_composition": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+   "fine:se<->bsd_sfs_height": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+   "broad:se<->bsd_NE": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+   "broad:se<->bsd_NW": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+   "broad:se<->bsd_SE": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+   "broad:se<->bsd_SW": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+   "broad:se<->bsd_composition": "Same SEM/BSD frame dimensions and stored scan coordinates.",
+   "broad:se<->bsd_sfs_height": "Same SEM/BSD frame dimensions and stored scan coordinates."
+  }
+ },
+ "segmentation_uncertainty": {
+  "method": "re-segmentation under threshold/smoothing/background perturbations (IoU, area CV)",
+  "detection_confidence": {
+   "n": 286,
+   "median": 1.0,
+   "p10": 1.0,
+   "p90": 1.0
+  },
+  "area_cv": {
+   "n": 286,
+   "median": 0.0759877967958445,
+   "p10": 0.03954993275607442,
+   "p90": 0.1811752860354382
+  },
+  "n_features": 287,
+  "n_low_reproducibility": 1
+ },
+ "classification_uncertainty": {
+  "method": "GMM posterior probabilities (phases), heuristic hypothesis entropy (interpretation)",
+  "classification_confidence": {
+   "n": 80,
+   "median": 0.9724995245095545,
+   "p10": 0.9050785215093216,
+   "p90": 0.9889494195555509
+  },
+  "interpretation_entropy_bits": {
+   "n": 287,
+   "median": 0.7937982387243553,
+   "p10": 0.017974053203546465,
+   "p90": 1.244604097396363
+  },
+  "phase_models": {
+   "fine": {
+    "fire_phase_model": {
+     "features": "[adhesion (nN, uncalibrated), log stiffness (uncalibrated)]",
+     "means": [
+      [
+       214.03793560835922,
+       9.998071247297185
+      ],
+      [
+       375.2455503725349,
+       10.901063341548657
+      ]
+     ],
+     "weights": [
+      0.13759354705478108,
+      0.8624064529452189
+     ],
+     "class_0": "lower-adhesion class",
+     "class_1": "higher-adhesion class",
+     "note": "Relative mechanical classes only; FIRE is uncalibrated."
+    }
+   },
+   "broad": {}
+  }
+ },
+ "model_uncertainty": {
+  "method": "competing models for the same quantity",
+  "items": [
+   {
+    "field": "fine",
+    "model": "geometry_prior",
+    "pooled_gx_pearson": 0.46565022951024015,
+    "pooled_gy_pearson": 0.40369979619740853,
+    "fold_coefficients": [
+     {
+      "kappa_x": [
+       0.5453551371251387,
+       -0.000394524746140002
+      ],
+      "kappa_y": [
+       0.398704668314353,
+       -0.0003687524356042074
+      ]
+     },
+     {
+      "kappa_x": [
+       0.6498527775267298,
+       -0.0003263529529634982
+      ],
+      "kappa_y": [
+       0.8927595249773005,
+       -4.183350744672405e-06
+      ]
+     }
+    ]
+   },
+   {
+    "field": "fine",
+    "model": "free_linear_3feature",
+    "pooled_gx_pearson": 0.4716764935322713,
+    "pooled_gy_pearson": 0.406883739793879,
+    "fold_coefficients": [
+     {
+      "coef_gx": [
+       -0.17668591441691317,
+       0.10297678350623464,
+       0.8109171985136516,
+       -0.00042380086253607897
+      ],
+      "coef_gy": [
+       -0.4178207519764791,
+       0.1373112016088158,
+       -0.05082013788094989,
+       -0.0003776111359885377
+      ]
+     },
+     {
+      "coef_gx": [
+       -0.216844879608566,
+       0.08229727500583653,
+       0.9707641738776398,
+       -0.00038950804781833024
+      ],
+      "coef_gy": [
+       -0.5389832927037176,
+       0.7383596570830858,
+       -0.1700927207496582,
+       -1.0089888935718981e-05
+      ]
+     }
+    ]
+   },
+   {
+    "field": "fine",
+    "model": "vendor shape-from-shading",
+    "height_pearson_vs_afm": 0.571128068408777,
+    "height_ols_slope_afm_on_vendor": 0.7979186596609397
+   },
+   {
+    "field": "broad",
+    "model": "geometry_prior",
+    "pooled_gx_pearson": 0.5271481198450826,
+    "pooled_gy_pearson": 0.42506539242838653,
+    "fold_coefficients": [
+     {
+      "kappa_x": [
+       2.19484444203352,
+       0.0020381597138051035
+      ],
+      "kappa_y": [
+       1.6795242750154205,
+       -0.001110107889998374
+      ]
+     },
+     {
+      "kappa_x": [
+       1.832593026006542,
+       0.0025503760107081458
+      ],
+      "kappa_y": [
+       1.9735019616227107,
+       -0.0007519475425815001
+      ]
+     }
+    ]
+   },
+   {
+    "field": "broad",
+    "model": "free_linear_3feature",
+    "pooled_gx_pearson": 0.5411517722024525,
+    "pooled_gy_pearson": 0.4872885167284602,
+    "fold_coefficients": [
+     {
+      "coef_gx": [
+       -0.5786584123764009,
+       -0.09321914046172175,
+       2.9816795328681396,
+       0.001485724058039589
+      ],
+      "coef_gy": [
+       -0.8642313670358266,
+       2.012366048979844,
+       -0.9876735224742705,
+       -0.0009417300981277871
+      ]
+     },
+     {
+      "coef_gx": [
+       -0.8804721483883379,
+       -0.07304201571235151,
+       2.6251119410647425,
+       0.001495911103882735
+      ],
+      "coef_gy": [
+       -0.9133343864557979,
+       1.939869025620424,
+       -1.2489951956162963,
+       -0.0006350907075927159
+      ]
+     }
+    ]
+   },
+   {
+    "field": "broad",
+    "model": "vendor shape-from-shading",
+    "height_pearson_vs_afm": 0.8132689553980383,
+    "height_ols_slope_afm_on_vendor": 0.38871756660574847
+   }
+  ]
+ },
+ "ground_truth": "No ground-truth labels exist for any dataset; no supervised accuracy is reported."
+}

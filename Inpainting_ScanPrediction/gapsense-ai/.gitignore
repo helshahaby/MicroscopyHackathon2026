@@ -1,0 +1,10 @@
+data/raw/
+data/official_test/
+data/mask_bank_128.npz
+outputs/official_eval/*/recon/
+outputs/official_eval/*/uncertainty/
+outputs/models/smoke*/
+outputs/models/probe*/
+__pycache__/
+.pytest_cache/
+*.pyc

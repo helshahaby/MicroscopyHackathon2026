@@ -1,0 +1,427 @@
+{
+ "material": "superconducting_wire",
+ "display_name": "Nb3Sn superconducting wire cross-section",
+ "fields": {
+  "field60": {
+   "reference": "se",
+   "geometry": {
+    "x_start": -34.73515411433942,
+    "x_end": 25.219834632847373,
+    "y_start": -66.78630755809314,
+    "y_end": -6.831318810906346,
+    "nx": 1000,
+    "ny": 1000,
+    "rotation_deg": 0.0,
+    "source": "scan_width_um/region_origin_*_um (extent assumed to span first..last pixel) (block-mean ×4)",
+    "width_um": 59.954988747186796,
+    "height_um": 59.954988747186796,
+    "pixel_x_um": 0.06001500375093773,
+    "pixel_y_um": 0.06001500375093773
+   },
+   "layers": [
+    {
+     "layer": "se",
+     "units": "a.u.",
+     "registration_status": "reference",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.06001500375093773,
+     "source": "Wire_Dataset/data/Superconducting_Wire/AFM_SEM_EDS/se_60um_4000px.tif (block-mean ×4 → 0.06 µm)"
+    },
+    {
+     "layer": "eds_Cu",
+     "units": "a.u. (stored EDS map intensity)",
+     "registration_status": "reliable (shared EDS acquisition; transform from Nb map)",
+     "registration_sigma_um": 0.23944438477609406,
+     "native_pixel_um": 0.06006006006006006,
+     "source": "Wire_Dataset/data/Superconducting_Wire/AFM_SEM_EDS/eds_Cu_60um_1000px.tif"
+    },
+    {
+     "layer": "eds_Nb",
+     "units": "a.u. (stored EDS map intensity)",
+     "registration_status": "reliable (shared EDS acquisition; transform from Nb map)",
+     "registration_sigma_um": 0.23944438477609406,
+     "native_pixel_um": 0.06006006006006006,
+     "source": "Wire_Dataset/data/Superconducting_Wire/AFM_SEM_EDS/eds_Nb_60um_1000px.tif"
+    },
+    {
+     "layer": "eds_Sn",
+     "units": "a.u. (stored EDS map intensity)",
+     "registration_status": "reliable (shared EDS acquisition; transform from Nb map)",
+     "registration_sigma_um": 0.23944438477609406,
+     "native_pixel_um": 0.06006006006006006,
+     "source": "Wire_Dataset/data/Superconducting_Wire/AFM_SEM_EDS/eds_Sn_60um_1000px.tif"
+    },
+    {
+     "layer": "eds_Ta",
+     "units": "a.u. (stored EDS map intensity)",
+     "registration_status": "reliable (shared EDS acquisition; transform from Nb map)",
+     "registration_sigma_um": 0.23944438477609406,
+     "native_pixel_um": 0.06006006006006006,
+     "source": "Wire_Dataset/data/Superconducting_Wire/AFM_SEM_EDS/eds_Ta_60um_1000px.tif"
+    },
+    {
+     "layer": "afm_topography",
+     "units": "um",
+     "registration_status": "reliable",
+     "registration_sigma_um": 0.2941124180562638,
+     "native_pixel_um": 0.04008016032064128,
+     "source": "Wire_Dataset/data/Superconducting_Wire/AFM_SEM_EDS/afm_topography_retrace_20um_500px.tif"
+    },
+    {
+     "layer": "afm_phase",
+     "units": "rad",
+     "registration_status": "reliable",
+     "registration_sigma_um": 0.2941124180562638,
+     "native_pixel_um": 0.04008016032064128,
+     "source": "Wire_Dataset/data/Superconducting_Wire/AFM_SEM_EDS/afm_phase_retrace_20um_500px.tif"
+    }
+   ],
+   "n_features": 382,
+   "feature_type_counts": {
+    "Nb-rich filament region": 374,
+    "Ta-signal hot spot": 8
+   },
+   "detection_summary": {
+    "filament_count": 374,
+    "filament_area_fraction": 0.5736693370667082,
+    "ta_hotspot_test": {
+     "event_rate_per_px": 0.04310388633947784,
+     "expected_per_window": 3.491414793497705,
+     "count_threshold": 18,
+     "p_threshold": 8.400093334370382e-08,
+     "n_hotspots": 8,
+     "window_px": 9
+    }
+   },
+   "detection_config": {
+    "blob_channel": "se",
+    "z_thr": 5.0,
+    "bg_um": 4.0,
+    "smooth_px": 1.0,
+    "min_area_um2": 0.1,
+    "split_min_distance_um": null,
+    "polarities": [
+     "dark"
+    ],
+    "filament_channel": "eds_Nb",
+    "filament_min_area_um2": 0.3,
+    "filament_split_um": 0.5,
+    "ta_channel": "eds_Ta",
+    "ta_min_area_um2": 0.05,
+    "anomaly_channels": [
+     "se",
+     "eds_Cu",
+     "eds_Nb",
+     "eds_Sn"
+    ],
+    "anomaly_bin_px": 8,
+    "rationale": "Filaments segmented from registered EDS Nb (Otsu + watershed); SE dark blobs = void/crack candidates; Ta-rich spots from the Ta map."
+   },
+   "afm_surface_statistics": {
+    "layer": "afm_topography",
+    "source": "Wire_Dataset/data/Superconducting_Wire/AFM_SEM_EDS/afm_topography_retrace_20um_500px.tif",
+    "units": "um",
+    "leveling": "as stored (instrument 1st-order detrend where 'processed'); no further filtering",
+    "stats": {
+     "n_pixels": 250000,
+     "min": -0.5517038702964783,
+     "max": 0.22499750554561615,
+     "mean": 1.8302284843230153e-12,
+     "std": 0.10271551992857356,
+     "Sq": 0.10271551992857356,
+     "Sa": 0.08362774050801189,
+     "Sz": 0.7767013758420944,
+     "Ssk": -0.7953533081423333,
+     "Sku": 3.319647131299411,
+     "Sdq": 0.41379738467941507,
+     "area_um2": 401.60481283207696
+    }
+   },
+   "demo1_available": false,
+   "notes": [
+    "'60 µm'-labelled AFM excluded from measurements (stated scan size inconsistent with content)."
+   ]
+  },
+  "overview700": {
+   "reference": "se",
+   "geometry": {
+    "x_start": -272.758480489254,
+    "x_end": 427.241519510746,
+    "y_start": 441.5638656616211,
+    "y_end": 1115.9890365600586,
+    "nx": 1000,
+    "ny": 1000,
+    "rotation_deg": 0.0001087188720703125,
+    "source": "scan_width_um/region_origin_*_um (extent assumed to span first..last pixel)",
+    "width_um": 700.0,
+    "height_um": 674.4251708984375,
+    "pixel_x_um": 0.7007007007007007,
+    "pixel_y_um": 0.6751002711696071
+   },
+   "layers": [
+    {
+     "layer": "se",
+     "units": "a.u.",
+     "registration_status": "reference",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.7007007007007007,
+     "source": "Wire_Dataset/data/Superconducting_Wire/AFM_SEM_EDS/se_700um_1000px.tif"
+    },
+    {
+     "layer": "eds_Cu",
+     "units": "a.u. (stored EDS map intensity)",
+     "registration_status": "shared nominal coordinates (same experiment); image check inconclusive",
+     "registration_sigma_um": null,
+     "native_pixel_um": 0.7007007007007007,
+     "source": "Wire_Dataset/data/Superconducting_Wire/AFM_SEM_EDS/eds_Cu_700um_1000px.tif"
+    },
+    {
+     "layer": "eds_Nb",
+     "units": "a.u. (stored EDS map intensity)",
+     "registration_status": "shared nominal coordinates (same experiment); image check inconclusive",
+     "registration_sigma_um": null,
+     "native_pixel_um": 0.7007007007007007,
+     "source": "Wire_Dataset/data/Superconducting_Wire/AFM_SEM_EDS/eds_Nb_700um_1000px.tif"
+    },
+    {
+     "layer": "eds_Sn",
+     "units": "a.u. (stored EDS map intensity)",
+     "registration_status": "shared nominal coordinates (same experiment); image check inconclusive",
+     "registration_sigma_um": null,
+     "native_pixel_um": 0.7007007007007007,
+     "source": "Wire_Dataset/data/Superconducting_Wire/AFM_SEM_EDS/eds_Sn_700um_1000px.tif"
+    },
+    {
+     "layer": "eds_C",
+     "units": "a.u. (stored EDS map intensity)",
+     "registration_status": "shared nominal coordinates (same experiment); image check inconclusive",
+     "registration_sigma_um": null,
+     "native_pixel_um": 0.7007007007007007,
+     "source": "Wire_Dataset/data/Superconducting_Wire/AFM_SEM_EDS/eds_C_700um_1000px.tif"
+    },
+    {
+     "layer": "eds_N",
+     "units": "a.u. (stored EDS map intensity)",
+     "registration_status": "shared nominal coordinates (same experiment); image check inconclusive",
+     "registration_sigma_um": null,
+     "native_pixel_um": 0.7007007007007007,
+     "source": "Wire_Dataset/data/Superconducting_Wire/AFM_SEM_EDS/eds_N_700um_1000px.tif"
+    },
+    {
+     "layer": "eds_O",
+     "units": "a.u. (stored EDS map intensity)",
+     "registration_status": "shared nominal coordinates (same experiment); image check inconclusive",
+     "registration_sigma_um": null,
+     "native_pixel_um": 0.7007007007007007,
+     "source": "Wire_Dataset/data/Superconducting_Wire/AFM_SEM_EDS/eds_O_700um_1000px.tif"
+    },
+    {
+     "layer": "eds_Al",
+     "units": "a.u. (stored EDS map intensity)",
+     "registration_status": "shared nominal coordinates (same experiment); image check inconclusive",
+     "registration_sigma_um": null,
+     "native_pixel_um": 0.7007007007007007,
+     "source": "Wire_Dataset/data/Superconducting_Wire/AFM_SEM_EDS/eds_Al_700um_1000px.tif"
+    },
+    {
+     "layer": "eds_Si",
+     "units": "a.u. (stored EDS map intensity)",
+     "registration_status": "shared nominal coordinates (same experiment); image check inconclusive",
+     "registration_sigma_um": null,
+     "native_pixel_um": 0.7007007007007007,
+     "source": "Wire_Dataset/data/Superconducting_Wire/AFM_SEM_EDS/eds_Si_700um_1000px.tif"
+    }
+   ],
+   "n_features": 205,
+   "feature_type_counts": {
+    "Al signal region": 135,
+    "Si signal region": 41,
+    "O signal region": 25,
+    "architectural region": 4
+   },
+   "detection_summary": {
+    "region_model": {
+     "channels": [
+      "eds_Cu",
+      "eds_Nb",
+      "eds_Sn"
+     ],
+     "means": [
+      [
+       0.1023836407435836,
+       0.026584876944055962,
+       0.019024888161574792
+      ],
+      [
+       0.616710970649605,
+       0.18345558857973177,
+       0.16803097964046834
+      ],
+      [
+       0.9857657714999254,
+       0.003867471236538494,
+       0.005792727321061117
+      ]
+     ],
+     "names": {
+      "0": "low Cu/Nb/Sn signal region (mount/background candidate)",
+      "1": "Nb/Sn-bearing region (filament core candidate)",
+      "2": "Cu-dominated region (stabiliser candidate)"
+     },
+     "area_fraction": {
+      "low Cu/Nb/Sn signal region (mount/background candidate)": 0.373066,
+      "Nb/Sn-bearing region (filament core candidate)": 0.351162,
+      "Cu-dominated region (stabiliser candidate)": 0.275772
+     }
+    },
+    "hotspot_test_eds_O": {
+     "event_rate_per_px": 0.401682,
+     "expected_per_window": 32.536242,
+     "count_threshold": 68,
+     "p_threshold": 8.1e-08,
+     "n_hotspots": 25,
+     "window_px": 9
+    }
+   },
+   "detection_config": {
+    "region_features": [
+     "eds_Cu",
+     "eds_Nb",
+     "eds_Sn"
+    ],
+    "region_components": 3,
+    "region_smooth_px": 3.0,
+    "contaminant_channels": [
+     "eds_O",
+     "eds_Si",
+     "eds_Al"
+    ],
+    "contaminant_z": 8.0,
+    "min_area_um2": 25.0,
+    "rationale": "Cross-section architecture from a 3-class GMM on Cu/Nb/Sn maps; O/Si/Al hot spots as contamination candidates."
+   },
+   "afm_surface_statistics": {},
+   "demo1_available": false,
+   "notes": [
+    "Anisotropic pixels (0.701 × 0.675 µm); area/perimeter computed with both pitches."
+   ]
+  }
+ },
+ "warnings": [],
+ "n_features_total": 587,
+ "n_recommendations": 587,
+ "top_recommendations": [
+  {
+   "rank": 1,
+   "feature_id": "WO-Al-038",
+   "field": "overview700",
+   "priority_score": 0.5912134504261359,
+   "recommended_action": "EDS point spectrum / high-dwell EDS map on the feature",
+   "expected_information_gain_bits": 0.6460970903434538,
+   "reason": "channels disagree (eds_O vs eds_Nb; eds_O vs eds_Sn); hypotheses remain open (entropy 1.79 bits); no AFM height at this location"
+  },
+  {
+   "rank": 2,
+   "feature_id": "WO-Al-058",
+   "field": "overview700",
+   "priority_score": 0.5816894872098755,
+   "recommended_action": "EDS point spectrum / high-dwell EDS map on the feature",
+   "expected_information_gain_bits": 0.6306916340939828,
+   "reason": "channels disagree (eds_Si vs eds_Nb; eds_Si vs eds_Sn); hypotheses remain open (entropy 1.91 bits); no AFM height at this location"
+  },
+  {
+   "rank": 3,
+   "feature_id": "WO-Al-029",
+   "field": "overview700",
+   "priority_score": 0.5755242281534956,
+   "recommended_action": "EDS point spectrum / high-dwell EDS map on the feature",
+   "expected_information_gain_bits": 0.6117080262467917,
+   "reason": "channels disagree (eds_Si vs eds_Nb; eds_Si vs eds_Sn); hypotheses remain open (entropy 1.74 bits); no AFM height at this location"
+  },
+  {
+   "rank": 4,
+   "feature_id": "WO-O-020",
+   "field": "overview700",
+   "priority_score": 0.5685534959033721,
+   "recommended_action": "EDS point spectrum / high-dwell EDS map on the feature",
+   "expected_information_gain_bits": 0.6447485799228527,
+   "reason": "channels disagree (eds_Cu vs eds_Nb; eds_Cu vs eds_Sn); hypotheses remain open (entropy 1.97 bits); no AFM height at this location"
+  },
+  {
+   "rank": 5,
+   "feature_id": "WO-Al-022",
+   "field": "overview700",
+   "priority_score": 0.5675229797439758,
+   "recommended_action": "EDS point spectrum / high-dwell EDS map on the feature",
+   "expected_information_gain_bits": 0.6232737968138834,
+   "reason": "channels disagree (eds_Cu vs eds_Nb; eds_Cu vs eds_Sn); hypotheses remain open (entropy 1.95 bits); no AFM height at this location"
+  },
+  {
+   "rank": 6,
+   "feature_id": "WO-Al-107",
+   "field": "overview700",
+   "priority_score": 0.5616141185885142,
+   "recommended_action": "EDS point spectrum / high-dwell EDS map on the feature",
+   "expected_information_gain_bits": 0.574587796494959,
+   "reason": "channels disagree (eds_Al vs eds_Nb; eds_Al vs eds_Sn); hypotheses remain open (entropy 1.85 bits); no AFM height at this location"
+  },
+  {
+   "rank": 7,
+   "feature_id": "WO-Al-030",
+   "field": "overview700",
+   "priority_score": 0.5605265364428256,
+   "recommended_action": "EDS point spectrum / high-dwell EDS map on the feature",
+   "expected_information_gain_bits": 0.5592792270653942,
+   "reason": "channels disagree (eds_Al vs eds_Nb; eds_Al vs eds_Sn); hypotheses remain open (entropy 1.88 bits); no AFM height at this location"
+  },
+  {
+   "rank": 8,
+   "feature_id": "WO-O-001",
+   "field": "overview700",
+   "priority_score": 0.547322505095731,
+   "recommended_action": "EDS point spectrum / high-dwell EDS map on the feature",
+   "expected_information_gain_bits": 0.4837479376783454,
+   "reason": "channels disagree (eds_O vs eds_Nb; eds_O vs eds_Cu); hypotheses remain open (entropy 1.56 bits); no AFM height at this location"
+  },
+  {
+   "rank": 9,
+   "feature_id": "WO-O-005",
+   "field": "overview700",
+   "priority_score": 0.5470011735488439,
+   "recommended_action": "EDS point spectrum / high-dwell EDS map on the feature",
+   "expected_information_gain_bits": 0.4837479376783454,
+   "reason": "channels disagree (eds_O vs eds_Nb; eds_O vs eds_Cu); hypotheses remain open (entropy 1.56 bits); no AFM height at this location"
+  },
+  {
+   "rank": 10,
+   "feature_id": "WO-Al-122",
+   "field": "overview700",
+   "priority_score": 0.5466470384702925,
+   "recommended_action": "EDS point spectrum / high-dwell EDS map on the feature",
+   "expected_information_gain_bits": 0.5100515369773115,
+   "reason": "channels disagree (eds_Cu vs eds_Nb; eds_Cu vs eds_Sn); hypotheses remain open (entropy 1.75 bits); no AFM height at this location"
+  }
+ ],
+ "registration_status": {
+  "field20:afm_topography->se60": "reliable",
+  "field60:afm_labelled_60um->se60 (scale-corrected)": "uncertain",
+  "afm_labelled_60um->afm20": "reliable",
+  "field60:eds_Nb->se60": "reliable",
+  "field60:eds_Cu->se60": "reliable",
+  "overview700:eds_Cu->se700": "failed"
+ },
+ "demo1_fields": [],
+ "retrospective_validation": {
+  "field60": {
+   "label": "RETROSPECTIVE validation using AFM data already in the dataset — not a newly acquired measurement",
+   "n_features": 40,
+   "spearman_predicted_vs_realized": 0.9101787942603656,
+   "mean_predicted_eig_bits": 0.2859017766900762,
+   "mean_realized_reduction_bits": 0.705397846322534,
+   "top_quintile_mean_realized_bits": 0.8470506761606611,
+   "fraction_hypothesis_changed": 0.05
+  }
+ },
+ "runtime_s": 144.23802018165588,
+ "raw_root": "C:\\Users\\hossa\\Downloads\\MicroscopyHackathon2026\\CorrelativeMicroscopy\\data\\raw"
+}

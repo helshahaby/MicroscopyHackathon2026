@@ -1,0 +1,5 @@
+S19 done 10 jobs; wall 30.0 s; instrument 21.1 s
+S22 done 10 jobs; wall 41.9 s; instrument 23.3 s
+S25 done 10 jobs; wall 23.8 s; instrument 22.4 s
+S28 done 10 jobs; wall 30.7 s; instrument 22.2 s
+S31 done 10 jobs; wall 33.6 s; instrument 21.6 s

@@ -1,0 +1,548 @@
+{
+ "material": "polymer",
+ "display_name": "Phase-separated PS/LDPE on Si",
+ "fields": {
+  "fine": {
+   "reference": "se",
+   "geometry": {
+    "x_start": -534.5999789237976,
+    "x_end": -494.5999789237976,
+    "y_start": -78.90002474188805,
+    "y_end": -38.900024741888046,
+    "nx": 1000,
+    "ny": 1000,
+    "rotation_deg": -2.193450927734375e-05,
+    "source": "frame_info.xStart/xEnd/yStart/yEnd",
+    "width_um": 40.0,
+    "height_um": 40.0,
+    "pixel_x_um": 0.04004004004004004,
+    "pixel_y_um": 0.04004004004004004
+   },
+   "layers": [
+    {
+     "layer": "se",
+     "units": "unknown",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.04004004004004004,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/fine_area/SEM_BSD_AFM/sem_se_7p5kV.tif"
+    },
+    {
+     "layer": "bsd_NE",
+     "units": "unknown",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.04004004004004004,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/fine_area/SEM_BSD_AFM/bsd_ne.tif"
+    },
+    {
+     "layer": "bsd_NW",
+     "units": "unknown",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.04004004004004004,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/fine_area/SEM_BSD_AFM/bsd_nw.tif"
+    },
+    {
+     "layer": "bsd_SE",
+     "units": "unknown",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.04004004004004004,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/fine_area/SEM_BSD_AFM/bsd_se.tif"
+    },
+    {
+     "layer": "bsd_SW",
+     "units": "unknown",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.04004004004004004,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/fine_area/SEM_BSD_AFM/bsd_sw.tif"
+    },
+    {
+     "layer": "bsd_composition",
+     "units": "unknown",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.04004004004004004,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/fine_area/SEM_BSD_AFM/bsd_composition.tif"
+    },
+    {
+     "layer": "bsd_sfs_height",
+     "units": "µm",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.04004004004004004,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/fine_area/SEM_BSD_AFM/bsd_height_shape_from_shading.tif"
+    },
+    {
+     "layer": "bsd_sum",
+     "units": "a.u.",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.04004004004004004,
+     "source": "sum of quadrants"
+    },
+    {
+     "layer": "afm_trace",
+     "units": "µm",
+     "registration_status": "reliable",
+     "registration_sigma_um": 0.2784803837098113,
+     "native_pixel_um": 0.04406578125122315,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/fine_area/SEM_BSD_AFM/afm_topography_trace_processed.tif"
+    },
+    {
+     "layer": "afm_retrace",
+     "units": "µm",
+     "registration_status": "reliable",
+     "registration_sigma_um": 0.2784803837098113,
+     "native_pixel_um": 0.04406578125122315,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/fine_area/SEM_BSD_AFM/afm_topography_retrace_processed.tif"
+    },
+    {
+     "layer": "fire_topography",
+     "units": "µm",
+     "registration_status": "reliable",
+     "registration_sigma_um": 0.31748091695026115,
+     "native_pixel_um": 0.04406578125122315,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/fine_area/SEM_BSD_AFM/fire_topography_trace_processed.tif"
+    },
+    {
+     "layer": "fire_stiffness",
+     "units": "nN/µm",
+     "registration_status": "reliable",
+     "registration_sigma_um": 0.31748091695026115,
+     "native_pixel_um": 0.04406578125122315,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/fine_area/SEM_BSD_AFM/fire_stiffness_trace.tif"
+    },
+    {
+     "layer": "fire_adhesion",
+     "units": "nN",
+     "registration_status": "reliable",
+     "registration_sigma_um": 0.31748091695026115,
+     "native_pixel_um": 0.04406578125122315,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/fine_area/SEM_BSD_AFM/fire_adhesion_trace.tif"
+    },
+    {
+     "layer": "fire_error",
+     "units": "µm",
+     "registration_status": "reliable",
+     "registration_sigma_um": 0.31748091695026115,
+     "native_pixel_um": 0.04406578125122315,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/fine_area/SEM_BSD_AFM/fire_error_trace.tif"
+    },
+    {
+     "layer": "eds_total_counts",
+     "units": "counts",
+     "registration_status": "stage_coordinates_only (image registration failed)",
+     "registration_sigma_um": null,
+     "native_pixel_um": 0.449438202247191,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/fine_area/EDS/eds_spectral_cube_counts.npy (sum over energy)"
+    },
+    {
+     "layer": "eds_Si",
+     "units": "%",
+     "registration_status": "stage_coordinates_only (image registration failed)",
+     "registration_sigma_um": null,
+     "native_pixel_um": 0.449438202247191,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/fine_area/EDS/element_map_Z14_Si.tif"
+    },
+    {
+     "layer": "bsd_height_estimate",
+     "units": "µm (relative, algorithmic)",
+     "registration_status": "algorithmic estimate",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.04004004004004004,
+     "source": "BSD geometry-prior slopes, Frankot–Chellappa"
+    }
+   ],
+   "n_features": 274,
+   "feature_type_counts": {
+    "dark domain (BSD composition)": 184,
+    "bright small blob": 90
+   },
+   "detection_summary": {
+    "fire_phase_model": {
+     "features": "[adhesion (nN, uncalibrated), log stiffness (uncalibrated)]",
+     "means": [
+      [
+       214.03793560835922,
+       9.998071247297185
+      ],
+      [
+       375.2455503725349,
+       10.901063341548657
+      ]
+     ],
+     "weights": [
+      0.13759354705478108,
+      0.8624064529452189
+     ],
+     "class_0": "lower-adhesion class",
+     "class_1": "higher-adhesion class",
+     "note": "Relative mechanical classes only; FIRE is uncalibrated."
+    }
+   },
+   "detection_config": {
+    "blob_channel": "bsd_composition",
+    "z_thr": 4.0,
+    "bg_um": 3.0,
+    "smooth_px": 2.0,
+    "min_area_um2": 0.05,
+    "split_min_distance_um": 0.32,
+    "polarities": [
+     "dark",
+     "bright"
+    ],
+    "phase_features": [
+     "fire_adhesion",
+     "fire_stiffness"
+    ],
+    "phase_components": 2,
+    "anomaly_channels": [
+     "bsd_composition",
+     "se",
+     "bsd_sfs_height"
+    ],
+    "anomaly_bin_px": 10,
+    "rationale": "Round domains are clearest in BSD composition; FIRE mechanical maps (relative) separate soft/stiff phases inside the AFM field; watershed splits touching domains."
+   },
+   "afm_surface_statistics": {
+    "layer": "afm_trace",
+    "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/fine_area/SEM_BSD_AFM/afm_topography_trace_processed.tif",
+    "units": "µm",
+    "leveling": "as stored (instrument 1st-order detrend where 'processed'); no further filtering",
+    "stats": {
+     "n_pixels": 250000,
+     "min": -0.08376297354698181,
+     "max": 0.17576800286769867,
+     "mean": -1.3114522943169505e-12,
+     "std": 0.012321275446964312,
+     "Sq": 0.012321275446964312,
+     "Sa": 0.006612637239798823,
+     "Sz": 0.2595309764146805,
+     "Ssk": 2.703798460841699,
+     "Sku": 27.21581117485505,
+     "Sdq": 0.07484009441685648,
+     "area_um2": 485.9250231277333
+    }
+   },
+   "demo1_available": true,
+   "notes": []
+  },
+  "broad": {
+   "reference": "se",
+   "geometry": {
+    "x_start": -715.1296720504761,
+    "x_end": -681.0702695846558,
+    "y_start": 33.470300525426865,
+    "y_end": 67.52970299124718,
+    "nx": 1000,
+    "ny": 1000,
+    "rotation_deg": -2.193450927734375e-05,
+    "source": "frame_info.xStart/xEnd/yStart/yEnd",
+    "width_um": 34.05940246582031,
+    "height_um": 34.05940246582031,
+    "pixel_x_um": 0.03409349596178209,
+    "pixel_y_um": 0.03409349596178209
+   },
+   "layers": [
+    {
+     "layer": "se",
+     "units": "unknown",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.03409349596178209,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/broad_area/SEM_BSD_AFM/sem_se_broad.tif"
+    },
+    {
+     "layer": "bsd_NE",
+     "units": "unknown",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.03409349596178209,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/broad_area/SEM_BSD_AFM/bsd_ne_broad.tif"
+    },
+    {
+     "layer": "bsd_NW",
+     "units": "unknown",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.03409349596178209,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/broad_area/SEM_BSD_AFM/bsd_nw_broad.tif"
+    },
+    {
+     "layer": "bsd_SE",
+     "units": "unknown",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.03409349596178209,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/broad_area/SEM_BSD_AFM/bsd_se_broad.tif"
+    },
+    {
+     "layer": "bsd_SW",
+     "units": "unknown",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.03409349596178209,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/broad_area/SEM_BSD_AFM/bsd_sw_broad.tif"
+    },
+    {
+     "layer": "bsd_composition",
+     "units": "unknown",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.03409349596178209,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/broad_area/SEM_BSD_AFM/bsd_composition_broad.tif"
+    },
+    {
+     "layer": "bsd_sfs_height",
+     "units": "µm",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.03409349596178209,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/broad_area/SEM_BSD_AFM/bsd_height_broad.tif"
+    },
+    {
+     "layer": "bsd_sum",
+     "units": "a.u.",
+     "registration_status": "by_construction",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.03409349596178209,
+     "source": "sum of quadrants"
+    },
+    {
+     "layer": "afm_trace",
+     "units": "µm",
+     "registration_status": "uncertain",
+     "registration_sigma_um": 0.17271134574254024,
+     "native_pixel_um": 0.04406578125122315,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/broad_area/SEM_BSD_AFM/afm_topography_trace.tif"
+    },
+    {
+     "layer": "afm_retrace",
+     "units": "µm",
+     "registration_status": "uncertain",
+     "registration_sigma_um": 0.17271134574254024,
+     "native_pixel_um": 0.04406578125122315,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/broad_area/SEM_BSD_AFM/afm_topography_retrace.tif"
+    },
+    {
+     "layer": "fire_stiffness",
+     "units": "nN/µm",
+     "registration_status": "uncertain",
+     "registration_sigma_um": null,
+     "native_pixel_um": 0.04406578125122315,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/broad_area/SEM_BSD_AFM/fire_stiffness_trace.tif"
+    },
+    {
+     "layer": "fire_adhesion",
+     "units": "nN",
+     "registration_status": "uncertain",
+     "registration_sigma_um": null,
+     "native_pixel_um": 0.04406578125122315,
+     "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/broad_area/SEM_BSD_AFM/fire_adhesion_trace.tif"
+    },
+    {
+     "layer": "bsd_height_estimate",
+     "units": "µm (relative, algorithmic)",
+     "registration_status": "algorithmic estimate",
+     "registration_sigma_um": 0.0,
+     "native_pixel_um": 0.03409349596178209,
+     "source": "BSD geometry-prior slopes, Frankot–Chellappa"
+    }
+   ],
+   "n_features": 13,
+   "feature_type_counts": {
+    "dark domain (BSD composition)": 8,
+    "bright extended region": 3,
+    "bright small blob": 1,
+    "large-scale contrast boundary": 1
+   },
+   "detection_summary": {},
+   "detection_config": {
+    "blob_channel": "bsd_composition",
+    "z_thr": 4.0,
+    "bg_um": 3.0,
+    "smooth_px": 2.0,
+    "min_area_um2": 0.05,
+    "split_min_distance_um": null,
+    "polarities": [
+     "dark",
+     "bright"
+    ],
+    "phase_features": [
+     "bsd_composition_smooth"
+    ],
+    "phase_components": 2,
+    "anomaly_channels": [
+     "bsd_composition",
+     "se",
+     "bsd_sfs_height"
+    ],
+    "anomaly_bin_px": 10,
+    "rationale": "Large phase boundary separated by a 2-class GMM on smoothed BSD composition."
+   },
+   "afm_surface_statistics": {
+    "layer": "afm_trace",
+    "source": "FusionScope_Hackathon_Polymer_Dataset_20261202/data/Polymer/broad_area/SEM_BSD_AFM/afm_topography_trace.tif",
+    "units": "µm",
+    "leveling": "as stored (instrument 1st-order detrend where 'processed'); no further filtering",
+    "stats": {
+     "n_pixels": 250000,
+     "min": -0.17275498807430267,
+     "max": 0.25518444180488586,
+     "mean": 3.924441216440755e-15,
+     "std": 0.04796706694889423,
+     "Sq": 0.04796706694889423,
+     "Sa": 0.029694930973325387,
+     "Sz": 0.42793942987918854,
+     "Ssk": 0.0005098310216401626,
+     "Sku": 5.899629256364193,
+     "Sdq": 0.09752529911548861,
+     "area_um2": 485.9250231277333
+    }
+   },
+   "demo1_available": true,
+   "notes": []
+  }
+ },
+ "warnings": [
+  "EDS maps Ne, Sc, Rh, Xe are implausible for PS/LDPE on Si and are not loaded (fit artefacts)."
+ ],
+ "n_features_total": 287,
+ "n_recommendations": 287,
+ "top_recommendations": [
+  {
+   "rank": 1,
+   "feature_id": "POB-RB-001",
+   "field": "broad",
+   "priority_score": 0.5634136959099494,
+   "recommended_action": "AFM topography + FIRE mechanical line/area scan across the boundary",
+   "expected_information_gain_bits": 0.8630446419704452,
+   "reason": "hypotheses remain open (entropy 1.50 bits); no AFM height at this location; high-relevance feature type (large-scale contrast boundary)"
+  },
+  {
+   "rank": 2,
+   "feature_id": "POF-D-061",
+   "field": "fine",
+   "priority_score": 0.49591837481912265,
+   "recommended_action": "Re-acquire with shared fiducials / overlapping fields to reduce registration error",
+   "expected_information_gain_bits": 0.4209839516487186,
+   "reason": "largest expected information gain among available actions"
+  },
+  {
+   "rank": 3,
+   "feature_id": "POF-D-066",
+   "field": "fine",
+   "priority_score": 0.49420848793510785,
+   "recommended_action": "Re-acquire with shared fiducials / overlapping fields to reduce registration error",
+   "expected_information_gain_bits": 0.4108252699627146,
+   "reason": "largest expected information gain among available actions"
+  },
+  {
+   "rank": 4,
+   "feature_id": "POF-B-035",
+   "field": "fine",
+   "priority_score": 0.48819651593485386,
+   "recommended_action": "Re-acquire with shared fiducials / overlapping fields to reduce registration error",
+   "expected_information_gain_bits": 0.5,
+   "reason": "channels disagree (fire_adhesion vs fire_stiffness; bsd_composition vs fire_stiffness)"
+  },
+  {
+   "rank": 5,
+   "feature_id": "POF-B-043",
+   "field": "fine",
+   "priority_score": 0.47920562525704746,
+   "recommended_action": "Re-acquire with shared fiducials / overlapping fields to reduce registration error",
+   "expected_information_gain_bits": 0.5,
+   "reason": "channels disagree (fire_adhesion vs fire_stiffness; bsd_composition vs fire_stiffness)"
+  },
+  {
+   "rank": 6,
+   "feature_id": "POF-B-040",
+   "field": "fine",
+   "priority_score": 0.4778096963602933,
+   "recommended_action": "Re-acquire with shared fiducials / overlapping fields to reduce registration error",
+   "expected_information_gain_bits": 0.5,
+   "reason": "largest expected information gain among available actions"
+  },
+  {
+   "rank": 7,
+   "feature_id": "POF-B-060",
+   "field": "fine",
+   "priority_score": 0.4749746314637892,
+   "recommended_action": "Re-acquire with shared fiducials / overlapping fields to reduce registration error",
+   "expected_information_gain_bits": 0.5,
+   "reason": "channels disagree (fire_adhesion vs fire_stiffness; bsd_composition vs fire_stiffness)"
+  },
+  {
+   "rank": 8,
+   "feature_id": "POF-D-062",
+   "field": "fine",
+   "priority_score": 0.47346999664918643,
+   "recommended_action": "Re-acquire with shared fiducials / overlapping fields to reduce registration error",
+   "expected_information_gain_bits": 0.28478806894330483,
+   "reason": "channels disagree (fire_topography vs afm_trace; bsd_height_estimate vs afm_trace)"
+  },
+  {
+   "rank": 9,
+   "feature_id": "POF-D-046",
+   "field": "fine",
+   "priority_score": 0.46860660530527576,
+   "recommended_action": "Re-acquire with shared fiducials / overlapping fields to reduce registration error",
+   "expected_information_gain_bits": 0.47153274782375726,
+   "reason": "largest expected information gain among available actions"
+  },
+  {
+   "rank": 10,
+   "feature_id": "POF-B-030",
+   "field": "fine",
+   "priority_score": 0.4631838659752122,
+   "recommended_action": "Re-acquire with shared fiducials / overlapping fields to reduce registration error",
+   "expected_information_gain_bits": 0.4182208137803432,
+   "reason": "channels disagree (fire_adhesion vs fire_stiffness; bsd_composition vs fire_stiffness)"
+  }
+ ],
+ "registration_status": {
+  "fine:afm_trace->sem_frame": "reliable",
+  "fine:fire_topography->afm_frame": "reliable",
+  "fine:se_15kV->se": "failed",
+  "fine:eds->sem_frame[bsd_composition]": "failed",
+  "fine:eds->sem_frame[se]": "failed",
+  "broad:afm_trace->sem_frame": "uncertain",
+  "broad:fire_stiffness->afm_frame": "uncertain"
+ },
+ "demo1_fields": [
+  "fine",
+  "broad"
+ ],
+ "retrospective_validation": {
+  "fine": {
+   "label": "RETROSPECTIVE validation using AFM data already in the dataset — not a newly acquired measurement",
+   "n_features": 79,
+   "spearman_predicted_vs_realized": 0.49796047140165134,
+   "mean_predicted_eig_bits": 0.016929234681261226,
+   "mean_realized_reduction_bits": 0.13091604763503634,
+   "top_quintile_mean_realized_bits": 0.3427438782522753,
+   "fraction_hypothesis_changed": 0.012658227848101266,
+   "bsd_vs_afm_dh_sign_agreement_significant_features": 1.0,
+   "bsd_vs_afm_dh_spearman": 0.813412852969815,
+   "n_significant_afm_features": 8
+  },
+  "broad": {
+   "label": "RETROSPECTIVE validation using AFM data already in the dataset — not a newly acquired measurement",
+   "n_features": 5,
+   "spearman_predicted_vs_realized": -0.15389675281277312,
+   "mean_predicted_eig_bits": 0.3452781429903639,
+   "mean_realized_reduction_bits": 0.28383894523250275,
+   "top_quintile_mean_realized_bits": 0.3199796422525674,
+   "fraction_hypothesis_changed": 0.2,
+   "bsd_vs_afm_dh_sign_agreement_significant_features": 1.0,
+   "bsd_vs_afm_dh_spearman": 0.7,
+   "n_significant_afm_features": 4
+  }
+ },
+ "runtime_s": 131.47343611717224,
+ "raw_root": "C:\\Users\\hossa\\Downloads\\MicroscopyHackathon2026\\CorrelativeMicroscopy\\data\\raw"
+}

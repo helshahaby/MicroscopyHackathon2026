@@ -1,0 +1,124 @@
+{
+ "tau": 369.8353463392059,
+ "beta": 1.0,
+ "ml_model": "et_phys",
+ "ood_threshold_global": 0.9141758072865794,
+ "ood_rule": "best corr < min(best corr of synthetic val+holdout items with the same MAP cascade) - 0.02",
+ "sets": {
+  "val": {
+   "score": {
+    "easy": {
+     "n": 100,
+     "missing": 0,
+     "exact": 1.0,
+     "near": 1.0,
+     "mean_dtheta": 0.0,
+     "mean_deps": 0.0,
+     "coverage_2sigma": 1.0
+    },
+    "medium": {
+     "n": 100,
+     "missing": 0,
+     "exact": 1.0,
+     "near": 1.0,
+     "mean_dtheta": 0.0,
+     "mean_deps": 0.0,
+     "coverage_2sigma": 1.0
+    },
+    "hard": {
+     "n": 100,
+     "missing": 0,
+     "exact": 0.99,
+     "near": 1.0,
+     "mean_dtheta": 0.00020000000000000017,
+     "mean_deps": 0.0,
+     "coverage_2sigma": 1.0
+    },
+    "overall": 1.0
+   },
+   "nll": 0.029117573112816077,
+   "top1": 0.9966666666666667,
+   "n_ambiguous": 0
+  },
+  "holdout": {
+   "score": {
+    "easy": {
+     "n": 100,
+     "missing": 0,
+     "exact": 1.0,
+     "near": 1.0,
+     "mean_dtheta": 0.0,
+     "mean_deps": 0.0,
+     "coverage_2sigma": 1.0
+    },
+    "medium": {
+     "n": 100,
+     "missing": 0,
+     "exact": 0.99,
+     "near": 1.0,
+     "mean_dtheta": 0.00020000000000000017,
+     "mean_deps": 0.0,
+     "coverage_2sigma": 1.0
+    },
+    "hard": {
+     "n": 100,
+     "missing": 0,
+     "exact": 1.0,
+     "near": 1.0,
+     "mean_dtheta": 0.0,
+     "mean_deps": 0.0,
+     "coverage_2sigma": 1.0
+    },
+    "overall": 1.0
+   },
+   "nll": 0.011036348505702438,
+   "top1": 0.9966666666666667,
+   "n_ambiguous": 0
+  },
+  "dev": {
+   "score": {
+    "medium": {
+     "n": 20,
+     "missing": 0,
+     "exact": 1.0,
+     "near": 1.0,
+     "mean_dtheta": 0.0,
+     "mean_deps": 0.0,
+     "coverage_2sigma": 1.0
+    },
+    "easy": {
+     "n": 20,
+     "missing": 0,
+     "exact": 1.0,
+     "near": 1.0,
+     "mean_dtheta": 0.0,
+     "mean_deps": 0.0,
+     "coverage_2sigma": 1.0
+    },
+    "hard": {
+     "n": 20,
+     "missing": 0,
+     "exact": 1.0,
+     "near": 1.0,
+     "mean_dtheta": 0.0,
+     "mean_deps": 0.0,
+     "coverage_2sigma": 1.0
+    },
+    "overall": 1.0
+   },
+   "nll": 0.009386779111917416,
+   "top1": 1.0,
+   "n_ambiguous": 0
+  },
+  "test": {
+   "n": 240,
+   "validation": {
+    "n": 240,
+    "ok": true,
+    "errors": []
+   },
+   "n_ambiguous": 0,
+   "n_ood": 1
+  }
+ }
+}
