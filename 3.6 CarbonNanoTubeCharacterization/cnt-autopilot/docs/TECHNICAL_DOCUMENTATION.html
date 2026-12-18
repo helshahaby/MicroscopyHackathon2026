@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>CNT Autopilot: technical documentation</title>
+<style>
+@page { size: A4; margin: 13mm 14mm 12mm 14mm; }
+* { box-sizing: border-box; }
+body { font: 8.6pt/1.36 "Segoe UI", Arial, sans-serif; color: #1b1b1b; margin: 0; }
+h1 { font-size: 15pt; letter-spacing: .18em; margin: 0; }
+.sub { color: #555; font-size: 9pt; margin: 1px 0 6px; }
+h2 { break-after: avoid; font-size: 9.6pt; margin: 7px 0 3px; padding-bottom: 1px; border-bottom: 1.4px solid #257de0; color: #0f3d73; }
+p { margin: 2px 0 4px; } ul { margin: 2px 0 4px 15px; padding: 0; } li { margin: 1px 0; }
+.cols { column-count: 2; column-gap: 7mm; }
+.cols h2:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 8pt; margin: 3px 0 5px; break-inside: avoid; }
+th, td { border-bottom: 1px solid #d9d9d9; padding: 2px 4px; text-align: left; vertical-align: top; }
+th { background: #eef3fa; font-weight: 600; } td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.pending { color: #8a5a00; font-style: italic; }
+.note { background: #f6f6f6; border-left: 3px solid #257de0; padding: 3px 6px; margin: 4px 0; break-inside: avoid; }
+code { font: 7.8pt Consolas, monospace; background: #f1f1f1; padding: 0 2px; }
+.page2 { break-before: page; }
+svg text { font: 7.4pt "Segoe UI", Arial, sans-serif; }
+</style></head><body>
+
+<h1>CNT AUTOPILOT</h1>
+<div class="sub">Sample-efficient carbon-nanotube diameter characterization on the tem_sim TEM twin &middot; ML for Microscopy Hackathon, Challenge 3.6 &middot; technical documentation, status of 17 Dec 2026</div>
+
+<svg viewBox="0 0 760 76" width="100%" role="img" aria-label="Pipeline: reactor log to prior; TEM controller acquires frames; CNT vision measures tubes; Bayesian posterior; active acquisition chooses next action; adaptive stop outputs the quantile estimate">
+ <defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#555"/></marker></defs>
+ <g fill="#eef3fa" stroke="#257de0" stroke-width="1.2">
+  <rect x="2" y="10" width="100" height="40" rx="5"/><rect x="128" y="10" width="112" height="40" rx="5"/><rect x="266" y="10" width="112" height="40" rx="5"/>
+  <rect x="404" y="10" width="112" height="40" rx="5"/><rect x="542" y="10" width="112" height="40" rx="5"/><rect x="680" y="10" width="78" height="40" rx="5"/></g>
+ <g stroke="#555" stroke-width="1.2" marker-end="url(#a)"><line x1="102" y1="30" x2="126" y2="30"/><line x1="240" y1="30" x2="264" y2="30"/><line x1="378" y1="30" x2="402" y2="30"/><line x1="516" y1="30" x2="540" y2="30"/><line x1="654" y1="30" x2="678" y2="30"/></g>
+ <path d="M598,50 C598,60 184,60 184,52" fill="none" stroke="#555" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#a)"/>
+ <g text-anchor="middle" fill="#1b1b1b"><text x="52" y="27">Reactor log</text><text x="52" y="39">prior (33 syntheses)</text>
+ <text x="184" y="27">TEM controller</text><text x="184" y="39">temtwin: stage, mag, C2</text>
+ <text x="322" y="27">CNT vision</text><text x="322" y="39">annulus fit + learned QA</text>
+ <text x="460" y="27">Bayesian posterior</text><text x="460" y="39">templates x shift, censoring</text>
+ <text x="598" y="27">Active acquisition</text><text x="598" y="39">E[W1 reduction] per s</text>
+ <text x="719" y="27">Adaptive</text><text x="719" y="39">stop &rarr; quantiles</text></g>
+ <text x="390" y="73" text-anchor="middle" fill="#555">next action: survey tile &middot; zoom 100 kx &middot; zoom 200 kx</text>
+</svg>
+
+<div class="cols">
+<h2>1. Problem and scoring</h2>
+<p>Each specimen is one CVD synthesis. The agent sees only the reactor log (catalyst size, temperature, feed,
+growth time), simulated frames and console readouts. It must report the outer-diameter distribution (nm). The score
+is the official 1-Wasserstein distance: the mean |quantile difference| over 1000 quantiles of the floored lognormal
+mixture. <code>evaluation/truth.py</code> reproduces <code>score.py</code> to its printed precision (max |&Delta;| = 0.0005 nm).
+Instrument time is the cost: an acquisition takes one exposure, stage travel runs at 100&nbsp;&micro;m/s, both
+measured on the live simulator.</p>
+
+<h2>2. Simulator integration</h2>
+<ul>
+<li>Uses only the official <code>temtwin</code> operator API: <code>open, set, get, console, acquire, move_to</code>. The <code>Truth</code> handle is discarded by the controller.</li>
+<li>Built from source on Windows with rustup's GNU toolchain. <code>TEM_GPU=0</code> is required: the wgpu path crashes at atomistic magnifications on this machine.</li>
+<li>Pixel size from <code>obs.dx</code> (= 20&nbsp;&micro;m / mag). The beam (C2) is auto-calibrated from <code>obs.radius</code> to just cover the field of view.</li>
+<li>Imaging: survey 20&nbsp;kx (1&nbsp;nm/px, &minus;4&nbsp;&micro;m, 0.5&nbsp;s); zoom 100&nbsp;kx (0.2&nbsp;nm/px); zoom-hi 200&nbsp;kx (0.1&nbsp;nm/px).</li>
+<li>All strategies are benchmarked on a shared cache of <b>real</b> simulator frames. A live mode uses the simulator clock.</li>
+</ul>
+
+<h2>3. CNT vision</h2>
+<p>Hessian dark-ridge candidates (0.45&ndash;12&nbsp;nm) &rarr; straight chunks (probabilistic Hough; curved tubes become
+chains) &rarr; FFT-aligned perpendicular profiles &rarr; <b>projected-annulus fit</b>
+<i>I</i> = <i>b</i><sub>0</sub> + <i>b</i><sub>1</sub><i>u</i> + <i>A</i>(<i>t</i>&lowast;<i>G</i>) + <i>B</i>(<i>t</i>&lowast;<i>G</i>)&Prime;,
+where <i>t</i>(<i>u</i>) is the chord thickness of an annulus (<i>r</i><sub>o</sub>, <i>r</i><sub>i</sub>) and the second term is
+the defocus fringe. A gradient-boosted layer then accepts or rejects each chunk and calibrates its diameter. It
+was trained on 726 frames from the training samples, cross-validated by synthesis. Flags: bundle suspect,
+ambiguous, short.</p>
+<table><tr><th>Held out by synthesis</th><th>survey</th><th>100 kx</th><th>200 kx</th></tr>
+<tr><td>median abs. diameter error</td><td class="n">0.24 nm</td><td class="n">0.12 nm</td><td class="n">0.11 nm</td></tr>
+<tr><td>false-positive tubes</td><td class="n">0.9 %</td><td class="n">0.2 %</td><td class="n">0 %</td></tr>
+<tr><td>recall, isolated tubes &gt; 4 nm</td><td class="n">0.83&ndash;0.95</td><td class="n">0.89&ndash;1.0</td><td class="n">0.75&ndash;0.88</td></tr></table>
+<p>Chunk-level AUC 0.984. <b>Known limit:</b> thin SW/DW bundles image as one wide object at 20&nbsp;kx (+2&ndash;3&nbsp;nm bias).
+Survey diameters &lt; 6&nbsp;nm are therefore treated as <i>censored</i> evidence (d&nbsp;&lt;&nbsp;6&nbsp;nm), never as values,
+and become zoom candidates.</p>
+
+<h2>4. Reactor-informed Bayesian prior</h2>
+<p>Hypotheses are (training template <i>j</i>, log-shift &epsilon;). Template <i>j</i>'s kind mixture is moved by
+&beta;&middot;ln(cat/cat<sub><i>j</i></sub>)&nbsp;+&nbsp;&epsilon;. The prior weight is a kernel in reactor features. The likelihood
+includes per-tube noise, confidence and inverse detection-probability weights, plus censored terms
+P<sub><i>h</i></sub>(d&nbsp;&lt;&nbsp;6&nbsp;nm). Under W1 the Bayes estimate is the <b>pointwise posterior median of
+the quantile function</b>. It is blended with the empirical quantiles: &lambda;&nbsp;=&nbsp;n<sub>eff</sub>/(n<sub>eff</sub>+&alpha;).</p>
+</div>
+
+<div class="page2 cols">
+<h2>5. Distribution-aware acquisition and stopping</h2>
+<p>State: the posterior; unique tubes in stage coordinates, deduplicated across frames, including curved
+continuations over tile borders; zoom candidates; and a Gamma-Poisson spatial density model of tube counts. Each
+real action is valued by the <b>preposterior expected reduction of the estimate's W1 error per second</b>
+(exposure + travel):</p>
+<ul><li>a survey tile: UCB tube count &times; the value of one predictive tube measured at survey noise;</li>
+<li>a zoom at 100 or 200&nbsp;kx: the value of replacing a coarse measurement by a fine one.</li></ul>
+<p>The agent stops on a budget (time, frames or dose), on expected W1 &le; target with a stable estimate, or when
+the best value rate stays below a threshold. Stopping never uses ground truth. Baselines share the loop:</p>
+<ul><li><i>random</i>: random tiles and zooms;</li>
+<li><i>fixed</i>: spiral raster, zooming every detection;</li>
+<li><i>greedy</i>: most tubes per second, then zoom the most uncertain tube.</li></ul>
+
+<h2>6. Scientific integrity</h2>
+<ul><li>A static test forbids runtime packages from importing truth or oracle code. The sample body is sealed and passed only to <code>temtwin</code>.</li>
+<li>Truth is used offline only: the training prior library, vision labels, tuning on <b>training</b> samples (leave-one-out library; the vision fold that never saw that synthesis), and scoring.</li>
+<li>The evaluation split (25 syntheses) has not been used for any tuning. Settings are frozen in <code>config/autopilot.toml</code> before its single run.</li></ul>
+
+<h2>7. Results available now (actual)</h2>
+<table><tr><th>Reactor-log prior (no acquisition)</th><th>samples</th><th>mean W1</th><th>median W1</th><th>bimodal: n, mean W1</th></tr>
+<tr><td>Training, leave-one-out</td><td class="n">33</td><td class="n">0.550</td><td class="n">0.320</td><td class="n">9, 1.116</td></tr>
+<tr><td>Evaluation (held out)</td><td class="n">25</td><td class="n">0.447</td><td class="n">0.316</td><td class="n">7, 0.622</td></tr></table>
+<table><tr><th>Single-sample checks (train, 60 s budget, same real frames)</th><th>prior</th><th>fixed</th><th>Autopilot</th></tr>
+<tr><td>S3: bimodal 7.7 / 17.4 nm (seed 0)</td><td class="n">2.799</td><td class="n">3.497</td><td class="n"><b>1.206</b></td></tr>
+<tr><td>S21: bimodal 10.8 / 3.1 nm (seed 0)</td><td class="n">2.842</td><td class="n">&mdash;</td><td class="n"><b>0.512</b></td></tr></table>
+<p>These are two hand-checked cases, not a benchmark. On S3 the autopilot explored far enough to find both modes,
+while the fixed raster sampled 8 tubes of the small mode only and became over-confident. Bugs found by checking
+runs against the oracle, and fixed before these numbers:</p>
+<ul><li>curved tubes were counted several times;</li>
+<li>censoring of thin survey detections was missing;</li>
+<li>inverse-probability weights were fitted on bundled strands.</li></ul>
+<p>Six earlier benchmark runs made before these fixes were discarded as invalid.</p>
+
+<h2>8. Strategy comparison (reduced benchmark, 60&nbsp;s budget)</h2>
+<p>Run on reduced subsets because of compute limits: 7 training samples chosen to cover different regimes (S1 S2 S3 S10 S11 S12 S21; 5 multimodal)
+and 6 held-out evaluation samples chosen by catalyst-size rank only (S8 S12 S13 S18 S22 S24; all unimodal).
+Settings were tuned on the training subset, then frozen before the single evaluation run. Mean / median W1 (nm):</p>
+<table><tr><th>Strategy</th><th>Train subset (n=7)</th><th>Eval subset (n=6)</th><th>Mean time (train / eval)</th></tr>
+<tr><td>Reactor-log prior (same subsets)</td><td class="n">1.281 / 1.064</td><td class="n"><b>0.271</b> / 0.216</td><td class="n">0 s</td></tr>
+<tr><td>Random acquisition (seed 0)</td><td class="n">1.804 / 1.158</td><td class="n">&mdash;</td><td class="n">60.8 s</td></tr>
+<tr><td>Fixed raster</td><td class="n">2.052 / 0.942</td><td class="n">0.362 / 0.192</td><td class="n">60.6 / 60.7 s</td></tr>
+<tr><td>Greedy</td><td class="n">1.806 / 0.942</td><td class="n">&mdash;</td><td class="n">60.3 s</td></tr>
+<tr><td>CNT Autopilot, run to budget</td><td class="n">0.735 / 0.614</td><td class="n">0.343 / 0.337</td><td class="n">60.4 s</td></tr>
+<tr><td>CNT Autopilot, adaptive stop</td><td class="n"><b>0.694</b> / 0.670</td><td class="n">0.290 / <b>0.151</b></td><td class="n">42.6 / 35.5 s</td></tr></table>
+<div class="note">Training subset (also the tuning set, so these numbers are optimistic): the autopilot with adaptive stop beats fixed, random and greedy on 5, 5 and 6 of 7 samples
+(Wilcoxon p = 0.08, 0.08, 0.05). Its gain comes from the multimodal samples (mean W1 0.68 vs 1.02 fixed and 1.51 prior).
+<b>Held-out subset:</b> the adaptive stop is 0.07&nbsp;nm better than the fixed raster on average (official score.py mean 0.290 vs 0.362),
+using 41&nbsp;% less instrument time. It wins on only 2 of 6 samples, though: fixed is better on S8, S13, S18 and S22.
+It does <b>not</b> beat the reactor-log prior on these unimodal samples (0.290 vs 0.271; 3 wins, 3 losses). With n = 6, none of these differences is statistically
+significant. Still to do: the full 33 + 25-sample benchmark, and the bimodal held-out samples, where the training results suggest the autopilot helps most.</div>
+
+<h2>9. Reproduction</h2>
+<p><code>pip install ./ext/tem_sim/py</code> (Rust) &middot; <code>pip install -e ./cnt-autopilot</code> &middot;
+<code>experiments/benchmark.py --split train|eval --budget 60 --workers &le;4</code> &middot;
+<code>experiments/tune_on_train.py --write</code> &middot; <code>experiments/make_report.py</code>.
+Runs checkpoint every 10 steps; <code>outputs/STOP</code> stops them gracefully. GPL-3.0-or-later, like tem_sim.</p>
+</div>
+</body></html>

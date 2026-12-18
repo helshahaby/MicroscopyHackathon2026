@@ -95,7 +95,7 @@ def run_one(split: str, sid: str, policy: str, seed: int, budget_s: float, out_d
         return json.loads(fj.read_text())
     s = get_sample(split, sid)
     lib = library_for(split, sid)
-    scope = ReplayMicroscope(s, seed=0)
+    scope = ReplayMicroscope(s, seed=0, lean=True, need_images=False)  # benchmark: measurements suffice (disk)
     from cnt_autopilot.config import agent_config  # frozen config/autopilot.toml (defaults if absent)
 
     cfg = agent_config(budget_s=budget_s, adaptive=False)

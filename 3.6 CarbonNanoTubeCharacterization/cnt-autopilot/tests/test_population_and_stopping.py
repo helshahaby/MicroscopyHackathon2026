@@ -65,3 +65,34 @@ def test_censored_detections_move_mass_below_threshold():
     q20_before = np.interp(0.2, Q, p.parametric_quantiles())
     p.update(np.full(12, 10.0), s_meas=0.03, censored_w=np.ones(8), censor_nm=6.0)
     assert np.interp(0.2, Q, p.parametric_quantiles()) < 5.0 < q20_before
+
+def test_lean_cache_keeps_metadata_and_measurements(tmp_path):
+    from cnt_autopilot.data.samples import Sample, Reactor
+    from cnt_autopilot.simulator.session import FrameCache
+    s = Sample("train", "S0", tmp_path / "x.toml", Reactor(1, 700, 0.5, 1))
+    c = FrameCache(s, 0, tmp_path)
+    o = obs(1e-6, 2e-6); o.image[:] = 3.0
+    c.put("k", o); c.put_meas("k", ["m"])
+    c.drop_image("k")
+    assert c.get("k", need_image=True) is None  # dashboard: re-acquire
+    lean = c.get("k", need_image=False)
+    assert lean.image.shape == (512, 512) and lean.stage == (1e-6, 2e-6) and c.get_meas("k") == ["m"]
+
+def test_pieces_with_discordant_survey_diameters_merge_once_refined():
+    """Two pieces of one long tube, first seen at survey with noisy diameters, become one record after zoom."""
+    pop = Population()
+    pop.add_frame(obs(0, 0, dx=2e-9, imaging="survey_wide_fast"), [tm((256, 10), (256, 200), 4.0)])
+    pop.add_frame(obs(0, 0, dx=2e-9, imaging="survey_wide_fast"), [tm((256, 340), (256, 500), 5.6)])  # 280 nm further on
+    assert len(pop.tubes) == 2
+    pop.add_frame(obs(-0.30e-6, 0, dx=0.2e-9, imaging="zoom"), [tm((256, 0), (256, 400), 4.7)])  # zoom inside piece 1 (-491..-111 nm)
+    pop.add_frame(obs(0.33e-6, 0, dx=0.2e-9, imaging="zoom"), [tm((256, 0), (256, 400), 4.72)])  # zoom inside piece 2 (169..489 nm)
+    assert len(pop.tubes) == 1 and abs(pop.tubes[0].d_nm - 4.7) < 0.05
+
+def test_reacquired_image_keeps_recorded_stage(tmp_path):
+    """Re-acquiring a lean frame for display must not change its recorded stage readout (replay determinism)."""
+    from cnt_autopilot.data.samples import Sample, Reactor
+    from cnt_autopilot.simulator.session import FrameCache
+    c = FrameCache(Sample("train", "S0", tmp_path / "x.toml", Reactor(1, 700, 0.5, 1)), 0, tmp_path)
+    c.put("k", obs(1.000e-6, 2e-6)); c.put_meas("k", ["m"]); c.drop_image("k")
+    c.put("k", obs(0.975e-6, 2e-6))  # same commanded position, different readout (stage play)
+    assert c.get("k").stage == (1.000e-6, 2e-6) and c.get_meas("k") == ["m"]

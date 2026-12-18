@@ -1,0 +1,23 @@
+21 jobs to run (finished runs skipped); workers <= 2; min free RAM 900 MB
+[    162s] ok   train/S21 autopilot s0 (159s)  done=1 left=19 running=1 free=2899MB
+[    203s] ok   train/S3 random s0 (203s)  done=2 left=18 running=1 free=3016MB
+[    302s] ok   train/S21 fixed s0 (99s)  done=3 left=17 running=1 free=2543MB
+[    533s] ok   train/S21 greedy s0 (231s)  done=4 left=16 running=1 free=3319MB
+[    847s] ok   train/S21 autopilot s1 (685s)  done=5 left=15 running=1 free=2713MB
+[   1188s] ok   train/S21 random s0 (655s)  done=6 left=14 running=1 free=2540MB
+[   1423s] ok   train/S11 autopilot s0 (576s)  done=7 left=13 running=1 free=2286MB
+[   1582s] ok   train/S11 fixed s0 (159s)  done=8 left=12 running=1 free=1603MB
+[   1646s] ok   train/S11 autopilot s1 (457s)  done=9 left=11 running=1 free=1482MB
+[   1731s] ok   train/S11 greedy s0 (148s)  done=10 left=10 running=1 free=2161MB
+[   2164s] ok   train/S12 autopilot s0 (433s)  done=11 left=9 running=1 free=2329MB
+[   2277s] ok   train/S11 random s0 (632s)  done=12 left=8 running=1 free=2305MB
+[   2598s] ok   train/S12 autopilot s1 (434s)  done=13 left=7 running=1 free=2876MB
+[   2601s] ok   train/S12 fixed s0 (324s)  done=14 left=6 running=1 free=3122MB
+[   2865s] ok   train/S12 greedy s0 (266s)  done=15 left=5 running=1 free=1987MB
+[   3016s] ok   train/S12 random s0 (414s)  done=16 left=4 running=1 free=2050MB
+[   3177s] ok   train/S10 autopilot s0 (312s)  done=17 left=3 running=1 free=3185MB
+[   3302s] ok   train/S10 autopilot s1 (286s)  done=18 left=2 running=1 free=3139MB
+[   3441s] ok   train/S10 fixed s0 (264s)  done=19 left=1 running=1 free=2357MB
+[   3464s] ok   train/S10 greedy s0 (162s)  done=20 left=0 running=1 free=2539MB
+[   3676s] ok   train/S10 random s0 (235s)  done=21 left=0 running=0 free=3205MB
+finished: 21 ok, 0 failed, 0 not started, wall 3678s

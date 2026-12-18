@@ -27,19 +27,40 @@ def _load(name: str, default_json: str) -> dict:
     return json.loads(default_json)
 
 
+def is_survey(imaging: str) -> bool:
+    """Survey-class settings (any low-magnification search setting) vs measurement (zoom) settings."""
+    return imaging.startswith("survey")
+
+
+def _fallback(imaging: str) -> str:
+    return "survey" if is_survey(imaging) else "zoom"
+
+
 def p_detect(d_nm: float, imaging: str) -> float:
-    c = _load("detection.json", json.dumps(_DEFAULT_DET)).get(imaging, _DEFAULT_DET["zoom"])
+    tab = _load("detection.json", json.dumps(_DEFAULT_DET))
+    c = tab.get(imaging) or tab.get(_fallback(imaging)) or _DEFAULT_DET[_fallback(imaging)]
     z = c["a"] + c["b"] * math.log(max(d_nm, 0.3))
     return 1.0 / (1.0 + math.exp(-z))
 
 
 def meas_sd(d_nm: float, imaging: str) -> float:
-    c = _load("meas_noise.json", json.dumps(_DEFAULT_NOISE)).get(imaging, _DEFAULT_NOISE["zoom"])
+    tab = _load("meas_noise.json", json.dumps(_DEFAULT_NOISE))
+    c = tab.get(imaging) or tab.get(_fallback(imaging)) or _DEFAULT_NOISE[_fallback(imaging)]
     return math.hypot(c["a"] * d_nm, c["b"])
 
 
 def rel_sd(d_nm: float, imaging: str) -> float:
     return meas_sd(d_nm, imaging) / max(d_nm, 0.3)
+
+
+def min_d_evidence(imaging: str) -> float:
+    """Diameter (nm) below which a detection at this setting is censored evidence (d < limit), not a value:
+    survey-class settings image thin-tube bundles as one wide tube. 0 for measurement settings."""
+    if not is_survey(imaging):
+        return 0.0
+    tab = _load("meas_noise.json", json.dumps(_DEFAULT_NOISE))
+    c = tab.get(imaging) or tab.get("survey") or {}
+    return float(c.get("min_d_evidence_nm", 6.0))
 
 
 def survey_min_d() -> float:

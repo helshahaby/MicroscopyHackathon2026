@@ -17,8 +17,19 @@ def test_live_and_replay_clocks_agree(tmp_path):
     s = get_sample("train", "S4")
     live = LiveMicroscope(TEMController(s, n=128))
     rep = ReplayMicroscope(s, ctl=TEMController(s, n=128), cache=FrameCache(s, 0, tmp_path))
-    plan = [((0, 0), SURVEY), ((2e-6, 0), SURVEY), ((2e-6, 1e-6), ZOOM), ((-30e-6, 5e-6), SURVEY)]
+    plan = [((0, 0), SURVEY), ((2e-6, 0), SURVEY), ((2e-6, 1e-6), ZOOM), ((-30e-6, 5e-6), SURVEY), ((-30e-6, 5e-6), SURVEY), ((-29.5e-6, 5e-6), SURVEY)]
     for (x, y), im in plan:
         for m in (live, rep):
             m.goto(x, y); m.acquire(im)
     assert abs(live.t - rep.t) < 0.06, (live.t, rep.t)
+
+def test_expected_cost_predicts_both_clocks(tmp_path):
+    """The planner's cost model equals what the live simulator and the replay clock actually charge."""
+    s = get_sample("train", "S4")
+    live = LiveMicroscope(TEMController(s, n=128))
+    rep = ReplayMicroscope(s, ctl=TEMController(s, n=128), cache=FrameCache(s, 0, tmp_path))
+    for (x, y), im in [((0, 0), SURVEY), ((1e-6, 0), SURVEY), ((1e-6, 0), ZOOM), ((1e-6, 0), ZOOM), ((5e-6, 2e-6), SURVEY)]:
+        for m in (live, rep):
+            pred, t0 = m.expected_cost(im, x, y), m.t
+            m.goto(x, y); m.acquire(im)
+            assert abs((m.t - t0) - pred) < 0.03, (type(m).__name__, im.name, m.t - t0, pred)

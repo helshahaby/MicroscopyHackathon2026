@@ -1,0 +1,9 @@
+a,b,n,wins,losses,mean_diff_nm,sign_test_p,wilcoxon_p
+autopilot_stop,fixed,7,5,2,-1.3579734833322135,0.453125,0.078125
+autopilot_stop,random,7,5,2,-1.1091000981966175,0.453125,0.078125
+autopilot_stop,greedy,7,6,1,-1.1120171751808328,0.125,0.046875
+autopilot_stop,reactor_only,7,5,2,-0.586692983319094,0.453125,0.21875
+autopilot,fixed,7,4,3,-1.3169436274969601,1.0,0.375
+autopilot,random,7,4,3,-1.0680702423613644,1.0,0.296875
+autopilot,greedy,7,4,3,-1.0709873193455794,1.0,0.296875
+fixed,reactor_only,7,3,4,0.7712805000131192,1.0,0.578125

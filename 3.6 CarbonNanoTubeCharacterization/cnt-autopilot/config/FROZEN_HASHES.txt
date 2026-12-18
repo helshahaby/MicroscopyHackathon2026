@@ -1,0 +1,5 @@
+68baba24d7195453871a18be356e1d27b2cb866f *config/autopilot.toml
+013d004c46027ad0cb43d40527d6bd64008793b5 *models/chunk_model.pkl
+d074394f10ab14f3fe2829dfef16f4ff52612aec *models/prior_library.json
+953fea22eb999e513a144daf02f5ae68971f5564 *models/detection.json
+959c81caf0b633e0644336aa7653942335e90d7c *models/meas_noise.json

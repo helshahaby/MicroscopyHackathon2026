@@ -12,8 +12,22 @@ estimate the outer-diameter distribution of carbon nanotubes in a specimen. It a
   200 kx) is scored by the preposterior expected reduction of the W1 error, per second of instrument time;
 * **uncertainty-aware adaptive stopping**, which never uses ground truth.
 
-Results are in [`outputs/report/REPORT.md`](outputs/report/REPORT.md) (generated, see *Reproduce*), the method is
-in [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md), and the demo script is in [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md).
+### Results (reduced benchmark, 60 s budget, W1 in nm, mean / median)
+
+| | Train subset, 7 samples (also the tuning set) | **Held-out eval subset, 6 samples** |
+|---|---|---|
+| Reactor-log prior (no imaging) | 1.281 / 1.064 | **0.271** / 0.216 |
+| Fixed raster | 2.052 / 0.942 | 0.362 / 0.192 |
+| Random / greedy | 1.804 / 1.158 · 1.806 / 0.942 | not run |
+| **Autopilot, adaptive stop** | **0.694** / 0.670 (42.6 s) | 0.290 / **0.151** (35.5 s) |
+
+On the held-out subset, the autopilot is 0.07 nm better than the fixed raster on average, using 41 % less instrument time.
+It wins on only 2 of 6 samples, though, and on these (all unimodal) held-out samples it is not better than the reactor-log prior.
+Its clear gains on training come from multimodal samples. With n = 6–7, no difference is significant.
+The subsets are listed in `outputs/REDUCED_PLAN.md`; the full 33 + 25-sample benchmark is future work.
+
+Full report: [`outputs/report/REPORT.md`](outputs/report/REPORT.md) (eval) and `outputs/report/REPORT_train.md`. The method is
+in [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md); the 2-page summary is `docs/TECHNICAL_DOCUMENTATION.pdf`.
 
 ---
 
@@ -88,8 +102,8 @@ All steps are scripts with fixed seeds; outputs land in `outputs/` and `models/`
 | vision calibration frames | `python experiments/make_calibration_set.py S1 ... S33` | train samples + oracle |
 | vision model | `python experiments/extract_chunks.py 3 && python experiments/train_vision.py && python experiments/fit_meas_noise.py` | train frames, GroupKFold by synthesis |
 | prior library | written by `fit_library` → `models/prior_library.json` | train truth |
-| dev benchmark + tuning | `python experiments/benchmark.py --split train --samples S3 S21 S11 S26 S12 S19 --seeds 0 --budget 60` then `python experiments/tune_on_train.py --write` | train only (leave-one-out prior, held-out vision fold) |
-| **evaluation benchmark** | `python experiments/benchmark.py --split eval --budget 60` then `python experiments/make_report.py --split eval` | eval, with the frozen `config/autopilot.toml` |
+| training benchmark + tuning | `python experiments/benchmark.py --split train --samples S1 S2 S3 S21 S11 S12 S10 --autopilot-seeds 0 1 --random-seeds 0 --budget 60 --workers 2` then `python experiments/tune_on_train.py --write` | train only (leave-one-out prior, held-out vision fold) |
+| **evaluation benchmark** | `python experiments/benchmark.py --split eval --samples S24 S18 S22 S8 S12 S13 --policies autopilot fixed --autopilot-seeds 0 --budget 60` then `python experiments/make_report.py --split eval --samples S24 S18 S22 S8 S12 S13` | eval, with the frozen `config/autopilot.toml` |
 
 The 25 evaluation samples are used **only** for the final benchmark; nothing was tuned on them.
 

@@ -56,6 +56,7 @@ class PriorConfig:
     s_meas: float = 0.06  # ln-sd of the diameter measurement (overridden by measured noise when known)
     alpha: float = 40.0  # DP concentration: pseudo-count of the parametric posterior vs measured tubes
     temper: float = 1.0  # likelihood tempering (< 1 guards against an over-confident measurement model)
+    contam: float = 0.0  # contamination: probability that a measurement is an artifact (log-uniform 0.4-40 nm background)
 
 
 def features(r: Reactor | dict) -> np.ndarray:
@@ -180,7 +181,32 @@ class DiameterPosterior:
             mu = np.asarray(t.mu)[None, None, :] + self.delta[rows][:, None, None]  # [E, 1, K]
             comp = -0.5 * ((lx[None, :, None] - mu) / s[None]) ** 2 - np.log(s[None] * math.sqrt(2 * math.pi)) - lx[None, :, None]
             out[rows] = logsumexp(comp + np.log(w)[None, None, :], axis=2)
+        eps = self.cfg.contam
+        if eps > 0:  # robust likelihood: (1 - eps) p_h(d) + eps u(d)
+            out = np.logaddexp(math.log1p(-eps) + out, math.log(eps) + self._log_background(d)[None, :])
         return out
+
+    @staticmethod
+    def _log_background(d: np.ndarray) -> np.ndarray:
+        """Artifact density: log-uniform on [0.4, 40] nm."""
+        d = np.clip(np.asarray(d, float), 0.4, 40.0)
+        return -np.log(d * math.log(100.0))
+
+    def inlier_prob(self, d: np.ndarray, s_meas: np.ndarray) -> np.ndarray:
+        """Posterior probability that each measurement is a real tube rather than an artifact (1 when contam = 0)."""
+        d = np.asarray(d, float)
+        eps = self.cfg.contam
+        if eps <= 0 or not len(d):
+            return np.ones(len(d))
+        saved, self.cfg.contam = eps, 0.0
+        try:
+            lp = self.obs_loglik(d, s_meas)  # [H, n] pure-population likelihoods
+        finally:
+            self.cfg.contam = saved
+        w = self.post_weights()
+        p_in = (1 - eps) * (w[:, None] * np.exp(lp)).sum(0)
+        p_out = eps * np.exp(self._log_background(d))
+        return p_in / np.maximum(p_in + p_out, 1e-300)
 
     def log_cdf(self, x_nm: float) -> np.ndarray:
         """ln P_h(d < x) for every hypothesis (censored observations)."""
@@ -194,7 +220,7 @@ class DiameterPosterior:
         return out
 
     def update(self, diam_nm: np.ndarray, weights: np.ndarray | None = None, s_meas: float | np.ndarray | None = None,
-               censored_w: np.ndarray | None = None, censor_nm: float = 6.0) -> None:
+               censored_w: np.ndarray | None = None, censor_nm: float | np.ndarray = 6.0) -> None:
         """Replace the evidence with all measurements so far (idempotent, order free). `s_meas`: relative (log)
         measurement sd, scalar or per observation; `weights`: reliability x inverse-detection-probability.
         `censored_w`: weights of tubes only known to be thinner than `censor_nm` (thin survey detections)."""
@@ -205,7 +231,9 @@ class DiameterPosterior:
         ll = self.obs_loglik(d, sm) @ r if len(d) else np.zeros(len(self.j))
         self.censored_w, self.censor_nm = (np.zeros(0) if censored_w is None else np.asarray(censored_w, float)), censor_nm
         if len(self.censored_w):
-            ll = ll + self.censored_w.sum() * self.log_cdf(censor_nm)
+            lim = np.broadcast_to(np.asarray(censor_nm, float), self.censored_w.shape)
+            for D in np.unique(lim):  # one censoring limit per survey setting
+                ll = ll + self.censored_w[lim == D].sum() * self.log_cdf(float(D))
         self.log_like = self.cfg.temper * ll
 
     @property

@@ -12,11 +12,17 @@ from cnt_autopilot.vision.measure import candidate_chunks, FEATURES
 from cnt_autopilot.evaluation.matching import match
 
 def one(f):
-    z = np.load(f); m = json.loads(str(z["meta"])); dx_nm = m["dx"] * 1e9
-    chunks, _ = candidate_chunks(z["image"].astype(np.float32), m["dx"])
-    Path("outputs/chunks").mkdir(exist_ok=True)
-    with open("outputs/chunks/" + f.replace("\\", "/").split("/")[-1].replace(".npz", ".pkl"), "wb") as fh:
-        pickle.dump({"chunks": chunks, "meta": m}, fh)
+    """Candidates of one frame (reused from outputs/chunks if already extracted: incremental), with labels."""
+    pk = Path("outputs/chunks") / f.replace("\\", "/").split("/")[-1].replace(".npz", ".pkl")
+    if pk.exists():
+        d = pickle.load(open(pk, "rb")); chunks, m = d["chunks"], d["meta"]
+    else:
+        z = np.load(f); m = json.loads(str(z["meta"]))
+        chunks, _ = candidate_chunks(z["image"].astype(np.float32), m["dx"])
+        pk.parent.mkdir(exist_ok=True)
+        with open(pk, "wb") as fh:
+            pickle.dump({"chunks": chunks, "meta": m}, fh)
+    dx_nm = m["dx"] * 1e9
     rows = []
     for k, c in enumerate(chunks):
         p0, p1 = c.ends()

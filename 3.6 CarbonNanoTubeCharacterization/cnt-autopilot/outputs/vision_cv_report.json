@@ -1,31 +1,58 @@
 {
- "chunk_auc": 0.9836151817006553,
- "n_chunks": 15958,
+ "chunk_auc": 0.9862462788258193,
+ "n_chunks": 47251,
  "survey": {
-  "tubes": 633,
-  "false_pos_rate": 0.009478672985781977,
-  "median_rel_err": 0.010297374541496146,
-  "mad_rel": 0.02636818499413942,
-  "frac_within_10pct": 0.8038277511961722,
-  "abs_err_nm_median": 0.24122043200348742,
-  "bundle_frac": 0.10207336523125997
+  "tubes": 685,
+  "false_pos_rate": 0.008759124087591275,
+  "median_rel_err": 0.022883182089236096,
+  "mad_rel": 0.030373540361532673,
+  "frac_within_10pct": 0.7776141384388807,
+  "abs_err_nm_median": 0.2826937547548898,
+  "bundle_frac": 0.12665684830633284
+ },
+ "survey_fast": {
+  "tubes": 630,
+  "false_pos_rate": 0.014285714285714235,
+  "median_rel_err": -0.004357256657275383,
+  "mad_rel": 0.02754691203768794,
+  "frac_within_10pct": 0.8260869565217391,
+  "abs_err_nm_median": 0.2447344051129008,
+  "bundle_frac": 0.08373590982286634
+ },
+ "survey_wide": {
+  "tubes": 1007,
+  "false_pos_rate": 0.00893743793445878,
+  "median_rel_err": 0.010826374652683216,
+  "mad_rel": 0.03428868509992749,
+  "frac_within_10pct": 0.7605210420841684,
+  "abs_err_nm_median": 0.29727056130121365,
+  "bundle_frac": 0.10721442885771543
+ },
+ "survey_wide_fast": {
+  "tubes": 906,
+  "false_pos_rate": 0.004415011037527616,
+  "median_rel_err": -0.006909471065173451,
+  "mad_rel": 0.03062633762173063,
+  "frac_within_10pct": 0.7738359201773836,
+  "abs_err_nm_median": 0.29446531912884444,
+  "bundle_frac": 0.10532150776053215
  },
  "zoom": {
-  "tubes": 415,
-  "false_pos_rate": 0.002409638554216831,
-  "median_rel_err": 0.001976522503025482,
-  "mad_rel": 0.038109582729217446,
-  "frac_within_10pct": 0.7222222222222222,
-  "abs_err_nm_median": 0.12372019447329308,
-  "bundle_frac": 0.391304347826087
+  "tubes": 400,
+  "false_pos_rate": 0.0,
+  "median_rel_err": 7.609886972525003e-05,
+  "mad_rel": 0.03991529535663192,
+  "frac_within_10pct": 0.6725,
+  "abs_err_nm_median": 0.15418726318023945,
+  "bundle_frac": 0.385
  },
  "zoom_hi": {
-  "tubes": 130,
+  "tubes": 121,
   "false_pos_rate": 0.0,
-  "median_rel_err": -0.0008414373454734279,
-  "mad_rel": 0.02642891700429765,
-  "frac_within_10pct": 0.7692307692307693,
-  "abs_err_nm_median": 0.10475971057511413,
-  "bundle_frac": 0.38461538461538464
+  "median_rel_err": -0.003927101962667359,
+  "mad_rel": 0.02814690454517773,
+  "frac_within_10pct": 0.6859504132231405,
+  "abs_err_nm_median": 0.14996442499380258,
+  "bundle_frac": 0.371900826446281
  }
 }

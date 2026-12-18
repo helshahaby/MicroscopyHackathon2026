@@ -63,6 +63,18 @@ class Microscope:
     def acquire(self, im: Imaging) -> Observation:  # pragma: no cover
         raise NotImplementedError
 
+    def current_imaging(self) -> Imaging | None:  # pragma: no cover - interface
+        raise NotImplementedError
+
+    def expected_cost(self, im: Imaging, x: float, y: float) -> float:
+        """Instrument time (s) of goto(x, y) + acquire(im) from the current state, by the measured temtwin rules:
+        stage travel, then one exposure after a settings change, two after a move with unchanged settings."""
+        x, y = snap(x), snap(y)
+        dt = travel_time(self.pos, (x, y))
+        same = self.current_imaging() == im
+        n_exp = 2 if (same and dt > 0) else 1
+        return dt + n_exp * im.exposure + (0.0 if same else 0.001)
+
     def _book_dose(self, obs: Observation) -> None:
         """Accumulated electron dose per ~1 um cell (e/A^2), from the console's dose rate x exposure."""
         key = (int(np.floor(obs.stage[0] / 1e-6)), int(np.floor(obs.stage[1] / 1e-6)))
@@ -82,18 +94,27 @@ class LiveMicroscope(Microscope):
         super().__init__()
         self.ctl = ctl
         self.t0 = ctl.t
+        self._last_target = tuple(snap(v) for v in ctl.stage)  # where the stage already is
 
     @property
     def t(self) -> float:
         return self.ctl.t - self.t0
 
+    def current_imaging(self) -> Imaging | None:
+        return self.ctl._current
+
     @property
     def pos(self) -> tuple[float, float]:
-        return self.ctl.stage
+        """Commanded stage position (the readout stops within the goniometer's play of it)."""
+        return self._last_target
 
     def goto(self, x: float, y: float) -> None:
         t0 = self.t
-        self.ctl.move_to(snap(x), snap(y))
+        x, y = snap(x), snap(y)
+        if (x, y) == getattr(self, "_last_target", None):
+            return  # already there: an operator does not re-drive the stage (temtwin would still poll 0.05 s)
+        self._last_target = (x, y)
+        self.ctl.move_to(x, y)
         self.events.append(Event("move", t0, self.t, {"x": x, "y": y}))
 
     def acquire(self, im: Imaging) -> Observation:
@@ -116,25 +137,64 @@ class FrameCache:
         raw = f"{im.name}|{im.mag:.0f}|{im.focus:.3e}|{im.exposure:.3f}|{round(x / SNAP_M)}|{round(y / SNAP_M)}"
         return hashlib.sha1(raw.encode()).hexdigest()[:16]
 
-    def get(self, k: str) -> Observation | None:
+    def get(self, k: str, need_image: bool = True) -> Observation | None:
+        """A cached frame. A lean entry (image dropped after measurement, see `drop_image`) has a zero-memory
+        placeholder image of the right shape; with need_image=True it counts as missing and is re-acquired."""
         p = self.dir / f"{k}.npz"
         if not p.exists():
             return None
         try:
             z = np.load(p, allow_pickle=False)
             meta = json.loads(str(z["meta"]))
-            return Observation(z["image"].astype(np.float32), meta["dx"], tuple(meta["stage"]), meta["t_end"], meta["exposure"],
+            if "image" in z.files:
+                image = z["image"].astype(np.float32)
+            elif need_image or self.get_meas(k) is None:
+                return None
+            else:
+                n = int(meta["n"])
+                image = np.broadcast_to(np.float32(0.0), (n, n))
+            return Observation(image, meta["dx"], tuple(meta["stage"]), meta["t_end"], meta["exposure"],
                                meta["imaging"], meta["dose_here"], meta["dose_rate"], meta["controls"])
         except Exception:  # noqa: BLE001 - a corrupt cache entry is recomputed
             log.warning("bad cache entry %s, recomputing", p)
             return None
 
+    def meta(self, k: str) -> dict | None:
+        p = self.dir / f"{k}.npz"
+        if not p.exists():
+            return None
+        try:
+            return json.loads(str(np.load(p, allow_pickle=False)["meta"]))
+        except Exception:  # noqa: BLE001
+            return None
+
     def put(self, k: str, obs: Observation) -> None:
-        meta = {"dx": obs.dx, "stage": list(obs.stage), "t_end": obs.t_end, "exposure": obs.exposure, "imaging": obs.imaging,
-                "dose_here": obs.dose_here, "dose_rate": obs.dose_rate, "controls": obs.controls}
+        """Store a frame. If the entry exists (a lean entry re-acquired for display) its metadata - notably the stage
+        readout, which depends on the approach direction through the goniometer play - is kept, so every replay sees
+        the same positions as the run that first acquired the frame (and its cached measurement)."""
+        old = self.meta(k)
+        meta = old if old is not None else {"dx": obs.dx, "stage": list(obs.stage), "t_end": obs.t_end, "exposure": obs.exposure,
+                                            "imaging": obs.imaging, "dose_here": obs.dose_here, "dose_rate": obs.dose_rate,
+                                            "controls": obs.controls}
+        meta = {**meta, "n": int(obs.image.shape[0])}
+        meta.pop("lean", None)
         tmp = self.dir / f"{k}.{os.getpid()}.tmp.npz"
         np.savez_compressed(tmp, image=obs.image.astype(np.float16), meta=json.dumps(meta))
         tmp.replace(self.dir / f"{k}.npz")
+
+    def drop_image(self, k: str) -> None:
+        """Keep only metadata (+ the separate measurement file): saves ~0.28 MB per frame on a full disk."""
+        p = self.dir / f"{k}.npz"
+        z = np.load(p, allow_pickle=False)
+        if "image" not in z.files:
+            return
+        meta = json.loads(str(z["meta"]))
+        meta.setdefault("n", int(z["image"].shape[0]))
+        meta["lean"] = True
+        z.close()
+        tmp = self.dir / f"{k}.{os.getpid()}.tmp.npz"
+        np.savez_compressed(tmp, meta=json.dumps(meta))
+        tmp.replace(p)
 
     def get_meas(self, k: str):
         p = self.dir / f"{k}.meas.pkl"
@@ -158,8 +218,12 @@ class ReplayMicroscope(Microscope):
 
     SET_COST = 0.001  # s: a settings change (measured: one 1 ms step)
 
-    def __init__(self, sample: Sample, seed: int = 0, ctl: TEMController | None = None, cache: FrameCache | None = None):
+    def __init__(self, sample: Sample, seed: int = 0, ctl: TEMController | None = None, cache: FrameCache | None = None,
+                 lean: bool = False, need_images: bool = True):
+        """lean: frames this microscope acquires live lose their image once measured (benchmark mode; frames cached
+        before are never modified). need_images: lean entries are re-acquired live (dashboard mode)."""
         super().__init__()
+        self.lean, self.need_images, self._fresh = lean, need_images, set()
         self.sample, self.seed = sample, seed
         self._ctl = ctl
         self.cache = cache or FrameCache(sample, seed)
@@ -179,6 +243,9 @@ class ReplayMicroscope(Microscope):
     def t(self) -> float:
         return self._t
 
+    def current_imaging(self) -> Imaging | None:
+        return self._im
+
     @property
     def pos(self) -> tuple[float, float]:
         return self._pos
@@ -188,27 +255,47 @@ class ReplayMicroscope(Microscope):
         dt = travel_time(self._pos, (x, y))
         self.events.append(Event("move", self._t, self._t + dt, {"x": x, "y": y}))
         self._t += dt
+        if dt > 0:
+            self._moved = True
         self._pos = (x, y)
 
     def acquire(self, im: Imaging) -> Observation:
         t0 = self._t
+        # Camera timing, as measured on temtwin (tests/test_simulator.py): the camera reads out continuously and a
+        # frame must be exposed entirely after the last change. A settings change restarts the readout (one exposure);
+        # a stage move with unchanged settings leaves a frame in progress that is discarded (two exposures).
+        n_exp = 1
         if self._im != im:
             self._t += self.SET_COST
             self._im = im
+        elif getattr(self, "_moved", False):
+            n_exp = 2
+        self._moved = False
         k = self.cache.key(im, *self._pos)
-        obs = self.cache.get(k)
+        obs = self.cache.get(k, need_image=self.need_images)
         if obs is None:
             c = self.ctl
             if abs(c.stage[0] - self._pos[0]) > 1e-12 or abs(c.stage[1] - self._pos[1]) > 1e-12:
                 c.move_to(*self._pos)
+            prior_meta = self.cache.meta(k)
             obs = c.acquire(im)
+            if prior_meta is not None:  # lean entry re-acquired for its image: keep the recorded stage readout
+                obs.stage = tuple(prior_meta["stage"])
             self.cache.put(k, obs)
+            if prior_meta is None:
+                self._fresh.add(k)
             self.n_live += 1
         else:
             self.n_cached += 1
-        self._t += im.exposure
+        self._t += n_exp * im.exposure
         self._book_dose(obs)
         self.events.append(Event("acquire", t0, self._t, {"imaging": im.name, "x": self._pos[0], "y": self._pos[1], "key": k}))
         obs.t_end = self._t
         obs.cache_key = k  # type: ignore[attr-defined]
         return obs
+
+    def on_measured(self, k: str) -> None:
+        """Called once the frame's measurement is cached."""
+        if self.lean and k in self._fresh:
+            self.cache.drop_image(k)
+            self._fresh.discard(k)

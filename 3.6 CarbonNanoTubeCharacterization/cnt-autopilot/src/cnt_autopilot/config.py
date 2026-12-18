@@ -37,6 +37,6 @@ def agent_config(path: Path | str | None = None, **stop_overrides) -> AgentConfi
     for name in ("survey", "zoom", "zoom_hi"):
         if name in c.get("imaging", {}):
             v = c["imaging"][name]
-            kw[name] = Imaging(name, float(v["mag"]), float(v["focus"]), float(v["exposure"]))
+            kw[name] = Imaging(v.get("name", name), float(v["mag"]), float(v["focus"]), float(v["exposure"]))
     agent = c.get("agent", {})
     return AgentConfig(prior=prior, stop=stop, **kw, **{k: v for k, v in agent.items() if k in {f.name for f in fields(AgentConfig)}})

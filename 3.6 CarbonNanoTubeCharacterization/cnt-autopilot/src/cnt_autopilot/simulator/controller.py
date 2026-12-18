@@ -19,7 +19,8 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-os.environ.setdefault("TEM_GPU", "0")
+if os.environ.get("CNT_ALLOW_GPU") != "1":  # explicit opt-in only: the GPU path crashes on our Windows machine
+    os.environ["TEM_GPU"] = "0"
 import temtwin  # noqa: E402
 
 from cnt_autopilot.data.samples import Sample  # noqa: E402

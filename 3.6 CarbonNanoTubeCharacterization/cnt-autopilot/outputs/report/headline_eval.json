@@ -1,0 +1,18 @@
+{
+ "split": "eval",
+ "samples": 6,
+ "alpha": 1000000000.0,
+ "autopilot_stop_w1": 0.2898775081855486,
+ "autopilot_w1": 0.3427050948004134,
+ "fixed_w1": 0.36207828239998724,
+ "reactor_only_w1": 0.2709208185925073,
+ "autopilot_stop_t": 35.54866666666669,
+ "autopilot_t": 60.37833333333338,
+ "fixed_t": 60.66900000000005,
+ "reactor_only_t": 0.0,
+ "time_saving_vs_fixed": 0.2382495810209057,
+ "autopilot_reaches_fixed_final_w1_in": 4,
+ "time_saved_pct_adaptive_vs_fixed_budget": 41.405550335976095,
+ "median_time_fraction_to_match_fixed": 0.2382495810209057,
+ "budget_s": 61.98800000000002
+}

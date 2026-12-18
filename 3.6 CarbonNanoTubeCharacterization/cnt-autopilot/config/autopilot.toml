@@ -1,0 +1,45 @@
+# CNT Autopilot configuration. STATUS: FROZEN 2026-12-17 after training-only tuning (7 samples, 37 runs); do not edit before the evaluation run - [prior] alpha/temper and [stop] thresholds are tuned on
+# TRAINING traces by experiments/tune_on_train.py --write; then this file is frozen before the evaluation run.
+
+[prior]
+beta = 1.0          # log-diameter shift per log-catalyst ratio (prior LOO on train)
+tau = 0.10          # sd of the residual log-scale shift (prior LOO on train)
+alpha = 1e9  # tuned on training traces: blend off, robust parametric posterior wins (experiments/tune_on_train.py)
+temper = 0.5  # tuned on training traces
+contam = 0.05  # tuned on training traces (artifact probability)
+
+[stop]
+budget_s = 60.0
+max_frames = 400
+max_dose_e_per_A2 = 50000.0
+u_target = 0.4  # tuned on training autopilot traces
+min_value_rate = 0.01  # tuned on training autopilot traces
+patience = 3  # tuned on training autopilot traces
+min_tubes = 5  # tuned on training autopilot traces
+stability_tol = 0.03
+
+# Survey: 10 kx, 0.25 s. Chosen on TRAINING frames (experiments/make_survey_variants.py, train_vision.py CV):
+# ~6x the tube yield per second of 20 kx / 0.5 s at similar accuracy for d >= 6 nm. Same setting for ALL strategies.
+[imaging.survey]
+name = "survey_wide_fast"
+mag = 10000.0
+focus = -6e-6
+exposure = 0.25
+
+[imaging.zoom]
+name = "zoom"
+mag = 100000.0
+focus = -3e-7
+exposure = 1.0
+
+[imaging.zoom_hi]
+name = "zoom_hi"
+mag = 200000.0
+focus = -1.5e-7
+exposure = 1.0
+
+[benchmark]
+budget_s = 60.0
+policies = ["autopilot", "fixed", "greedy", "random"]
+seeds = [0, 1]
+specimen_seed = 0

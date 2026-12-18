@@ -21,7 +21,7 @@ import numpy as np
 from cnt_autopilot.active_learning.agent import Action, Agent
 from cnt_autopilot.active_learning.value import Planner, blend_lambda, u_empirical
 from cnt_autopilot.bayesian.spatial import lattice_neighbours, spiral
-from cnt_autopilot.diameter.calibration import p_detect, rel_sd, survey_min_d
+from cnt_autopilot.diameter.calibration import min_d_evidence, p_detect, rel_sd
 from cnt_autopilot.simulator.controller import travel_time
 
 
@@ -39,11 +39,11 @@ class Policy:
     def survey_action(self, tile, reason: str, value=float("nan")) -> Action:
         x, y = self.a.tile_xy(tile)
         im = self.a.cfg.survey
-        return Action("survey", x, y, im, reason, value, im.exposure + travel_time(self.a.scope.pos, (x, y)), tile=tile)
+        return Action("survey", x, y, im, reason, value, self.a.scope.expected_cost(im, x, y), tile=tile)
 
     def zoom_action(self, t, im, reason: str, value=float("nan")) -> Action:
         x, y = (float(v) for v in t.mid)
-        return Action("zoom", x, y, im, reason, value, im.exposure + travel_time(self.a.scope.pos, (x, y)), target_uid=t.uid)
+        return Action("zoom", x, y, im, reason, value, self.a.scope.expected_cost(im, x, y), target_uid=t.uid)
 
 
 class ReactorOnly(Policy):
@@ -77,7 +77,7 @@ class FixedPolicy(Policy):
     name = "fixed"
 
     def __init__(self):
-        self.order = spiral((2 * 80 + 1) ** 2)
+        self.order = spiral((2 * 120 + 1) ** 2)  # covers any region_tiles <= 120
         self.k = 0
 
     def choose(self):
@@ -123,7 +123,7 @@ class GreedyPolicy(Policy):
             return None
         pts = np.array([a.tile_xy(o) for o in opts])
         lam = a.density.mean(pts)
-        cost = np.array([a.cfg.survey.exposure + travel_time(a.scope.pos, tuple(p)) for p in pts])
+        cost = np.array([a.scope.expected_cost(a.cfg.survey, *p) for p in pts])
         k = int(np.argmax(lam / cost))
         return self.survey_action(opts[k], f"greedy: most tubes per second expected here ({lam[k]:.2f} tubes / {cost[k]:.2f} s)")
 
@@ -194,7 +194,7 @@ class BayesianPolicy(Policy):
             s_c = max(c.sd_nm / max(c.d_nm, 0.3), 0.02)
             d_c = c.d_nm
             if not c.evidence:  # a thin survey detection: only known to be below the evidence threshold
-                d_c, s_c = min(c.d_nm, survey_min_d()) * 0.6, 0.6
+                d_c, s_c = min(c.d_nm, min_d_evidence(c.imaging)) * 0.6, 0.6
             for im in (a.cfg.zoom, a.cfg.zoom_hi):
                 v_par = planner.value_refine(d_c, s_c, lambda d, n=im.name: rel_sd(d, n), k=6, temper=a.cfg.prior.temper)
                 # empirical part: replacing a coarse by a fine measurement removes that tube's excess noise

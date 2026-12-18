@@ -1,0 +1,32 @@
+37 training runs from 7 samples
+temper 0.3 contam 0.0 done (127s)
+temper 0.3 contam 0.05 done (278s)
+temper 0.3 contam 0.15 done (422s)
+temper 0.5 contam 0.0 done (561s)
+temper 0.5 contam 0.05 done (707s)
+temper 0.5 contam 0.15 done (857s)
+temper 1.0 contam 0.0 done (959s)
+temper 1.0 contam 0.05 done (1079s)
+temper 1.0 contam 0.15 done (1197s)
+estimator settings (objective = mean over samples of [area-under-curve + final W1]):
+  temper=0.5  contam=0.05  alpha=1e+09    objective=1.6712  mean-curve W1=0.8808  final W1=0.7904
+  temper=1.0  contam=0.05  alpha=1e+09    objective=1.7199  mean-curve W1=0.8933  final W1=0.8266
+  temper=0.3  contam=0.05  alpha=1e+09    objective=1.7210  mean-curve W1=0.9292  final W1=0.7918
+  temper=0.5  contam=0.15  alpha=1e+09    objective=1.7301  mean-curve W1=0.9214  final W1=0.8088
+  temper=0.5  contam=0.05  alpha=80       objective=1.7408  mean-curve W1=0.9006  final W1=0.8402
+  temper=1.0  contam=0.15  alpha=1e+09    objective=1.7616  mean-curve W1=0.9141  final W1=0.8475
+  temper=0.3  contam=0.05  alpha=80       objective=1.7746  mean-curve W1=0.9373  final W1=0.8373
+  temper=1.0  contam=0.05  alpha=80       objective=1.7880  mean-curve W1=0.9171  final W1=0.8709
+  temper=0.5  contam=0.05  alpha=40       objective=1.7908  mean-curve W1=0.9190  final W1=0.8718
+  temper=0.5  contam=0.15  alpha=80       objective=1.7972  mean-curve W1=0.9373  final W1=0.8599
+  (untuned default temper=1 contam=0 alpha=40: objective=2.5372 curve=1.2857 final=1.2514)
+leave-one-sample-out winners: [(0.5, 0.05, 1000000000.0), (0.5, 0.05, 1000000000.0), (0.5, 0.05, 1000000000.0), (0.5, 0.05, 1000000000.0), (0.5, 0.05, 1000000000.0), (0.5, 0.05, 1000000000.0), (0.5, 0.05, 1000000000.0)]
+stopping (autopilot traces, n=14); run-to-budget: W1 0.6712 at 60.4 s, J=0.7920
+  J=0.7262 W1=0.6331 t=46.6s  u_target=0.4 min_rate=0.01 patience=3 min_tubes=5
+  J=0.7349 W1=0.6380 t=48.4s  u_target=0.4 min_rate=0.01 patience=3 min_tubes=10
+  J=0.7453 W1=0.6416 t=51.9s  u_target=0.4 min_rate=0.01 patience=3 min_tubes=20
+  J=0.7499 W1=0.6403 t=54.8s  u_target=0.05 min_rate=0.01 patience=5 min_tubes=10
+  J=0.7499 W1=0.6403 t=54.8s  u_target=0.1 min_rate=0.01 patience=5 min_tubes=10
+  J=0.7499 W1=0.6403 t=54.8s  u_target=0.15 min_rate=0.01 patience=5 min_tubes=10
+  J=0.7512 W1=0.6429 t=54.1s  u_target=0.05 min_rate=0.01 patience=5 min_tubes=5
+  J=0.7512 W1=0.6429 t=54.1s  u_target=0.1 min_rate=0.01 patience=5 min_tubes=5

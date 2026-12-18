@@ -28,6 +28,7 @@ from cnt_autopilot.active_learning.policies import POLICIES
 from cnt_autopilot.bayesian.prior import Q, DiameterPosterior, load_library
 from cnt_autopilot.config import DEFAULT as CONFIG_PATH, agent_config
 from cnt_autopilot.data.samples import list_samples
+from cnt_autopilot.reporting.populations import find_populations
 from cnt_autopilot.reporting.figures import LABELS, POLICY_COLORS, SERIES, SURFACE, TEXT, TEXT2, annotate, plotly_layout
 from cnt_autopilot.simulator.controller import Imaging
 from cnt_autopilot.simulator.session import LiveMicroscope, ReplayMicroscope
@@ -75,6 +76,52 @@ def vision_for(split, sid):
         with open(ROOT / "models" / "chunk_model_cv.pkl", "rb") as fh:
             return pickle.load(fh)[sid]
     return "default"
+
+
+def zoomable_frame(rgb, dx_nm_native, n_native, height=720, key=""):
+    """Annotated frame as an interactive Plotly image: scroll / box-drag to zoom, drag to pan, double-click to reset.
+    Axes are in nm (the annotated image may be upscaled for crisp overlays)."""
+    import base64
+    import cv2
+
+    ok, png = cv2.imencode(".png", cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR))
+    px_nm = dx_nm_native * n_native / rgb.shape[1]
+    fig = go.Figure(go.Image(source="data:image/png;base64," + base64.b64encode(png.tobytes()).decode(), x0=px_nm / 2, dx=px_nm, y0=px_nm / 2, dy=px_nm,
+                             hovertemplate="x %{x:.1f} nm, y %{y:.1f} nm<extra></extra>"))
+    fig.update_layout(height=height, margin=dict(l=40, r=10, t=10, b=40), dragmode="zoom", paper_bgcolor=SURFACE, plot_bgcolor=SURFACE,
+                      font=dict(color=TEXT2), uirevision=key)
+    fig.update_xaxes(title="x (nm)", showgrid=False, zeroline=False, constrain="domain")
+    fig.update_yaxes(title="y (nm)", showgrid=False, zeroline=False, scaleanchor="x", autorange="reversed")
+    st.plotly_chart(fig, use_container_width=True, key=f"frame_{key}",
+                    config={"scrollZoom": True, "displaylogo": False, "toImageButtonOptions": {"format": "png", "filename": f"frame_{key}"}})
+
+
+def population_panel(est, measured, prior_q=None, truth_q=None, key=""):
+    """Estimated diameter distribution as a density, with the measured histogram and each distinct population
+    (peak) marked and labelled. Returns the populations table."""
+    grid, dens, pops = find_populations(est)
+    fig = go.Figure()
+    if len(measured):
+        fig.add_trace(go.Histogram(x=measured, histnorm="probability density", nbinsx=min(40, max(8, len(measured) // 2)), name=f"measured tubes (n={len(measured)})",
+                                   marker=dict(color=SERIES[0], line=dict(color=SURFACE, width=1)), opacity=0.45))
+    for qv, nm, colr, dash in ((prior_q, "reactor prior", POLICY_COLORS["reactor_only"], "dot"), (truth_q, "truth (offline)", TEXT, "dash")):
+        if qv is not None:
+            g2, d2, _ = find_populations(qv)
+            fig.add_trace(go.Scatter(x=g2, y=d2, name=nm, line=dict(color=colr, width=1.5, dash=dash)))
+    fig.add_trace(go.Scatter(x=grid, y=dens, name="estimated distribution", line=dict(color=POLICY_COLORS["autopilot"], width=3)))
+    ymax = float(dens.max()) if len(dens) else 1.0
+    for i, p in enumerate(pops):
+        fig.add_vrect(x0=p["lo_nm"], x1=p["hi_nm"], fillcolor=SERIES[i % len(SERIES)], opacity=0.07, line_width=0)
+        fig.add_vline(x=p["peak_nm"], line=dict(color=SERIES[i % len(SERIES)], width=2, dash="dash"))
+        fig.add_annotation(x=p["peak_nm"], y=ymax * (1.08 - 0.12 * (i % 2)), text=f"<b>P{i + 1}</b> {p['median_nm']:.1f} nm · {p['mass'] * 100:.0f}%",
+                           showarrow=False, font=dict(color=TEXT, size=13), bgcolor="rgba(20,20,20,0.75)")
+    title = f"Estimated diameter distribution: {len(pops)} population{'s' if len(pops) != 1 else ''} detected"
+    fig = plotly_layout(fig, title, 400, "outer diameter (nm)", "probability density (1/nm)").update_layout(hovermode="closest", barmode="overlay")
+    fig.update_yaxes(range=[0, ymax * 1.2])
+    st.plotly_chart(fig, use_container_width=True, key=f"pop_{key}")
+    P = pd.DataFrame([{"population": f"P{i + 1}", "median d (nm)": p["median_nm"], "peak d (nm)": p["peak_nm"],
+                       "range (nm)": f"{p['lo_nm']:.1f} – {p['hi_nm']:.1f}", "share of tubes": f"{p['mass'] * 100:.0f}%"} for i, p in enumerate(pops)])
+    return P.round(2)
 
 
 # ------------------------------------------------------------------------------------------------ header + sidebar
@@ -151,10 +198,12 @@ with tabs[0]:
         st.plotly_chart(plotly_layout(fig, "Reactor-informed prior: diameter quantile function", 380, "quantile", "outer diameter (nm)"), use_container_width=True)
         st.write("Most similar training syntheses:", ", ".join(f"{n} (w={w:.2f})" for n, _, w in p.top_templates(5)))
     else:
-        b1, b2, b3, b4 = st.columns([1, 1, 1, 3])
+        b1, b2, b3, b5, b4 = st.columns([1, 1, 1, 1.2, 3])
         n_steps = b3.number_input("steps", 1, 200, 10, label_visibility="collapsed")
         do1 = b1.button("Step", use_container_width=True, disabled=agent.done)
-        doN = b2.button(f"Run {n_steps}", use_container_width=True, type="primary", disabled=agent.done)
+        doN = b2.button(f"Run {n_steps}", use_container_width=True, disabled=agent.done)
+        doAll = b5.button("Run to stop", use_container_width=True, type="primary", disabled=agent.done,
+                          help="Run until the agent's own stopping rule (or the budget) ends the session")
         nxt = agent.next_action() if not agent.done else None
         if nxt is not None and nxt.kind != "stop":
             b4.markdown(f'<div class="reason"><b>Next action:</b> {nxt.kind} at ({nxt.x * 1e6:.2f}, {nxt.y * 1e6:.2f}) µm'
@@ -163,8 +212,8 @@ with tabs[0]:
             b4.success(f"Stopped: {agent.stop_reason}")
         img_slot, info_slot = st.columns([3, 2])
         prog = st.empty()
-        if do1 or doN:
-            k = 1 if do1 else int(n_steps)
+        if do1 or doN or doAll:
+            k = 1 if do1 else int(n_steps) if doN else agent.cfg.stop.max_frames
             for i in range(k):
                 prog.progress((i + 1) / k, text=f"acquiring {i + 1}/{k} ...")
                 if agent.step() is None or agent.done:
@@ -228,11 +277,26 @@ with tabs[1]:
     if not agent or not agent.frames:
         st.info("Run a few acquisitions first.")
     else:
-        idx = st.slider("Frame", 0, len(agent.frames) - 1, len(agent.frames) - 1)
+        zoom_ids = [i for i, (_, _, a) in enumerate(agent.frames) if a.kind == "zoom"]
+        show = st.radio("Frames", ["Zoomed-in frames", "All frames"], horizontal=True, index=0 if zoom_ids else 1,
+                        help="Zoom frames (100-200 kx) carry the precise diameters; survey frames (10 kx) find candidates")
+        ids = zoom_ids if show.startswith("Zoom") and zoom_ids else list(range(len(agent.frames)))
+        if show.startswith("Zoom") and not zoom_ids:
+            st.caption("No zoom frame yet: showing survey frames.")
+        j = st.select_slider("Frame", options=list(range(len(ids))), value=len(ids) - 1,
+                             format_func=lambda j: f"{j + 1}/{len(ids)} (step {ids[j] + 1})") if len(ids) > 1 else 0
+        idx = ids[j]
         obs, meas, act = agent.frames[idx]
+        st.markdown(f'<span class="pill">{act.kind}</span><span class="pill">{obs.imaging}</span>'
+                    f'<span class="pill">{obs.controls["mag"]:.0f} x</span><span class="pill">{obs.dx * 1e9:.3f} nm/px</span>'
+                    f'<span class="pill">{len(meas)} tubes measured</span>', unsafe_allow_html=True)
         lc, rc = st.columns([3, 2])
-        lc.image(annotate(obs.image, meas, obs.dx), use_container_width=True,
-                 caption="axis and outer boundaries (axis ± d/2); colour = confidence (blue ≥ 0.6, yellow 0.3–0.6, red < 0.3); every tube also labelled")
+        with lc:
+            labels = st.checkbox("Show tube labels", value=True, help="Hide the text labels to inspect the tube walls when zoomed in")
+            zoomable_frame(annotate(obs.image, meas, obs.dx, show_labels=labels), obs.dx * 1e9, obs.image.shape[1], key=f"vision_{idx}")
+            st.caption("Scroll or drag a box to zoom, drag to pan (pan tool in the toolbar), double-click to reset. "
+                       "Lines: tube axis and outer boundaries (axis ± d/2); colour = confidence (blue ≥ 0.6, yellow 0.3–0.6, red < 0.3); "
+                       "every tube is also labelled with its diameter.")
         if meas:
             T = pd.DataFrame([{"#": i, "outer d (nm)": t.d_nm, "± sd (nm)": t.sd_nm, "raw fit (nm)": t.d_raw_nm, "inner (nm)": t.inner_nm,
                                "visible length (nm)": t.length_nm, "confidence": t.confidence, "SNR": t.snr, "flags": ", ".join(t.flags) or "—",
@@ -267,7 +331,8 @@ with tabs[2]:
         card(c[0], "Unique tubes (evidence)", f"{len(d_)}", f"{len(agent.pop.tubes)} detected incl. candidates")
         card(c[1], "Effective sample size", f"{agent.pop.n_eff():.1f}")
         card(c[2], "Expected W1 error", f"{agent.u_total():.3f}", "nm (posterior, no truth)")
-        card(c[3], "Median diameter", f"{np.interp(0.5, Q, est):.2f}", f"nm (10–90%: {np.interp(.1, Q, est):.2f}–{np.interp(.9, Q, est):.2f})")
+        card(c[3], "Median diameter", f"{np.interp(0.5, Q, est):.2f}", f"nm (10–90%: {np.interp(.1, Q, est):.2f}–{np.interp(.9, Q, est):.2f}) · "
+             f"{len(find_populations(est)[2])} population(s)")
         card(c[4], "Status", "stopped" if agent.done else "running", agent.stop_reason[:60] if agent.done else "")
         l, rr = st.columns(2)
         fig = go.Figure()
@@ -277,11 +342,11 @@ with tabs[2]:
                                  line=dict(color=POLICY_COLORS["reactor_only"], width=2, dash="dot")))
         fig.add_trace(go.Scatter(x=Q, y=est, name="current estimate", line=dict(color=POLICY_COLORS["autopilot"], width=2)))
         l.plotly_chart(plotly_layout(fig, "Estimated diameter distribution (quantile function)", 380, "quantile", "outer diameter (nm)"), use_container_width=True)
-        if len(d_):
-            fig = go.Figure(go.Histogram(x=d_, nbinsx=min(40, max(8, len(d_) // 2)), marker=dict(color=SERIES[0], line=dict(color=SURFACE, width=2)),
-                                         name="measured"))
-            rr.plotly_chart(plotly_layout(fig, f"Measured outer diameters (n={len(d_)})", 380, "outer diameter (nm)", "tubes").update_layout(hovermode="closest"),
-                            use_container_width=True)
+        with rr:
+            pop_tab = population_panel(est, d_, key="agent")
+        if len(pop_tab):
+            st.markdown("**Distinct diameter populations (peaks of the estimate)**")
+            st.dataframe(pop_tab, hide_index=True, use_container_width=True)
         nxt = agent.next_action() if not agent.done else None
         if nxt is not None and nxt.kind != "stop":
             st.markdown(f'<div class="reason"><b>Recommended next action:</b> {nxt.kind} · {nxt.imaging.name if nxt.imaging else ""} at '
@@ -310,6 +375,16 @@ with tabs[3]:
         st.info("Run the agent first.")
     else:
         D = pd.DataFrame(agent.decisions_table())
+        reveal = st.toggle("Offline evaluation: compare with ground truth (never used by the agent)", value=False)
+        tq_show = None
+        if reveal:
+            from cnt_autopilot.evaluation.truth import truth_quantiles
+
+            tq_show = truth_quantiles(split)[sid]
+        pop_tab = population_panel(agent.estimate(), agent.pop.arrays()[0], DiameterPosterior(r, lib_for(split, sid), agent.cfg.prior).parametric_quantiles(),
+                                   tq_show, key="results")
+        if len(pop_tab):
+            st.dataframe(pop_tab, hide_index=True, use_container_width=True)
         fig = go.Figure()
         for col, name, colr in (("q10", "10th percentile", SERIES[2]), ("q50", "median", SERIES[0]), ("q90", "90th percentile", SERIES[1])):
             fig.add_trace(go.Scatter(x=D.t, y=D[col], name=name, line=dict(color=colr, width=2), mode="lines+markers", marker=dict(size=5)))
@@ -325,7 +400,6 @@ with tabs[3]:
         st.markdown("**Estimated quantiles**")
         st.dataframe(tq_df.round(3), hide_index=True)
         st.divider()
-        reveal = st.toggle("Offline evaluation: compare with ground truth (never used by the agent)", value=False)
         if reveal and split in ("train", "eval"):
             from cnt_autopilot.evaluation.benchmark import estimate_from
             from cnt_autopilot.evaluation.truth import truth_quantiles
@@ -355,8 +429,20 @@ with tabs[4]:
     else:
         bsplit = st.radio("Split", [p.stem.split("_")[1] for p in sorted(bdir.glob("summary_*.csv"))], horizontal=True)
         summ = pd.read_csv(bdir / f"summary_{bsplit}.csv", index_col=0)
+        rmd = bdir / f"REPORT_{bsplit}.md"
+        if rmd.exists():
+            lines = rmd.read_text(encoding="utf-8").splitlines()
+            st.markdown(f"##### {lines[0].lstrip('# ')}")
+            st.caption(next((l for l in lines[1:6] if l.startswith("Samples")), ""))
+        off = bdir / f"official_score_{bsplit}.txt"
+        if off.exists() and (bdir / f"per_sample_{bsplit}.csv").exists():
+            per_s = dict(l.split() for l in off.read_text().strip().splitlines()[:-1])
+            ran = [s_ for s_ in pd.read_csv(bdir / f"per_sample_{bsplit}.csv").sid if s_ in per_s]
+            st.success(f"Verified with the official score.py: mean W1 = {np.mean([float(per_s[s_]) for s_ in ran]):.3f} nm over the {len(ran)} "
+                       f"evaluated samples (autopilot, adaptive stop; ground truth used only for scoring).")
         st.markdown("**Strategy comparison (per-sample means; seeds averaged within sample)**")
-        st.dataframe(summ.round(3), use_container_width=True)
+        sv = summ.rename(index=lambda p: LABELS.get(p, p))
+        st.dataframe(sv.round(3), use_container_width=True)
         hj = bdir / f"headline_{bsplit}.json"
         if hj.exists():
             H = json.loads(hj.read_text())
@@ -379,6 +465,16 @@ with tabs[4]:
                                                  fillcolor=POLICY_COLORS[pol], opacity=0.15, showlegend=False, hoverinfo="skip"))
                         fig.add_trace(go.Scatter(x=g, y=m, name=LABELS[pol], line=dict(color=POLICY_COLORS[pol], width=2)))
                 st.plotly_chart(plotly_layout(fig, f"Accuracy vs {xt}", 360, xt, "mean official W1 (nm)"), use_container_width=True)
+        pt = bdir / f"paired_tests_{bsplit}.csv"
+        if pt.exists():
+            T = pd.read_csv(pt)
+            T.insert(0, "comparison", T.a + " vs " + T.b)
+            st.markdown("**Paired per-sample comparison** (wins = lower W1 on the same sample; negative mean difference favours the first)")
+            st.dataframe(T.drop(columns=["a", "b"]).round(4), hide_index=True, use_container_width=True)
+            st.caption("With 6–7 samples per split these tests are descriptive; none of the differences is statistically significant on the held-out split.")
+        png = bdir / f"per_sample_{bsplit}.png"
+        if png.exists():
+            st.image(str(png), caption="Per-sample W1 by strategy", use_container_width=True)
         ps = bdir / f"per_sample_{bsplit}.csv"
         if ps.exists():
             P = pd.read_csv(ps)

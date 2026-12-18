@@ -19,7 +19,7 @@ from cnt_autopilot.active_learning.value import blend_lambda, u_empirical
 from cnt_autopilot.bayesian.prior import Q, DiameterPosterior, PriorConfig, Template
 from cnt_autopilot.bayesian.spatial import TileDensity
 from cnt_autopilot.data.samples import Reactor
-from cnt_autopilot.diameter.calibration import p_detect, survey_min_d
+from cnt_autopilot.diameter.calibration import is_survey, p_detect
 from cnt_autopilot.diameter.population import Population, TubeRecord
 from cnt_autopilot.simulator.controller import SURVEY, ZOOM, ZOOM_HI, Imaging, Observation
 from cnt_autopilot.simulator.session import Microscope
@@ -70,12 +70,20 @@ class AgentConfig:
     survey: Imaging = SURVEY
     zoom: Imaging = ZOOM
     zoom_hi: Imaging = ZOOM_HI
-    tile_m: float = 0.5e-6  # survey lattice pitch (survey field of view is 0.512 um)
-    region_tiles: int = 80  # tiles within +-region of the start
+    tile_m: float | None = None  # survey lattice pitch; None: 98% of the survey field of view (n = 512 px)
+    region_um: float = 40.0  # tiles within +-region_um of the start
     prior: PriorConfig = field(default_factory=PriorConfig)
     stop: StopConfig = field(default_factory=StopConfig)
     density_ell_m: float = 4e-6
     use_ipw: bool = True
+
+    def __post_init__(self):
+        if self.tile_m is None:
+            self.tile_m = 0.98 * self.survey.dx * 512
+
+    @property
+    def region_tiles(self) -> int:
+        return int(self.region_um * 1e-6 / self.tile_m)
 
 
 class Agent:
@@ -110,7 +118,7 @@ class Agent:
 
     def candidates(self) -> list[TubeRecord]:
         """Tubes known only from a survey frame (not yet measured at a zoom magnification)."""
-        return [t for t in self.pop.tubes if t.imaging == self.cfg.survey.name and t.uid not in self.zoomed]
+        return [t for t in self.pop.tubes if is_survey(t.imaging) and t.uid not in self.zoomed]
 
     # ------------------------------------------------------------------ estimate
     def _sync_posterior(self) -> None:
@@ -119,7 +127,7 @@ class Agent:
         tot = w.sum() + wc.sum()
         k = (len(w) + len(wc)) / tot if tot > 0 else 1.0  # IPW/confidence re-weighting without inflating the evidence count
         if len(d) or len(wc):
-            self.post.update(d, w * k, s_meas=np.maximum(sd / np.maximum(d, 0.3), 0.02), censored_w=wc * k, censor_nm=survey_min_d())
+            self.post.update(d, w * k, s_meas=np.maximum(sd / np.maximum(d, 0.3), 0.02), censored_w=wc * k, censor_nm=self.pop.censored_limits())
         else:
             self.post.update(np.zeros(0))
 
@@ -130,17 +138,22 @@ class Agent:
         if not len(wc):
             return np.zeros(0), np.zeros(0)
         pq = self.post.parametric_quantiles()
-        D = survey_min_d()
-        F = float(np.interp(D, pq, Q, left=0.0, right=1.0))
-        if F <= 1e-3:
+        pts_all, w_all = [], []
+        for w_i, D in zip(wc, self.pop.censored_limits()):
+            F = float(np.interp(D, pq, Q, left=0.0, right=1.0))
+            if F <= 1e-3:
+                continue
+            pts_all.append(np.interp(np.array([0.1, 0.3, 0.5, 0.7, 0.9]) * F, Q, pq))
+            w_all.append(np.full(5, w_i / 5.0))
+        if not pts_all:
             return np.zeros(0), np.zeros(0)
-        u = np.array([0.1, 0.3, 0.5, 0.7, 0.9]) * F
-        pts = np.interp(u, Q, pq)
-        return np.tile(pts, len(wc)), np.repeat(wc / 5.0, 5)
+        return np.concatenate(pts_all), np.concatenate(w_all)
 
     def empirical(self) -> tuple[np.ndarray, np.ndarray]:
         """Measured diameters and weights, plus imputed pseudo-observations for censored detections."""
-        d, _, w = self.pop.arrays()
+        d, sd, w = self.pop.arrays()
+        if self.cfg.prior.contam > 0 and len(d):  # artifacts (contamination model) lose their weight
+            w = w * self.post.inlier_prob(d, np.maximum(sd / np.maximum(d, 0.3), 0.02))
         di, wi = self._imputed()
         return np.r_[d, di], np.r_[w, wi]
 
@@ -186,6 +199,9 @@ class Agent:
         m = measure_frame(obs.image, obs.dx, model=self.vision_model)
         if key is not None and self.measure_cache is not None:
             self.measure_cache.put_meas(key, m)
+            hook = getattr(self.scope, "on_measured", None)
+            if hook is not None:
+                hook(key)
         return m
 
     def execute(self, a: Action) -> tuple[int, int]:
@@ -200,7 +216,7 @@ class Agent:
             self.zoomed.add(a.target_uid)
             # anything else re-observed at zoom also counts as zoomed
             for t in self.pop.tubes:
-                if t.imaging != self.cfg.survey.name:
+                if not is_survey(t.imaging):
                     self.zoomed.add(t.uid)
         if self.keep_frames:
             self.frames.append((obs, meas, a))
@@ -250,7 +266,7 @@ class Agent:
             d_t, sd_t, w_t = self.pop.arrays()
             de, we = self.empirical()
             self.trace.append({"t": self.scope.t, "kind": a.kind, "d": d_t.copy(), "sd": sd_t.copy(), "w": w_t.copy(), "de": de, "we": we,
-                               "n_censored": len(self.pop.censored()),
+                               "n_censored": len(self.pop.censored()), "wc": self.pop.censored().copy(), "wc_lim": self.pop.censored_limits(),
                                "pq": self.post.parametric_quantiles().astype(np.float32), "u_param": self.post.expected_w1_uncertainty(),
                                "u_total": u, "best_rate": getattr(policy, "last_best_rate", None), "change": change,
                                "dose": self.scope.max_dose})

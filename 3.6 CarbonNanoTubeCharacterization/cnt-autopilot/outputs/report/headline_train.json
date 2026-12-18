@@ -1,0 +1,22 @@
+{
+ "split": "train",
+ "samples": 7,
+ "alpha": 1000000000.0,
+ "autopilot_stop_w1": 0.6944684523891401,
+ "autopilot_w1": 0.7354983082243931,
+ "fixed_w1": 2.0524419357213532,
+ "greedy_w1": 1.8064856275699728,
+ "random_w1": 1.8035685505857575,
+ "reactor_only_w1": 1.2811614357082342,
+ "autopilot_stop_t": 42.640142857142884,
+ "autopilot_t": 60.43292857142861,
+ "fixed_t": 60.62728571428578,
+ "greedy_t": 60.27242857142864,
+ "random_t": 60.775285714285715,
+ "reactor_only_t": 0.0,
+ "time_saving_vs_fixed": 0.004172554234893186,
+ "autopilot_reaches_fixed_final_w1_in": 7,
+ "time_saved_pct_adaptive_vs_fixed_budget": 29.668395418376015,
+ "median_time_fraction_to_match_fixed": 0.004172554234893186,
+ "budget_s": 61.53200000000006
+}

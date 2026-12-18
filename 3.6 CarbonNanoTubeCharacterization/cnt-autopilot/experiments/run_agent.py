@@ -21,7 +21,8 @@ s = get_sample(a.split, a.sid)
 lib = [t for t in load_library(Path("models/prior_library.json")) if not (a.split == "train" and t.name == a.sid)]
 vm = pickle.load(open("models/chunk_model_cv.pkl", "rb"))[a.sid] if a.split == "train" else "default"
 scope = ReplayMicroscope(s, seed=0)
-cfg = AgentConfig(stop=StopConfig(budget_s=a.budget, adaptive=(a.policy == "autopilot" and not a.fixed_budget)))
+from cnt_autopilot.config import agent_config  # the same frozen/draft config as the benchmark and dashboard
+cfg = agent_config(budget_s=a.budget, adaptive=(a.policy == "autopilot" and not a.fixed_budget))
 agent = Agent(s.reactor, lib, scope, cfg, measure_cache=scope.cache, vision_model=vm)
 pol = POLICIES[a.policy](seed=a.seed) if a.policy in ("random", "autopilot") else POLICIES[a.policy]()
 w = time.time()

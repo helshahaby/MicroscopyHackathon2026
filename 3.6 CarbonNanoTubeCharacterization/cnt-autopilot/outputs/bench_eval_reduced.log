@@ -1,0 +1,14 @@
+12 jobs to run (finished runs skipped); workers <= 4; min free RAM 900 MB
+[    280s] ok   eval/S18 fixed s0 (271s)  done=1 left=8 running=3 free=6844MB
+[    289s] ok   eval/S24 fixed s0 (286s)  done=2 left=7 running=3 free=7501MB
+[    304s] ok   eval/S24 autopilot s0 (304s)  done=3 left=6 running=3 free=7883MB
+[    309s] ok   eval/S18 autopilot s0 (303s)  done=4 left=5 running=3 free=8672MB
+[    526s] ok   eval/S22 autopilot s0 (246s)  done=5 left=4 running=3 free=7455MB
+[    533s] ok   eval/S22 fixed s0 (244s)  done=6 left=3 running=3 free=7467MB
+[    558s] ok   eval/S8 fixed s0 (249s)  done=7 left=2 running=3 free=7404MB
+[    635s] ok   eval/S8 autopilot s0 (331s)  done=8 left=1 running=3 free=7198MB
+[    893s] ok   eval/S12 fixed s0 (359s)  done=9 left=0 running=3 free=6896MB
+[    943s] ok   eval/S13 fixed s0 (307s)  done=10 left=0 running=2 free=7486MB
+[    959s] ok   eval/S12 autopilot s0 (432s)  done=11 left=0 running=1 free=8551MB
+[    979s] ok   eval/S13 autopilot s0 (420s)  done=12 left=0 running=0 free=9079MB
+finished: 12 ok, 0 failed, 0 not started, wall 981s

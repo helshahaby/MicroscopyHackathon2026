@@ -13,5 +13,7 @@ for im, sub in tb.groupby("imaging"):
     r = least_squares(f, [0.03, 0.1], bounds=([0, 0.02], [0.5, 2]))
     out[im] = {"a": float(r.x[0]), "b": float(r.x[1]), "bins_d": dm.round(2).tolist(), "bins_sd": sd.round(3).tolist(), "n": int(len(sub))}
     print(im, out[im])
-out["survey"]["min_d_evidence_nm"] = 6.0  # below: survey diameters are bundle-confounded (see outputs/vision_cv_tubes.csv)
+for k in out:  # every survey-class setting: measured 4-6 nm is bundle-confounded (16-46% off by > 1 nm), >= 6 nm is not
+    if k.startswith("survey"):
+        out[k]["min_d_evidence_nm"] = 6.0
 json.dump(out, open("models/meas_noise.json", "w"), indent=1)
