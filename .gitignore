@@ -4,3 +4,6 @@
 outputs/polymer/arrays.npz
 outputs/brass/arrays.npz
 *.npz
+
+__pycache__/
+*.py[cod]
